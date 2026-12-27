@@ -95,7 +95,7 @@
   .sec-head p{margin:7px 0 0;color:var(--muted);font-size:13.5px;max-width:720px}
 
   /* ============ MATCHES ============ */
-  .matches{display:grid;grid-template-columns:1fr;gap:14px}
+  .matches{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
   @media (min-width:760px){.matches{grid-template-columns:1fr 1fr}}
   .match{display:flex;flex-direction:column;gap:9px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
   .match-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -613,7 +613,9 @@
   }
   function ddayLabel(n) { return n > 0 ? 'D-' + n : (n === 0 ? 'D-DAY' : '종료'); }
   function fmtWhen(ts) {
-    var d = new Date(ts);
+    var t = Number(ts);
+    if (!isFinite(t) || t <= 0) t = Date.now();
+    var d = new Date(t);
     var mm = d.getMonth() + 1, dd = d.getDate(), hh = d.getHours(), mi = d.getMinutes();
     return mm + '.' + (dd < 10 ? '0' + dd : dd) + ' ' + (hh < 10 ? '0' + hh : hh) + ':' + (mi < 10 ? '0' + mi : mi);
   }
@@ -623,16 +625,16 @@
   var MATCHES = [
     { id: 'ring08', org: '링챔피언십', date: '2027-01-16', dateLabel: '2027.01.16 (토)',
       title: 'Ring Championship 08', a: '장익환', b: 'Avliyohon Hamidov',
-      detail: '2년 만의 케이지 복귀전', tv: '중계처 확인 예정', src: '므마 2026-12-26' },
+      detail: '2년 만의 케이지 복귀전', tv: '확인 예정', src: '므마 2026-12-26' },
     { id: 'ufcrg', org: 'UFC', date: '2027-01-17', dateLabel: '2027.01.17 (일)',
       title: 'UFC Fight Night: Rodriguez vs. Garcia', a: '야이르 로드리게스', b: '스티브 가르시아',
-      detail: '페더급 메인이벤트', tv: '중계처 확인 예정', src: 'UFCalendar · Scorebase 일정' },
+      detail: '페더급 메인이벤트', tv: '확인 예정', src: 'UFCalendar · Scorebase 일정' },
     { id: 'pancrase370', org: '판크라스', date: '2027-01-24', dateLabel: '2027.01.24 (일)',
       title: 'PANCRASE 370', a: '김민규', b: '텐야',
       detail: '라이트급 · 도쿄 뉴피어홀 · 13:30 JST', tv: 'U-NEXT(일본) · UFC FIGHT PASS(해외)', src: '판크라스 공식 · 므마 2026-12-26' },
     { id: 'ufc336', org: 'UFC', date: '2027-01-31', dateLabel: '2027.01.31 (일)',
       title: 'UFC 336: Van vs. Kape', a: '조슈아 반', b: '마넬 캅',
-      detail: '플라이급 타이틀전', tv: '중계처 확인 예정', src: 'UFCalendar · Scorebase 일정' }
+      detail: '플라이급 타이틀전', tv: '확인 예정', src: 'UFCalendar · Scorebase 일정' }
   ];
 
   /* ---------- data: fighter media-kit cards (verified 2026-12-27) ---------- */
