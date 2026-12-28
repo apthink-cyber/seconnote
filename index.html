@@ -26,7 +26,7 @@
     color-scheme:dark;
   }
   *,*::before,*::after{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  html{-webkit-text-size-adjust:100%}
   body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
   body.no-scroll{overflow:hidden}
   [hidden]{display:none !important}
@@ -58,13 +58,17 @@
   .nav a.is-active{color:#fff}
   .nav a.is-active::after{content:"";position:absolute;left:14px;right:14px;bottom:-1px;height:2px;border-radius:2px 2px 0 0;background:var(--lime)}
   .nav a .soon{margin-left:6px;padding:2px 6px;border-radius:999px;border:1px solid var(--line2);color:var(--faint);font-size:10px;font-weight:800;letter-spacing:.02em}
+  .nav a .ns{display:none}
   @media (max-width:900px){
-    .head-in{flex-wrap:wrap;min-height:0;padding-top:6px;row-gap:0}
+    .head-in{flex-wrap:wrap;min-height:0;padding-top:3px;row-gap:0}
     .head-date{display:none}
-    .nav{order:3;width:100%;margin-left:0;border-top:1px solid var(--line);overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
-    .nav::-webkit-scrollbar{display:none}
-    .nav a{height:44px;padding:0 12px;font-size:13.5px}
-    .nav a.is-active::after{left:12px;right:12px;bottom:0}
+    .nav{order:3;width:100%;margin-left:0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;overflow:visible}
+    .nav a{height:42px;padding:0 2px;font-size:13px;justify-content:center;letter-spacing:-.03em}
+    .nav a .nl{display:none}
+    .nav a .ns{display:inline}
+    .nav a .soon{display:none}
+    .nav a.is-active::after{left:9px;right:9px;bottom:0}
+    .brand{min-height:40px}
     .brand-en{font-size:19px}
     .brand-ko{display:none}
     .logo{width:30px;height:30px;flex-basis:30px}
@@ -566,6 +570,98 @@
     *{animation-duration:.001ms !important;transition-duration:.001ms !important}
     html{scroll-behavior:auto}
   }
+
+  /* ============ V4 · MULTI-PAGE VIEWS ============ */
+  body{min-height:100vh;display:flex;flex-direction:column}
+  main#main{flex:1 0 auto;display:block;min-width:0}
+  main#main:focus{outline:none}
+  html.is-routing{scroll-behavior:auto !important}
+  .view{display:block;min-width:0}
+  .page-sec{padding-top:38px;padding-bottom:6px}
+  @media (max-width:760px){.page-sec{padding-top:24px}}
+
+  /* header mobile: compact single-line nav (6 equal columns, no clipping) */
+  @media (max-width:360px){.nav a{font-size:12px !important;letter-spacing:-.04em !important}}
+
+  /* toolbar · filters · search */
+  .toolbar{display:flex;flex-direction:column;gap:9px;margin:0 0 16px;min-width:0}
+  .filter-row{display:flex;align-items:center;gap:8px;min-width:0}
+  .filter-lab{flex:0 0 auto;width:34px;font-size:11.5px;font-weight:800;color:var(--faint);letter-spacing:.03em}
+  .filter-row .chips{flex:1;min-width:0;margin:0}
+  .news-tools{display:flex;align-items:center;gap:12px;min-width:0}
+  .news-tools .chips{flex:1;min-width:0;margin:0}
+  .search-box{position:relative;flex:0 0 250px;min-width:0}
+  .search-box svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:15px;height:15px;fill:none;stroke:var(--faint);stroke-width:2;stroke-linecap:round;pointer-events:none}
+  .search-box input{display:block;width:100%;height:44px;padding:0 38px 0 36px;border:1px solid var(--line2);border-radius:999px;background:var(--surf);color:#fff;font-size:13.5px;outline:none;-webkit-appearance:none;appearance:none}
+  .search-box input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+  .search-box input::placeholder{color:var(--faint)}
+  .search-box input:focus{border-color:var(--lime)}
+  .search-clear{display:none;position:absolute;right:3px;top:50%;transform:translateY(-50%);width:38px;height:38px;border:0;border-radius:50%;background:none;color:var(--muted);font-size:19px;line-height:1;cursor:pointer}
+  .search-clear:hover{color:#fff}
+  .search-box.has-val .search-clear{display:inline-flex;align-items:center;justify-content:center}
+  .toolbar > .search-box,.toolbar .filter-row + .search-box{flex:0 0 auto;width:100%}
+  @media (max-width:760px){
+    .news-tools{flex-direction:column;align-items:stretch;gap:8px}
+    .news-tools .search-box{flex:0 0 auto}
+  }
+
+  .empty-box{grid-column:1/-1;padding:28px 18px;border:1px dashed var(--line2);border-radius:14px;background:var(--surf);text-align:center;color:var(--muted);font-size:13.5px;line-height:1.65;word-break:keep-all}
+  .empty-box b{display:block;margin-bottom:3px;color:var(--ink);font-size:15.5px;font-weight:900}
+  .empty-box .btn{margin-top:12px}
+  .dday.sm{padding:2px 7px;border-radius:6px;font-size:14px;line-height:1.15}
+
+  /* home portal previews */
+  .portal{padding-top:46px}
+  .portal .sec-head{margin-bottom:18px}
+  .portal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+  @media (max-width:860px){.portal-grid{grid-template-columns:1fr;gap:12px}}
+  .pcard{display:flex;flex-direction:column;min-width:0;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,#141418 0%,#0f0f12 100%);overflow:hidden}
+  .pcard.wide{grid-column:1/-1}
+  .pcard-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:15px 14px 12px 16px;border-bottom:1px solid var(--line)}
+  .pcard-head > div{min-width:0}
+  .pcard-eyebrow{display:block;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.14em;color:var(--lime);font-weight:700;text-transform:uppercase}
+  .pcard-title{margin:5px 0 0;font-size:19px;font-weight:900;letter-spacing:-.015em;line-height:1.25;display:flex;align-items:center;gap:7px;flex-wrap:wrap;word-break:keep-all}
+  .pcard-more{flex:0 0 auto;display:inline-flex;align-items:center;min-height:44px;margin:-10px -6px -10px 0;padding:0 6px;color:var(--lime);font-size:12.5px;font-weight:800;text-decoration:none;white-space:nowrap}
+  .pcard-more:hover{text-decoration:underline}
+  .pcard-body{padding:6px 8px 8px}
+  .pnote{margin:6px 8px 8px;font-size:12.5px;color:var(--muted);line-height:1.6;word-break:keep-all}
+  .plist{display:flex;flex-direction:column}
+  .plist > * + *{border-top:1px solid var(--line)}
+  .prow{display:flex;flex-direction:column;gap:4px;padding:11px 8px;border-radius:9px;text-decoration:none;color:inherit;min-width:0;transition:background .15s ease}
+  a.prow:hover{background:rgba(255,255,255,.045)}
+  .prow-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap;min-width:0}
+  .prow-date{font-family:var(--f-mono);font-size:11px;color:var(--faint);font-variant-numeric:tabular-nums;min-width:0}
+  .prow-title{margin:0;font-size:14.5px;font-weight:800;line-height:1.4;letter-spacing:-.01em;word-break:keep-all;color:#f4f4f5}
+  .prow-title.clamp2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .prow-sub{font-size:12.5px;color:var(--muted);line-height:1.5;word-break:keep-all}
+  .prow-sub .vs{color:var(--faint);font-family:var(--f-disp);font-weight:800;margin:0 1px}
+  .prow.prow-row{flex-direction:row;align-items:center;gap:11px}
+  .prow-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+  .parrow{flex:0 0 auto;color:var(--lime);font-weight:800;font-size:14px}
+  .pthumb{flex:0 0 46px;width:46px;aspect-ratio:4/5;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(160deg,#1a1a20,#0d0d10);display:grid;place-items:center}
+  .pthumb img{display:block;width:100%;height:100%;object-fit:cover}
+  .pthumb span{font-family:var(--f-disp);font-size:12px;font-weight:800;letter-spacing:.04em;text-align:center;line-height:1.1;padding:0 2px}
+  .f-avatar.sm{flex:0 0 40px;width:40px;height:40px;border-radius:11px;font-size:20px}
+  .pf-name{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:14.5px;font-weight:900;line-height:1.3;letter-spacing:-.01em}
+  .start-num.sm{flex:0 0 24px;width:24px;height:24px;border-radius:7px;font-size:15px}
+  .teaser-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:2px 8px 6px;margin-top:2px}
+  @media (max-width:520px){.teaser-facts{grid-template-columns:1fr}}
+  .teaser-fact{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--inset);min-width:0}
+  .teaser-fact b{display:block;font-family:var(--f-disp);font-size:23px;font-weight:800;line-height:1.05;color:var(--lime);font-variant-numeric:tabular-nums}
+  .teaser-fact span{display:block;margin-top:3px;font-size:11.5px;color:var(--muted);line-height:1.45;word-break:keep-all}
+
+  /* article page */
+  .art-page{padding-top:18px}
+  .art-topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:840px;margin:0 auto 14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+  .art-back{display:inline-flex;align-items:center;gap:5px;min-height:44px;padding:0 15px 0 11px;border:1px solid var(--line2);border-radius:999px;background:var(--surf);color:var(--ink);font-size:13px;font-weight:800;text-decoration:none;white-space:nowrap;flex:0 0 auto}
+  .art-back:hover{border-color:var(--lime-line);color:var(--lime)}
+  .art-crumb{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.12em;color:var(--faint);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  #artPageBody{max-width:840px;margin:0 auto}
+  #artPageBody .art-body-inner{max-width:840px}
+  #artPageBody .art-title{font-size:clamp(26px,4.4vw,40px)}
+  #artPageBody .art-summary{margin-top:20px}
+  #artPageBody .art-more{margin-top:30px}
+  @media (max-width:520px){.art-page{padding-top:12px}.art-crumb{display:none}}
 </style>
 </head>
 <body>
@@ -580,26 +676,26 @@
     <span class="head-date" id="headDate">2026.12.28 (월) KST</span>
     <nav class="nav" aria-label="주요 메뉴">
       <a href="#home" data-nav="home">홈</a>
-      <a href="#schedule" data-nav="schedule">일정·대회</a>
+      <a href="#schedule" data-nav="schedule"><span class="nl">일정·대회</span><span class="ns">일정</span></a>
       <a href="#news" data-nav="news">소식</a>
       <a href="#fighters" data-nav="fighters">선수</a>
-      <a href="#gear" data-nav="gear">MMA 용품</a>
-      <a href="#sponsor" data-nav="sponsor">스폰서<span class="soon">준비 중</span></a>
+      <a href="#shop" data-nav="shop"><span class="nl">MMA 용품</span><span class="ns">용품</span></a>
+      <a href="#sponsor" data-nav="sponsor"><span class="nl">스폰서</span><span class="ns">스폰서</span><span class="soon">준비 중</span></a>
     </nav>
   </div>
 </header>
 
+<main id="main" tabindex="-1">
+
+  <!-- ================= VIEW · 홈 (포털 대문) ================= -->
+  <div class="view" id="view-home" data-view="home">
 <div class="sns-strip">
   <div class="wrap sns-strip-in">
     <b>세컨노트</b>
     <span>유튜브 · 인스타그램 · 스레드 · 틱톡에서 보신 MMA 소식 — 전체 타임라인과 출처는 홈페이지에서 확인하세요.</span>
   </div>
 </div>
-
-<main id="main">
-
-  <!-- ================= 1. 홈 (매거진 히어로) ================= -->
-  <section id="home" class="hero" aria-label="홈">
+  <section class="hero" aria-label="커버 스토리">
     <div class="hero-bg" aria-hidden="true"></div>
     <div class="wrap hero-grid">
       <div class="hero-copy">
@@ -611,7 +707,7 @@
         <h1 class="hero-title">94:6 언더독 뒤집고<span>성낙찬 1R TKO승</span></h1>
         <p class="hero-lead">미얀마 양곤 3MA 14 밴텀급 메인이벤트. 성낙찬(코리안좀비MMA)이 쿤 소 모 나잉을 1라운드 3분 24초 TKO로 꺾고 해외 원정 2연승(통산 3승 2패)을 달성했습니다.</p>
         <div class="hero-cta">
-          <a class="btn primary lg" href="#news/seongnakchan-3ma14" data-act="open-article" data-slug="seongnakchan-3ma14">전체 기사 보기</a>
+          <a class="btn primary lg" href="#news/seongnakchan-3ma14">전체 기사 보기</a>
           <a class="btn ghost lg" href="#schedule">대회 일정 보기</a>
         </div>
         <ul class="hero-meta">
@@ -621,14 +717,13 @@
           <li><b>최종 갱신</b> <span id="heroUpdated">2026-12-28</span></li>
         </ul>
       </div>
-      <a class="hero-cover" href="#news/seongnakchan-3ma14" data-act="open-article" data-slug="seongnakchan-3ma14" aria-label="커버 스토리: 성낙찬 1R TKO승 전체 기사 보기">
+      <a class="hero-cover" href="#news/seongnakchan-3ma14" aria-label="커버 스토리: 성낙찬 1R TKO승 전체 기사 보기">
         <span class="hero-cover-img"><img src="cover_seongnakchan.webp" width="720" height="900" alt="3MA 14 94:6 언더독 뒤집고 성낙찬 1R TKO승 커버"></span>
         <span class="cover-cap"><b>커버 스토리</b><span>전체 기사 보기 →</span></span>
       </a>
     </div>
     <div class="wrap hero-subs" id="heroSubs" aria-label="주요 이슈"></div>
   </section>
-
   <div class="ticker" aria-label="최신 소식 한 줄">
     <div class="wrap ticker-in">
       <span class="ticker-label">최신</span>
@@ -637,61 +732,183 @@
     </div>
   </div>
 
-  <!-- ================= 2. 대회 일정 ================= -->
-  <section id="schedule" class="sec wrap" aria-labelledby="scheduleTitle">
-    <div class="sec-head">
-      <div class="sec-head-main">
-        <div class="sec-eyebrow"><i></i>01 · Schedule</div>
-        <h2 class="sec-title" id="scheduleTitle">대회 일정</h2>
-        <p class="sec-sub">확인된 날짜·장소·대진만 정리했습니다. 한국 시간 기준이며 아직 발표되지 않은 항목은 ‘확인 예정’·‘미정’으로 표기합니다. D-day 배지는 오늘 날짜(한국 시간)로 자동 계산됩니다.</p>
+    <section class="portal wrap" aria-labelledby="portalTitle">
+      <div class="sec-head">
+        <div class="sec-head-main">
+          <div class="sec-eyebrow"><i></i>Explore · 둘러보기</div>
+          <h2 class="sec-title" id="portalTitle">한눈에 둘러보기</h2>
+          <p class="sec-sub">일정·소식·선수·용품·스폰서를 페이지별로 나눴습니다. 지금 중요한 것만 먼저 보고, 전체는 각 페이지에서 확인하세요.</p>
+        </div>
       </div>
-      <div class="sec-side">
-        <span class="sec-count" id="eventCount">다가오는 대회 7</span>
-        <span class="sec-updated" id="updatedSchedule">최종 정보 갱신: 2026-12-28 · 공식 발표·므마·Tapology·Sherdog 교차 확인</span>
-      </div>
-    </div>
-    <div class="events" id="eventList"></div>
-  </section>
+      <div class="portal-grid">
+        <article class="pcard" aria-labelledby="pvScheduleTitle">
+          <header class="pcard-head">
+            <div><span class="pcard-eyebrow">01 · Schedule</span><h3 class="pcard-title" id="pvScheduleTitle">다가오는 대회</h3></div>
+            <a class="pcard-more" href="#schedule">전체 일정 →</a>
+          </header>
+          <div class="pcard-body"><div class="plist" id="homeEvents"></div></div>
+        </article>
 
-  <!-- ================= 3. 최신 소식 ================= -->
-  <section id="news" class="sec wrap" aria-labelledby="newsTitle">
-    <div class="sec-head">
-      <div class="sec-head-main">
-        <div class="sec-eyebrow"><i></i>02 · News</div>
-        <h2 class="sec-title" id="newsTitle">최신 MMA 소식</h2>
-        <p class="sec-sub">유튜브·인스타그램·스레드·틱톡에 올린 소식을 더 자세히. 카드를 누르면 전체 타임라인·전적표·공식 출처가 담긴 상세 기사가 열리고, 기사마다 고유 링크(#news/…)로 바로 공유할 수 있습니다.</p>
-      </div>
-      <div class="sec-side"><span class="sec-count" id="newsCount">기사 9 · 갱신 2026-12-28</span></div>
-    </div>
-    <div class="news-grid" id="newsList"></div>
-  </section>
+        <article class="pcard" aria-labelledby="pvNewsTitle">
+          <header class="pcard-head">
+            <div><span class="pcard-eyebrow">02 · News</span><h3 class="pcard-title" id="pvNewsTitle">최신 소식</h3></div>
+            <a class="pcard-more" href="#news">소식 전체 →</a>
+          </header>
+          <div class="pcard-body"><div class="plist" id="homeNews"></div></div>
+        </article>
 
-  <!-- ================= 4. 주목할 선수 ================= -->
-  <section id="fighters" class="sec wrap" aria-labelledby="fightersTitle">
-    <div class="sec-head">
-      <div class="sec-head-main">
-        <div class="sec-eyebrow"><i></i>03 · Fighters</div>
-        <h2 class="sec-title" id="fightersTitle">주목할 한국인 선수</h2>
-        <p class="sec-sub">검증된 전적·소속·다음 경기만 담았습니다. 전적 바는 공식 전적의 승·패 비율이며, 응원하기와 관심 등록으로 다음 소식의 신호를 남길 수 있습니다. (과장·추정 수치는 넣지 않았습니다)</p>
-      </div>
-      <div class="sec-side">
-        <span class="sec-count" id="fighterCount">선수 10</span>
-        <span class="sec-updated" id="updatedFighters">최종 정보 갱신: 2026-12-28 · 공식 발표·므마·Tapology·Sherdog 교차 확인</span>
-      </div>
-    </div>
-    <div class="fighters" id="fighterList"></div>
-  </section>
+        <article class="pcard" aria-labelledby="pvFightersTitle">
+          <header class="pcard-head">
+            <div><span class="pcard-eyebrow">03 · Fighters</span><h3 class="pcard-title" id="pvFightersTitle">주목할 선수</h3></div>
+            <a class="pcard-more" href="#fighters">선수 전체 →</a>
+          </header>
+          <div class="pcard-body"><div class="plist" id="homeFighters"></div></div>
+        </article>
 
-  <!-- ================= 5. MMA 용품 (쇼핑) ================= -->
-  <section id="gear" class="sec wrap" aria-labelledby="gearTitle">
-    <div class="sec-head">
-      <div class="sec-head-main">
-        <div class="sec-eyebrow"><i></i>04 · Shop</div>
-        <h2 class="sec-title" id="gearTitle">MMA 용품 큐레이션 <span class="soon-badge">쿠팡 파트너스 준비 중</span></h2>
-        <p class="sec-sub">입문부터 실전·리커버리까지 카테고리별로 직접 고른 기준으로 정리했습니다. 버튼을 누르면 쿠팡 검색으로 이동하며, 가격·재고·배송 조건은 쿠팡에서 확인해야 합니다.</p>
+        <article class="pcard" aria-labelledby="pvShopTitle">
+          <header class="pcard-head">
+            <div><span class="pcard-eyebrow">04 · Shop</span><h3 class="pcard-title" id="pvShopTitle">MMA 용품 <span class="soon-badge">쿠팡 파트너스 준비 중</span></h3></div>
+            <a class="pcard-more" href="#shop">용품 전체 →</a>
+          </header>
+          <div class="pcard-body">
+            <p class="pnote" id="homeShopNote"></p>
+            <div class="plist" id="homeShop"></div>
+          </div>
+        </article>
+
+        <article class="pcard wide" aria-labelledby="pvSponsorTitle">
+          <header class="pcard-head">
+            <div><span class="pcard-eyebrow">05 · Sponsor</span><h3 class="pcard-title" id="pvSponsorTitle">선수 스폰서 <span class="soon-badge">오픈 준비 중 · 추후 오픈</span></h3></div>
+            <a class="pcard-more" href="#sponsor">미리보기 보기 →</a>
+          </header>
+          <div class="pcard-body">
+            <p class="pnote">팬 포털과 MMA 용품을 먼저 키우고, 선수 스폰서십(비공개 입찰·티셔츠 광고 위치)은 파일럿 준비가 끝난 뒤 순차 오픈합니다. 지금은 데모 미리보기만 체험할 수 있습니다.</p>
+            <div class="teaser-facts" id="homeSponsorFacts"></div>
+          </div>
+        </article>
       </div>
-      <div class="sec-side"><span class="sec-count" id="gearCount">전체 16개</span></div>
+    </section>
+
+  <section class="follow-sec wrap" aria-label="세컨노트 4채널 팔로우">
+    <div class="follow-card">
+      <div class="follow-copy">
+        <div class="sec-eyebrow"><i></i>Follow · @seconnote</div>
+        <h2>세컨노트 4채널에서 매일 MMA 소식 받기</h2>
+        <p>유튜브 쇼츠 · 인스타그램 · 스레드 · 틱톡에 매일 국내·해외 MMA 소식과 경기 결과를 올립니다. 채널에서 보신 소식의 전체 타임라인과 출처는 이 홈페이지에 자세히 담습니다.</p>
+      </div>
+      <div class="follow-links" id="followLinksMain"></div>
     </div>
+  </section>
+  </div>
+
+  <!-- ================= VIEW · 일정·대회 ================= -->
+  <div class="view" id="view-schedule" data-view="schedule" hidden>
+    <section class="wrap page-sec" aria-labelledby="scheduleTitle">
+      <div class="sec-head">
+        <div class="sec-head-main">
+          <div class="sec-eyebrow"><i></i>01 · Schedule</div>
+          <h1 class="sec-title" id="scheduleTitle">대회 일정</h1>
+          <p class="sec-sub">확인된 날짜·장소·대진만 정리했습니다. 한국 시간 기준이며 아직 발표되지 않은 항목은 ‘확인 예정’·‘미정’으로 표기합니다. D-day 배지는 오늘 날짜(한국 시간)로 자동 계산됩니다.</p>
+        </div>
+        <div class="sec-side">
+          <span class="sec-count" id="eventCount">다가오는 대회 7</span>
+          <span class="sec-updated" id="updatedSchedule">최종 정보 갱신: 2026-12-28 · 공식 발표·므마·Tapology·Sherdog 교차 확인</span>
+        </div>
+      </div>
+      <div class="toolbar" aria-label="대회 필터">
+        <div class="filter-row">
+          <span class="filter-lab">단체</span>
+          <div class="chips" id="schedOrgChips" role="tablist" aria-label="단체 필터"></div>
+        </div>
+        <div class="filter-row">
+          <span class="filter-lab">상태</span>
+          <div class="chips" id="schedWhenChips" role="tablist" aria-label="대회 상태 필터"></div>
+        </div>
+      </div>
+      <div class="events" id="eventList"></div>
+    </section>
+  </div>
+
+  <!-- ================= VIEW · 소식 ================= -->
+  <div class="view" id="view-news" data-view="news" hidden>
+    <section class="wrap page-sec" aria-labelledby="newsTitle">
+      <div class="sec-head">
+        <div class="sec-head-main">
+          <div class="sec-eyebrow"><i></i>02 · News</div>
+          <h1 class="sec-title" id="newsTitle">최신 MMA 소식</h1>
+          <p class="sec-sub">유튜브·인스타그램·스레드·틱톡에 올린 소식을 더 자세히. 카드를 누르면 전체 타임라인·전적표·공식 출처가 담긴 상세 기사 페이지로 이동하고, 기사마다 고유 링크(#news/…)로 바로 공유할 수 있습니다.</p>
+        </div>
+        <div class="sec-side"><span class="sec-count" id="newsCount">기사 9 · 갱신 2026-12-28</span></div>
+      </div>
+      <div class="toolbar" aria-label="소식 필터·검색">
+        <div class="news-tools">
+          <div class="chips" id="newsChips" role="tablist" aria-label="소식 카테고리"></div>
+          <div class="search-box" id="newsSearchBox">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/></svg>
+            <input type="search" id="newsSearch" placeholder="제목·내용·출처 검색 (예: 김태인)" autocomplete="off" aria-label="소식 검색">
+            <button class="search-clear" type="button" data-act="news-clear" aria-label="검색어 지우기">×</button>
+          </div>
+        </div>
+      </div>
+      <div class="news-grid" id="newsList"></div>
+    </section>
+  </div>
+
+  <!-- ================= VIEW · 상세 기사 ================= -->
+  <div class="view" id="view-article" data-view="article" hidden>
+    <div class="wrap art-page">
+      <div class="art-topbar">
+        <a class="art-back" href="#news"><span aria-hidden="true">←</span> 소식 목록</a>
+        <span class="art-crumb">SECONNOTE · MMA NEWS ARTICLE</span>
+      </div>
+      <div id="artPageBody"></div>
+    </div>
+  </div>
+
+  <!-- ================= VIEW · 선수 ================= -->
+  <div class="view" id="view-fighters" data-view="fighters" hidden>
+    <section class="wrap page-sec" aria-labelledby="fightersTitle">
+      <div class="sec-head">
+        <div class="sec-head-main">
+          <div class="sec-eyebrow"><i></i>03 · Fighters</div>
+          <h1 class="sec-title" id="fightersTitle">주목할 한국인 선수</h1>
+          <p class="sec-sub">검증된 전적·소속·다음 경기만 담았습니다. 전적 바는 공식 전적의 승·패 비율이며, 응원하기와 관심 등록으로 다음 소식의 신호를 남길 수 있습니다. (과장·추정 수치는 넣지 않았습니다)</p>
+        </div>
+        <div class="sec-side">
+          <span class="sec-count" id="fighterCount">선수 10</span>
+          <span class="sec-updated" id="updatedFighters">최종 정보 갱신: 2026-12-28 · 공식 발표·므마·Tapology·Sherdog 교차 확인</span>
+        </div>
+      </div>
+      <div class="toolbar" aria-label="선수 필터·검색">
+        <div class="filter-row">
+          <span class="filter-lab">단체</span>
+          <div class="chips" id="fightOrgChips" role="tablist" aria-label="단체 필터"></div>
+        </div>
+        <div class="filter-row">
+          <span class="filter-lab">체급</span>
+          <div class="chips" id="fightDivChips" role="tablist" aria-label="체급 필터"></div>
+        </div>
+        <div class="search-box" id="fightSearchBox">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/></svg>
+          <input type="search" id="fightSearch" placeholder="선수명·소속·체급 검색 (예: UFC, 밴텀급)" autocomplete="off" aria-label="선수 검색">
+          <button class="search-clear" type="button" data-act="fight-clear" aria-label="검색어 지우기">×</button>
+        </div>
+      </div>
+      <div class="fighters" id="fighterList"></div>
+    </section>
+  </div>
+
+  <!-- ================= VIEW · MMA 용품 ================= -->
+  <div class="view" id="view-shop" data-view="shop" hidden>
+    <section class="wrap page-sec" aria-labelledby="gearTitle">
+      <div class="sec-head">
+        <div class="sec-head-main">
+          <div class="sec-eyebrow"><i></i>04 · Shop</div>
+          <h1 class="sec-title" id="gearTitle">MMA 용품 큐레이션 <span class="soon-badge">쿠팡 파트너스 준비 중</span></h1>
+          <p class="sec-sub">입문부터 실전·리커버리까지 카테고리별로 직접 고른 기준으로 정리했습니다. 버튼을 누르면 쿠팡 검색으로 이동하며, 가격·재고·배송 조건은 쿠팡에서 확인해야 합니다.</p>
+        </div>
+        <div class="sec-side"><span class="sec-count" id="gearCount">전체 16개</span></div>
+      </div>
 
     <div class="aff-notice" id="affiliateNotice" role="note">
       <b>준비 안내</b><span>제휴 링크 연결 전입니다. 쿠팡 파트너스 가입·연결 시 상단에 공정위 문구가 자동 표시됩니다. 지금은 쿠팡 검색으로 연결됩니다.</span>
@@ -705,35 +922,25 @@
     <div class="chips" id="gearChips" role="tablist" aria-label="용품 카테고리"></div>
     <div class="gear-grid" id="gearGrid"></div>
     <p class="gear-note">※ 표시된 용품은 특정 브랜드·모델을 지정하지 않은 카테고리 예시이며, 레벨 배지(입문·스파링·실전·리커버리·홈트)는 훈련 단계를 기준으로 한 큐레이션 표시입니다. 가격·재고·배송 조건은 쿠팡에서 확인하세요. 보충제는 의약품이 아닌 식품이며, 섭취 전 성분과 본인 건강 상태를 확인해야 합니다. 쿠팡 파트너스 링크가 연결되면 카드 버튼이 제휴 링크로 바뀌고 상단에 공정위 문구가 자동 표시됩니다.</p>
-  </section>
+    </section>
+  </div>
 
-  <!-- ================= 6. 세컨노트 4채널 팔로우 바 ================= -->
-  <section class="follow-sec wrap" aria-label="세컨노트 4채널 팔로우">
-    <div class="follow-card">
-      <div class="follow-copy">
-        <div class="sec-eyebrow"><i></i>Follow · @seconnote</div>
-        <h2>세컨노트 4채널에서 매일 MMA 소식 받기</h2>
-        <p>유튜브 쇼츠 · 인스타그램 · 스레드 · 틱톡에 매일 국내·해외 MMA 소식과 경기 결과를 올립니다. 채널에서 보신 소식의 전체 타임라인과 출처는 이 홈페이지에 자세히 담습니다.</p>
+  <!-- ================= VIEW · 스폰서 (오픈 준비) ================= -->
+  <div class="view" id="view-sponsor" data-view="sponsor" hidden>
+    <section class="wrap page-sec" aria-labelledby="sponsorTitle">
+      <div class="sec-head">
+        <div class="sec-head-main">
+          <div class="sec-eyebrow"><i></i>05 · Sponsor</div>
+          <h1 class="sec-title" id="sponsorTitle">선수 스폰서 <span class="soon-badge">오픈 준비 중 · 추후 오픈</span></h1>
+          <p class="sec-sub">팬 포털과 MMA 용품을 먼저 키우고, 선수 스폰서십(비공개 입찰·티셔츠 광고 위치)은 파일럿 준비가 끝난 뒤 순차 오픈합니다. 지금은 미리보기(데모)만 체험할 수 있습니다.</p>
+        </div>
       </div>
-      <div class="follow-links" id="followLinksMain"></div>
-    </div>
-  </section>
-
-  <!-- ================= 7. 스폰서 (오픈 준비) ================= -->
-  <section id="sponsor" class="sec wrap" aria-labelledby="sponsorTitle">
-    <div class="sec-head">
-      <div class="sec-head-main">
-        <div class="sec-eyebrow"><i></i>05 · Sponsor</div>
-        <h2 class="sec-title" id="sponsorTitle">선수 스폰서 <span class="soon-badge">오픈 준비 중 · 추후 오픈</span></h2>
-        <p class="sec-sub">팬 포털과 MMA 용품을 먼저 키우고, 선수 스폰서십(비공개 입찰·티셔츠 광고 위치)은 파일럿 준비가 끝난 뒤 순차 오픈합니다. 지금은 미리보기(데모)만 체험할 수 있습니다.</p>
+      <div class="sponsor-banner"><b>준비 중 안내</b><span>아래 입찰 시뮬레이터·D+7 리포트·출전 등록은 모두 데모 미리보기이며 실제 계약·결제가 아닙니다. 입력한 내용은 이 기기에만 저장됩니다.</span></div>
+      <div class="jump-links" aria-label="스폰서 미리보기 바로가기">
+        <a href="#sponsor" data-jump="bid">비공개 입찰 시뮬레이터 ↓</a>
+        <a href="#sponsor" data-jump="report">D+7 리포트 샘플 ↓</a>
+        <a href="#sponsor" data-jump="register">선수 출전 등록 ↓</a>
       </div>
-    </div>
-    <div class="sponsor-banner"><b>준비 중 안내</b><span>아래 입찰 시뮬레이터·D+7 리포트·출전 등록은 모두 데모 미리보기이며 실제 계약·결제가 아닙니다. 입력한 내용은 이 기기에만 저장됩니다.</span></div>
-    <div class="jump-links" aria-label="스폰서 미리보기 바로가기">
-      <a href="#bid">비공개 입찰 시뮬레이터 ↓</a>
-      <a href="#report">D+7 리포트 샘플 ↓</a>
-      <a href="#register">선수 출전 등록 ↓</a>
-    </div>
 
     <!-- 7-1. 비공개 입찰 -->
     <div id="bid" class="subsec">
@@ -897,7 +1104,8 @@
         <p class="rec-empty" id="regEmpty">아직 등록된 출전 정보가 없습니다.</p>
       </div>
     </div>
-  </section>
+    </section>
+  </div>
 
 </main>
 
@@ -929,17 +1137,7 @@
   </div>
 </footer>
 
-<!-- ================= 상세 기사 모달 ================= -->
-<div class="article-modal" id="articleModal" hidden>
-  <div class="article-card" role="dialog" aria-modal="true" aria-labelledby="artTitle" tabindex="-1">
-    <div class="article-bar">
-      <span class="article-bar-title">SECONNOTE · MMA NEWS ARTICLE</span>
-      <button class="icon-btn" type="button" id="artClose" aria-label="기사 닫기">×</button>
-    </div>
-    <div class="article-scroll" id="artBody"></div>
-  </div>
-</div>
-
+<!-- ================= 선수 프로필 모달 ================= -->
 <!-- ================= 선수 프로필 모달 ================= -->
 <div class="article-modal" id="fighterModal" hidden>
   <div class="article-card" role="dialog" aria-modal="true" aria-labelledby="fpTitle" tabindex="-1">
@@ -951,6 +1149,7 @@
   </div>
 </div>
 
+<!-- ================= 출전 등록 모달 ================= -->
 <!-- ================= 출전 등록 모달 ================= -->
 <div class="modal" id="regModal" hidden>
   <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="regModalTitle" tabindex="-1">
@@ -1655,6 +1854,22 @@ var SN_DATA = {
     toast(on ? '관심 등록을 해제했습니다' : '관심 등록 (데모)');
   }
 
+  /* ---------- chip helper (keeps horizontal scroll + keyboard focus) ---------- */
+  function renderChips(box, html) {
+    if (!box) return;
+    var hadFocus = box.contains(document.activeElement);
+    var sl = box.scrollLeft;
+    box.innerHTML = html;
+    box.scrollLeft = sl;
+    if (hadFocus) {
+      var on = box.querySelector('.chip.is-on');
+      if (on && on.focus) { try { on.focus({ preventScroll: true }); } catch (e) { on.focus(); } }
+    }
+  }
+  function chipHtml(on, act, attr, val, label) {
+    return '<button class="chip' + (on ? ' is-on' : '') + '" type="button" role="tab" aria-selected="' + (on ? 'true' : 'false') + '" data-act="' + act + '" ' + attr + '="' + esc(val) + '">' + esc(label) + '</button>';
+  }
+
   /* ---------- render: LAST_UPDATED ('최종 정보 갱신') ---------- */
   function renderUpdated() {
     var t = '최종 정보 갱신: ' + LAST_UPDATED + ' · 공식 발표·므마·Tapology·Sherdog 교차 확인';
@@ -1662,19 +1877,15 @@ var SN_DATA = {
     if ($('#updatedFighters')) $('#updatedFighters').textContent = t;
     if ($('#heroUpdated')) $('#heroUpdated').textContent = LAST_UPDATED;
     if ($('#footUpdated')) $('#footUpdated').textContent = '최종 정보 갱신: ' + LAST_UPDATED + ' (KST) · 공식 발표·므마·Tapology·Sherdog 교차 확인';
-    var nc = $('#newsCount'); if (nc) nc.textContent = '기사 ' + NEWS.length + ' · 갱신 ' + LAST_UPDATED;
   }
 
-  /* ---------- render: header date, hero D-day, follow links ---------- */
+  /* ---------- render: header date, follow links, hero subs ---------- */
   function renderHeadDate() {
     var el = $('#headDate'); if (!el) return;
     var d = new Date(Date.now() + 9 * 3600 * 1000);
     var wd = ['일', '월', '화', '수', '목', '금', '토'][d.getUTCDay()];
     var mm = d.getUTCMonth() + 1, dd = d.getUTCDate();
     el.textContent = d.getUTCFullYear() + '.' + (mm < 10 ? '0' + mm : mm) + '.' + (dd < 10 ? '0' + dd : dd) + ' (' + wd + ') KST';
-  }
-  function renderHeroDday() {
-    var el = $('#heroDday'); if (el) el.textContent = ddayLabel(daysUntil('2026-12-31'));
   }
   function renderFollow() {
     var box = $('#followLinksMain'); if (box) box.innerHTML = followLinksHtml();
@@ -1685,7 +1896,7 @@ var SN_DATA = {
     var slugs = ['kimtaein-ufc', 'rizin6-asakura'];
     var items = slugs.map(function (s) { return ART_BY_SLUG[s]; }).filter(Boolean);
     box.innerHTML = items.map(function (n) {
-      return '<a class="hero-sub" href="#news/' + esc(n.slug) + '" data-act="open-article" data-slug="' + esc(n.slug) + '">' +
+      return '<a class="hero-sub" href="#news/' + esc(n.slug) + '">' +
         '<span class="cat-badge tone-' + n.tone + '">' + esc(n.cat) + '</span>' +
         '<span class="hero-sub-main"><b>' + esc(n.title) + '</b><span>' + esc(n.date) + ' · ' + esc(n.src) + '</span></span>' +
         '<span class="hero-sub-arrow" aria-hidden="true">→</span>' +
@@ -1693,63 +1904,181 @@ var SN_DATA = {
     }).join('');
   }
 
-  /* ---------- render: events ---------- */
-  function renderEvents() {
+  /* ---------- render: HOME portal previews ---------- */
+  function renderHomePortal() {
+    var evBox = $('#homeEvents');
+    if (evBox) {
+      var up = EVENTS.slice().sort(function (a, b) { return a.date < b.date ? -1 : (a.date > b.date ? 1 : 0); })
+        .filter(function (m) { return m.status !== '취소' && daysUntil(m.date) >= 0; }).slice(0, 3);
+      evBox.innerHTML = up.map(function (m) {
+        var n = daysUntil(m.date);
+        var label = fmtDateKo(m.date);
+        var hasPair = !!(m.a && m.b);
+        return '<a class="prow" href="#schedule">' +
+          '<span class="prow-top"><span class="org-badge ' + orgClass(m.org) + '">' + esc(m.org) + '</span>' +
+          '<span class="prow-date">' + esc(label) + '</span><span class="dday sm">' + esc(ddayLabel(n)) + '</span></span>' +
+          '<b class="prow-title">' + esc(m.name) + '</b>' +
+          '<span class="prow-sub">' + (hasPair ? esc(m.a) + ' <span class="vs">vs</span> ' + esc(m.b) : '대진 미정 · ' + esc(m.detail)) + '</span>' +
+        '</a>';
+      }).join('');
+    }
+
+    var nwBox = $('#homeNews');
+    if (nwBox) {
+      nwBox.innerHTML = NEWS.slice(0, 3).map(function (n) {
+        var thumb = n.cover
+          ? '<span class="pthumb"><img src="' + esc(n.cover) + '" width="560" height="700" alt="" loading="lazy"></span>'
+          : '<span class="pthumb"><span style="color:' + (TONE_COLOR[n.tone] || '#C6FF00') + '">' + esc(n.cat) + '</span></span>';
+        return '<a class="prow prow-row" href="#news/' + esc(n.slug) + '">' + thumb +
+          '<span class="prow-main">' +
+            '<span class="prow-top"><span class="cat-badge tone-' + n.tone + '">' + esc(n.cat) + '</span><span class="prow-date">' + esc(n.date) + ' · ' + esc(n.time) + '</span></span>' +
+            '<b class="prow-title clamp2">' + esc(n.title) + '</b>' +
+          '</span></a>';
+      }).join('');
+    }
+
+    var fBox = $('#homeFighters');
+    if (fBox) {
+      fBox.innerHTML = FIGHTERS.slice(0, 4).map(function (f) {
+        var next = f.nextDate ? '<span class="dday sm">' + esc(ddayLabel(daysUntil(f.nextDate))) + '</span>' : '';
+        return '<a class="prow prow-row" href="#fighters" data-act="goto-fighter" data-fid="' + esc(f.id) + '">' +
+          '<span class="f-avatar sm" aria-hidden="true">' + esc(f.name.charAt(0)) + '</span>' +
+          '<span class="prow-main">' +
+            '<span class="pf-name">' + esc(f.name) + '<span class="org-badge ' + orgClass(f.org) + '">' + esc(f.org) + '</span></span>' +
+            '<span class="prow-sub">' + esc(f.div) + (f.rec ? ' · ' + esc(f.rec) : '') + '</span>' +
+          '</span>' + next +
+        '</a>';
+      }).join('');
+    }
+
+    var sBox = $('#homeShop');
+    if (sBox) {
+      var starters = GEAR.filter(function (g) { return g.feat > 0; }).sort(function (a, b) { return a.feat - b.feat; });
+      sBox.innerHTML = starters.map(function (g) {
+        return '<a class="prow prow-row" href="#shop?cat=' + encodeURIComponent(g.cat) + '">' +
+          '<span class="start-num sm">' + g.feat + '</span>' +
+          '<span class="prow-main"><b class="prow-title">' + esc(g.name) + '</b>' +
+          '<span class="prow-sub">' + esc(G_CAT_LABEL[g.cat] || '') + ' · ' + esc(g.level || '') + '</span></span>' +
+          '<span class="parrow" aria-hidden="true">→</span>' +
+        '</a>';
+      }).join('');
+    }
+    var shopNote = $('#homeShopNote');
+    if (shopNote) {
+      shopNote.textContent = AFFILIATE_ACTIVE
+        ? '제휴 링크가 연결되어 있습니다. 가격·재고·배송 조건은 쿠팡에서 확인하세요.'
+        : '제휴 링크 준비 중 · 지금은 쿠팡 검색으로 연결됩니다. 입문은 글러브 → 핸드랩 → 마우스가드 → 신가드 순서가 좋습니다.';
+    }
+
+    var sfBox = $('#homeSponsorFacts');
+    if (sfBox) {
+      var minPrice = ZONES.length ? Math.min.apply(null, ZONES.map(function (z) { return z.price; })) : 0;
+      sfBox.innerHTML =
+        '<div class="teaser-fact"><b>' + ZONES.length + '</b><span>티셔츠 광고 위치 (앞·뒤)</span></div>' +
+        '<div class="teaser-fact"><b>' + esc(won(minPrice)) + '~</b><span>위치별 예시 최저 입찰가</span></div>' +
+        '<div class="teaser-fact"><b>D+7</b><span>경기 7일 뒤 실측 노출 리포트 샘플</span></div>';
+    }
+  }
+
+  /* ---------- render: SCHEDULE (filters: org / upcoming-past) ---------- */
+  var schedState = { org: 'all', when: 'upcoming' };
+  var SCHED_ORG_ORDER = ['RIZIN', '링챔피언십', 'UFC', '판크라스', '로드FC'];
+
+  function schedOrgList() {
+    var present = {};
+    EVENTS.forEach(function (m) { present[m.org] = 1; });
+    var out = SCHED_ORG_ORDER.filter(function (o) { return present[o]; });
+    Object.keys(present).forEach(function (o) { if (out.indexOf(o) < 0) out.push(o); });
+    return out;
+  }
+  function renderScheduleChips() {
+    var orgBox = $('#schedOrgChips');
+    if (orgBox) {
+      renderChips(orgBox, chipHtml(schedState.org === 'all', 'sched-org', 'data-org', 'all', '전체') +
+        schedOrgList().map(function (o) {
+          return chipHtml(schedState.org === o, 'sched-org', 'data-org', o, o);
+        }).join(''));
+    }
+    var whenBox = $('#schedWhenChips');
+    if (whenBox) {
+      var opts = [{ k: 'upcoming', l: '다가오는 대회' }, { k: 'past', l: '지난/취소' }];
+      renderChips(whenBox, opts.map(function (o) {
+        return chipHtml(schedState.when === o.k, 'sched-when', 'data-when', o.k, o.l);
+      }).join(''));
+    }
+  }
+  function eventCardHtml(m) {
+    var n = daysUntil(m.date), cancelled = m.status === '취소', ended = cancelled || n < 0;
+    var io = isInterest('m.' + m.id);
+    var hasPair = !!(m.a && m.b);
+    var ca = num('sn.vote.' + m.id + '.a'), cb = num('sn.vote.' + m.id + '.b');
+    var badge = cancelled ? '취소' : ddayLabel(n);
+    var label = m.dateLabel || (fmtDateKo(m.date) + (m.timeLabel ? ' · ' + m.timeLabel : ''));
+    var statusNow = cancelled ? '취소' : (n < 0 ? '종료' : (n === 0 ? '진행중' : '예정'));
+    var mainHtml = hasPair
+      ? '<p class="event-main">' + esc(m.a) + ' <span class="vs">vs</span> ' + esc(m.b) + '</p>'
+      : '<p class="event-main is-tbd">대진 미정</p>';
+    var actions = hasPair
+      ? '<div class="event-actions">' +
+          '<button class="btn vote-btn" type="button" data-act="toggle-vote" data-match="' + esc(m.id) + '" aria-expanded="false" aria-controls="vp-' + esc(m.id) + '">한 줄 응원 / 투표</button>' +
+          '<button class="btn ghost interest-btn' + (io ? ' is-on' : '') + '" type="button" data-act="interest" data-id="m.' + esc(m.id) + '" aria-pressed="' + (io ? 'true' : 'false') + '">' + interestLabel(io) + '</button>' +
+        '</div>'
+      : '<div class="event-actions">' +
+          '<button class="btn ghost interest-btn' + (io ? ' is-on' : '') + '" type="button" data-act="interest" data-id="m.' + esc(m.id) + '" aria-pressed="' + (io ? 'true' : 'false') + '">' + interestLabel(io) + '</button>' +
+        '</div>';
+    var votePanel = hasPair
+      ? '<div class="vote-panel" id="vp-' + esc(m.id) + '" hidden>' +
+          '<div class="vote-options">' +
+            '<button class="vote-opt" type="button" data-act="vote" data-match="' + esc(m.id) + '" data-side="a" aria-label="' + esc(m.a) + ' 응원 +1"><b>' + esc(m.a) + '</b><span>응원 +1<em data-count="a">' + ca + '</em></span></button>' +
+            '<button class="vote-opt" type="button" data-act="vote" data-match="' + esc(m.id) + '" data-side="b" aria-label="' + esc(m.b) + ' 응원 +1"><b>' + esc(m.b) + '</b><span>응원 +1<em data-count="b">' + cb + '</em></span></button>' +
+          '</div>' +
+          '<form class="cheer-row" data-act="cheer-form" data-match="' + esc(m.id) + '" novalidate>' +
+            '<label class="sr" for="ch-' + esc(m.id) + '">한 줄 응원</label>' +
+            '<input id="ch-' + esc(m.id) + '" type="text" maxlength="40" placeholder="한 줄 응원을 남겨보세요 (최대 40자)" autocomplete="off">' +
+            '<button class="btn ghost sm" type="submit">응원 남기기</button>' +
+          '</form>' +
+          '<ul class="cheer-list" id="cl-' + esc(m.id) + '" aria-label="내가 남긴 한 줄 응원"></ul>' +
+          '<p class="hint">데모 · 응원·투표·한 줄 응원은 이 기기에만 저장됩니다.</p>' +
+        '</div>'
+      : '';
+    return '<article class="event" data-event="' + esc(m.id) + '" data-status="' + statusNow + '">' +
+      '<div class="event-top"><span class="org-badge ' + orgClass(m.org) + '">' + esc(m.org) + '</span><span class="event-date">' + esc(label) + '</span><span class="dday' + (ended ? ' is-off' : '') + '">' + esc(badge) + '</span></div>' +
+      '<h3 class="event-title">' + esc(m.name) + '</h3>' +
+      mainHtml +
+      '<p class="event-detail">' + esc(m.detail) + '</p>' +
+      '<dl class="event-meta">' +
+        '<dt>장소</dt><dd>' + esc(m.venue) + '</dd>' +
+        '<dt>중계</dt><dd>' + esc(m.broadcast) + '</dd>' +
+        '<dt>출처</dt><dd>' + esc(m.sourceName) + (m.sourceUrl ? ' · <a class="src-link" href="' + esc(m.sourceUrl) + '" target="_blank" rel="noopener">원문 ↗</a>' : '') + '</dd>' +
+      '</dl>' +
+      (m.note ? '<p class="event-note">' + esc(m.note) + '</p>' : '') +
+      actions + votePanel +
+    '</article>';
+  }
+  function renderSchedule() {
+    renderScheduleChips();
     var box = $('#eventList'); if (!box) return;
-    var upcoming = EVENTS.slice().sort(function (a, b) { return a.date < b.date ? -1 : (a.date > b.date ? 1 : 0); });
-    box.innerHTML = upcoming.map(function (m) {
-      var n = daysUntil(m.date), cancelled = m.status === '취소', ended = cancelled || n < 0;
-      var io = isInterest('m.' + m.id);
-      var hasPair = !!(m.a && m.b);
-      var ca = num('sn.vote.' + m.id + '.a'), cb = num('sn.vote.' + m.id + '.b');
-      var badge = cancelled ? '취소' : ddayLabel(n);
-      var label = m.dateLabel || (fmtDateKo(m.date) + (m.timeLabel ? ' · ' + m.timeLabel : ''));
-      var statusNow = cancelled ? '취소' : (n < 0 ? '종료' : (n === 0 ? '진행중' : '예정'));
-      var mainHtml = hasPair
-        ? '<p class="event-main">' + esc(m.a) + ' <span class="vs">vs</span> ' + esc(m.b) + '</p>'
-        : '<p class="event-main is-tbd">대진 미정</p>';
-      var actions = hasPair
-        ? '<div class="event-actions">' +
-            '<button class="btn vote-btn" type="button" data-act="toggle-vote" data-match="' + esc(m.id) + '" aria-expanded="false" aria-controls="vp-' + esc(m.id) + '">한 줄 응원 / 투표</button>' +
-            '<button class="btn ghost interest-btn' + (io ? ' is-on' : '') + '" type="button" data-act="interest" data-id="m.' + esc(m.id) + '" aria-pressed="' + (io ? 'true' : 'false') + '">' + interestLabel(io) + '</button>' +
-          '</div>'
-        : '<div class="event-actions">' +
-            '<button class="btn ghost interest-btn' + (io ? ' is-on' : '') + '" type="button" data-act="interest" data-id="m.' + esc(m.id) + '" aria-pressed="' + (io ? 'true' : 'false') + '">' + interestLabel(io) + '</button>' +
-          '</div>';
-      var votePanel = hasPair
-        ? '<div class="vote-panel" id="vp-' + esc(m.id) + '" hidden>' +
-            '<div class="vote-options">' +
-              '<button class="vote-opt" type="button" data-act="vote" data-match="' + esc(m.id) + '" data-side="a" aria-label="' + esc(m.a) + ' 응원 +1"><b>' + esc(m.a) + '</b><span>응원 +1<em data-count="a">' + ca + '</em></span></button>' +
-              '<button class="vote-opt" type="button" data-act="vote" data-match="' + esc(m.id) + '" data-side="b" aria-label="' + esc(m.b) + ' 응원 +1"><b>' + esc(m.b) + '</b><span>응원 +1<em data-count="b">' + cb + '</em></span></button>' +
-            '</div>' +
-            '<form class="cheer-row" data-act="cheer-form" data-match="' + esc(m.id) + '" novalidate>' +
-              '<label class="sr" for="ch-' + esc(m.id) + '">한 줄 응원</label>' +
-              '<input id="ch-' + esc(m.id) + '" type="text" maxlength="40" placeholder="한 줄 응원을 남겨보세요 (최대 40자)" autocomplete="off">' +
-              '<button class="btn ghost sm" type="submit">응원 남기기</button>' +
-            '</form>' +
-            '<ul class="cheer-list" id="cl-' + esc(m.id) + '" aria-label="내가 남긴 한 줄 응원"></ul>' +
-            '<p class="hint">데모 · 응원·투표·한 줄 응원은 이 기기에만 저장됩니다.</p>' +
-          '</div>'
-        : '';
-      return '<article class="event" data-event="' + esc(m.id) + '" data-status="' + statusNow + '">' +
-        '<div class="event-top"><span class="org-badge ' + orgClass(m.org) + '">' + esc(m.org) + '</span><span class="event-date">' + esc(label) + '</span><span class="dday' + (ended ? ' is-off' : '') + '">' + esc(badge) + '</span></div>' +
-        '<h3 class="event-title">' + esc(m.name) + '</h3>' +
-        mainHtml +
-        '<p class="event-detail">' + esc(m.detail) + '</p>' +
-        '<dl class="event-meta">' +
-          '<dt>장소</dt><dd>' + esc(m.venue) + '</dd>' +
-          '<dt>중계</dt><dd>' + esc(m.broadcast) + '</dd>' +
-          '<dt>출처</dt><dd>' + esc(m.sourceName) + (m.sourceUrl ? ' · <a class="src-link" href="' + esc(m.sourceUrl) + '" target="_blank" rel="noopener">원문 ↗</a>' : '') + '</dd>' +
-        '</dl>' +
-        (m.note ? '<p class="event-note">' + esc(m.note) + '</p>' : '') +
-        actions + votePanel +
-      '</article>';
-    }).join('');
-    upcoming.forEach(function (m) { if (m.a && m.b) renderCheers(m.id); });
+    var all = EVENTS.slice().sort(function (a, b) { return a.date < b.date ? -1 : (a.date > b.date ? 1 : 0); });
+    var filtered = all.filter(function (m) {
+      var cancelled = m.status === '취소';
+      var upcoming = !cancelled && daysUntil(m.date) >= 0;
+      if (schedState.when === 'upcoming' && !upcoming) return false;
+      if (schedState.when === 'past' && upcoming) return false;
+      if (schedState.org !== 'all' && m.org !== schedState.org) return false;
+      return true;
+    });
+    if (!filtered.length) {
+      box.innerHTML = '<div class="empty-box"><b>조건에 맞는 대회가 없습니다.</b>' +
+        (schedState.when === 'past' ? '종료·취소된 대회가 아직 없습니다. ‘다가오는 대회’에서 확인해 보세요.' : '단체 필터를 ‘전체’로 바꿔 확인해 보세요.') + '</div>';
+    } else {
+      box.innerHTML = filtered.map(eventCardHtml).join('');
+      filtered.forEach(function (m) { if (m.a && m.b) renderCheers(m.id); });
+    }
     var cnt = $('#eventCount');
     if (cnt) {
-      var f = upcoming.filter(function (m) { return m.status !== '취소' && daysUntil(m.date) >= 0; }).length;
-      cnt.textContent = '다가오는 대회 ' + f + ' · 전체 ' + upcoming.length;
+      var f = filtered.filter(function (m) { return m.status !== '취소' && daysUntil(m.date) >= 0; }).length;
+      var isDefault = schedState.org === 'all' && schedState.when === 'upcoming';
+      cnt.textContent = isDefault ? ('다가오는 대회 ' + f + ' · 전체 ' + all.length) : ('표시 ' + filtered.length + '건 · 전체 ' + all.length);
     }
   }
   function renderCheers(matchId) {
@@ -1767,7 +2096,8 @@ var SN_DATA = {
     }).join('');
   }
 
-  /* ---------- render: news ---------- */
+  /* ---------- render: NEWS (category chips + search) ---------- */
+  var newsState = { cat: 'all', q: '' };
   var NEWS_TILE_ICON = '<svg class="th-ico" viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="10" width="32" height="28" rx="4"/><path d="M14 18h20M14 24h20M14 30h12"/></svg>';
   function newsThumb(n) {
     if (n.cover) {
@@ -1776,34 +2106,68 @@ var SN_DATA = {
     var tc = TONE_COLOR[n.tone] || '#C6FF00';
     return '<span class="news-thumb" style="--tc:' + tc + '">' + NEWS_TILE_ICON + '<span class="th-txt" style="color:' + tc + '">' + esc(n.cat) + '</span></span>';
   }
-  function renderNews() {
+  function newsCats() {
+    var seen = {}, out = [];
+    NEWS.forEach(function (n) { if (!seen[n.cat]) { seen[n.cat] = 1; out.push(n.cat); } });
+    return out;
+  }
+  function renderNewsChips() {
+    var box = $('#newsChips'); if (!box) return;
+    var cats = ['all'].concat(newsCats());
+    renderChips(box, cats.map(function (c) {
+      return chipHtml(newsState.cat === c, 'news-cat', 'data-cat', c, c === 'all' ? '전체' : c);
+    }).join(''));
+  }
+  function newsMatches(n) {
+    if (newsState.cat !== 'all' && n.cat !== newsState.cat) return false;
+    var q = newsState.q.trim().toLowerCase();
+    if (!q) return true;
+    var hay = [n.title, n.sum, n.cat, n.src, n.date,
+      (n.summary || []).join(' '),
+      (n.body || []).map(function (b) { return b.h + ' ' + b.p; }).join(' '),
+      (n.relatedFighters || []).map(function (id) { return F_BY_ID[id] ? F_BY_ID[id].name : ''; }).join(' ')
+    ].join(' ').toLowerCase();
+    return q.split(/\s+/).every(function (w) { return hay.indexOf(w) >= 0; });
+  }
+  function newsCardHtml(n, i) {
+    return '<a class="news-card' + (i === 0 ? ' is-lead' : '') + '" href="#news/' + esc(n.slug) + '">' +
+      newsThumb(n) +
+      '<span class="news-body">' +
+        '<span class="news-top"><span class="cat-badge tone-' + n.tone + '">' + esc(n.cat) + '</span><span class="news-date">' + esc(n.date) + ' · ' + esc(n.time) + '</span></span>' +
+        '<h3 class="news-title">' + esc(n.title) + '</h3>' +
+        '<p class="news-sum">' + esc(n.sum) + '</p>' +
+        '<span class="news-foot"><span>' + esc(n.src) + '</span><span class="news-more">상세 기사 보기 →</span></span>' +
+      '</span>' +
+    '</a>';
+  }
+  function renderNewsList() {
+    renderNewsChips();
     var box = $('#newsList'); if (!box) return;
-    box.innerHTML = NEWS.map(function (n, i) {
-      return '<a class="news-card' + (i === 0 ? ' is-lead' : '') + '" href="#news/' + esc(n.slug) + '" data-act="open-article" data-slug="' + esc(n.slug) + '">' +
-        newsThumb(n) +
-        '<span class="news-body">' +
-          '<span class="news-top"><span class="cat-badge tone-' + n.tone + '">' + esc(n.cat) + '</span><span class="news-date">' + esc(n.date) + ' · ' + esc(n.time) + '</span></span>' +
-          '<h3 class="news-title">' + esc(n.title) + '</h3>' +
-          '<p class="news-sum">' + esc(n.sum) + '</p>' +
-          '<span class="news-foot"><span>' + esc(n.src) + '</span><span class="news-more">상세 기사 보기 →</span></span>' +
-        '</span>' +
-      '</a>';
-    }).join('');
+    var list = NEWS.filter(newsMatches);
+    if (!list.length) {
+      box.innerHTML = '<div class="empty-box"><b>조건에 맞는 소식이 없습니다.</b>' +
+        (newsState.q ? '‘' + esc(newsState.q) + '’ 검색 결과가 없습니다. 다른 단어로 검색하거나 필터를 초기화해 보세요.' : '카테고리를 ‘전체’로 바꿔 확인해 보세요.') +
+        '<br><button class="btn ghost sm" type="button" data-act="news-reset">필터 초기화</button></div>';
+    } else {
+      box.innerHTML = list.map(newsCardHtml).join('');
+    }
+    var cnt = $('#newsCount');
+    if (cnt) cnt.textContent = '기사 ' + list.length + (list.length !== NEWS.length ? ' / 전체 ' + NEWS.length : '') + ' · 갱신 ' + LAST_UPDATED;
+    var sb = $('#newsSearchBox'); if (sb) sb.classList.toggle('has-val', !!newsState.q);
   }
 
-  /* ---------- article modal ---------- */
-  var artModal = $('#articleModal'), artBody = $('#artBody'), artCard = artModal ? artModal.querySelector('.article-card') : null;
-  var artLastFocus = null;
+  /* ---------- article page (#news/<slug>) ---------- */
+  var artPageBody = $('#artPageBody');
   function articleHtml(a) {
     var html = '<div class="art-body-inner">';
     if (a.cover) html += '<span class="art-cover"><img src="' + esc(a.cover) + '" width="560" height="700" alt=""></span>';
     html += '<div class="art-catrow"><span class="cat-badge tone-' + a.tone + '">' + esc(a.cat) + '</span><span class="art-date">' + esc(a.date) + ' ' + esc(a.time) + '</span></div>';
-    html += '<h2 class="art-title" id="artTitle">' + esc(a.title) + '</h2>';
+    html += '<h1 class="art-title" id="artTitle">' + esc(a.title) + '</h1>';
     html += '<p class="art-meta">발행 ' + esc(a.date) + ' ' + esc(a.time) + (a.updated ? ' · 업데이트 ' + esc(a.updated) : '') + ' · 출처 ' + esc(a.src) + '</p>';
     if (a.relatedFighters && a.relatedFighters.length) {
       var relHtml = a.relatedFighters.map(function (id) {
         var f = F_BY_ID[id];
-        return f ? '<a class="rel-chip" href="#fighters" data-act="art-fighter">' + esc(f.name) + '</a>' : '';
+        return f ? '<a class="rel-chip" href="#fighters" data-act="goto-fighter" data-fid="' + esc(id) + '">' + esc(f.name) + ' 프로필 →</a>' : '';
       }).join('');
       if (relHtml) html += '<div class="art-rel"><span>관련 선수</span>' + relHtml + '</div>';
     }
@@ -1837,49 +2201,16 @@ var SN_DATA = {
     html += '<div class="art-foot"><p>유튜브·인스타그램·스레드·틱톡에서 보신 소식의 전체 타임라인과 출처를 한곳에서 확인하세요. 세컨노트 4채널에서 매일 새 소식을 올립니다.</p><div class="follow-links">' + followLinksHtml() + '</div></div>';
     var others = NEWS.filter(function (n) { return n.slug !== a.slug; }).slice(0, 3);
     html += '<div class="art-more"><h3>다른 최신 소식</h3>' + others.map(function (n) {
-      return '<a href="#news/' + esc(n.slug) + '" data-act="open-article" data-slug="' + esc(n.slug) + '"><span class="cat-badge tone-' + n.tone + '">' + esc(n.cat) + '</span><span>' + esc(n.title) + '</span></a>';
+      return '<a href="#news/' + esc(n.slug) + '"><span class="cat-badge tone-' + n.tone + '">' + esc(n.cat) + '</span><span>' + esc(n.title) + '</span></a>';
     }).join('') + '</div>';
     html += '</div>';
     return html;
   }
-  function openArticle(slug, push) {
+  function renderArticlePage(slug) {
     var a = ART_BY_SLUG[slug];
-    if (!a || !artModal) return;
-    if (fpModal && !fpModal.hidden) closeFighter(true);
-    if (artModal.hidden) artLastFocus = document.activeElement;
-    artBody.innerHTML = articleHtml(a);
-    artModal.hidden = false;
-    document.body.classList.add('no-scroll');
-    artBody.scrollTop = 0;
-    if (artCard) { try { artCard.focus({ preventScroll: true }); } catch (e) { artCard.focus(); } }
-    if (push) {
-      try { history.pushState({ slug: slug }, '', '#news/' + slug); } catch (e) {}
-    }
-  }
-  function closeArticle(keepHash) {
-    if (!artModal || artModal.hidden) return;
-    artModal.hidden = true;
-    document.body.classList.remove('no-scroll');
-    if (!keepHash) {
-      try { history.replaceState(null, '', location.pathname + location.search + '#news'); } catch (e) {}
-    }
-    if (artLastFocus && artLastFocus.focus) { try { artLastFocus.focus(); } catch (e) {} }
-  }
-  function syncRoute() {
-    var h = location.hash || '';
-    if (h.indexOf('#news/') === 0) {
-      var slug = h.slice(6);
-      if (ART_BY_SLUG[slug]) { openArticle(slug, false); return; }
-    }
-    if (artModal && !artModal.hidden) closeArticle(true);
-  }
-  function initArticles() {
-    if (!artModal) return;
-    $('#artClose').addEventListener('click', function () { closeArticle(false); });
-    artModal.addEventListener('click', function (e) { if (e.target === artModal) closeArticle(false); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !artModal.hidden) closeArticle(false); });
-    window.addEventListener('hashchange', syncRoute);
-    window.addEventListener('popstate', syncRoute);
+    if (!a) return DEFAULT_TITLE;
+    if (artPageBody) artPageBody.innerHTML = articleHtml(a);
+    return a.title + ' — 세컨노트';
   }
   function copyArticleLink(slug) {
     var url = location.href.split('#')[0] + '#news/' + slug;
@@ -1944,7 +2275,6 @@ var SN_DATA = {
   }
   function openFighter(id) {
     var f = F_BY_ID[id]; if (!f || !fpModal) return;
-    if (artModal && !artModal.hidden) closeArticle(true);
     fpLastFocus = document.activeElement;
     fpBody.innerHTML = fighterHtml(f);
     fpModal.hidden = false;
@@ -1958,6 +2288,12 @@ var SN_DATA = {
     if (!keepScroll) document.body.classList.remove('no-scroll');
     if (fpLastFocus && fpLastFocus.focus) { try { fpLastFocus.focus(); } catch (e) {} }
   }
+  function closeFighterSilent() {
+    if (!fpModal || fpModal.hidden) return;
+    fpModal.hidden = true;
+    document.body.classList.remove('no-scroll');
+    fpLastFocus = null;
+  }
   function initFighterModal() {
     if (!fpModal) return;
     $('#fpClose').addEventListener('click', function () { closeFighter(false); });
@@ -1965,43 +2301,91 @@ var SN_DATA = {
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !fpModal.hidden) closeFighter(false); });
   }
 
-  /* ---------- render: fighters ---------- */
-  function renderFighters() {
+  /* ---------- render: FIGHTERS (org / division chips + search) ---------- */
+  var fightState = { org: 'all', div: 'all', q: '' };
+  var DIV_ORDER = ['플라이급', '밴텀급', '페더급', '라이트급', '웰터급', '미들급', '헤비급'];
+  function fighterOrgList() {
+    var counts = {}, order = [];
+    FIGHTERS.forEach(function (f) {
+      if (!counts[f.org]) { counts[f.org] = 0; order.push(f.org); }
+      counts[f.org]++;
+    });
+    return order.sort(function (a, b) { return counts[b] - counts[a]; });
+  }
+  function fighterDivList() {
+    var present = {};
+    FIGHTERS.forEach(function (f) { present[f.div] = 1; });
+    var out = DIV_ORDER.filter(function (d) { return present[d]; });
+    Object.keys(present).forEach(function (d) { if (out.indexOf(d) < 0) out.push(d); });
+    return out;
+  }
+  function renderFighterChips() {
+    var orgBox = $('#fightOrgChips');
+    if (orgBox) {
+      renderChips(orgBox, chipHtml(fightState.org === 'all', 'fight-org', 'data-org', 'all', '전체') +
+        fighterOrgList().map(function (o) { return chipHtml(fightState.org === o, 'fight-org', 'data-org', o, o); }).join(''));
+    }
+    var divBox = $('#fightDivChips');
+    if (divBox) {
+      renderChips(divBox, chipHtml(fightState.div === 'all', 'fight-div', 'data-div', 'all', '전체') +
+        fighterDivList().map(function (d) { return chipHtml(fightState.div === d, 'fight-div', 'data-div', d, d); }).join(''));
+    }
+  }
+  function fighterMatches(f) {
+    if (fightState.org !== 'all' && f.org !== fightState.org) return false;
+    if (fightState.div !== 'all' && f.div !== fightState.div) return false;
+    var q = fightState.q.trim().toLowerCase();
+    if (!q) return true;
+    var hay = [f.name, f.nameEn, f.nick, f.org, f.div, f.team, f.rec, f.recent, f.nextSub, f.note].join(' ').toLowerCase();
+    return q.split(/\s+/).every(function (w) { return hay.indexOf(w) >= 0; });
+  }
+  function fighterCardHtml(f) {
+    var c = num('sn.cheer.' + f.id), io = isInterest(f.id);
+    var initial = f.name.charAt(0);
+    var sub = f.div + (f.team ? ' · ' + f.team : '');
+    var nextVal = (!f.nextDate)
+      ? '<span class="val pending">' + esc(f.next || '미정') + '</span>'
+      : '<span class="val small">' + esc(fmtDateKo(f.nextDate).replace(/ \([^)]*\)$/, '')) + ' <em class="dday-mini">' + esc(ddayLabel(daysUntil(f.nextDate))) + '</em></span>';
+    return '<article class="fcard" data-fighter="' + esc(f.id) + '">' +
+      '<div class="f-top">' +
+        '<span class="f-avatar" aria-hidden="true">' + esc(initial) + '</span>' +
+        '<div style="flex:1;min-width:0"><h3 class="f-name">' + esc(f.name) + (f.nick ? '<span class="f-nick">' + esc(f.nick) + '</span>' : '') + (f.nameEn ? '<span class="f-en">' + esc(f.nameEn) + '</span>' : '') + '</h3><div class="f-sub">' + esc(sub) + '</div></div>' +
+        '<span class="org-badge ' + orgClass(f.org) + '">' + esc(f.org) + '</span>' +
+      '</div>' +
+      '<div class="f-metrics">' +
+        '<div class="metric"><span class="lab">전적</span>' + (f.rec ? '<span class="val small">' + esc(f.rec) + '</span>' : '<span class="val pending">확인 예정</span>') + '</div>' +
+        '<div class="metric"><span class="lab">체급</span><span class="val small">' + esc(f.div) + '</span></div>' +
+        '<div class="metric"><span class="lab">다음 경기</span>' + nextVal + '</div>' +
+      '</div>' +
+      wbarHtml(f) +
+      (f.nextSub ? '<p class="f-note"><b>다음 경기 상세</b>' + esc(f.nextSub) + '</p>' : '') +
+      (f.recent ? '<p class="f-note"><b>최근 경기</b>' + esc(f.recent) + '</p>' : '') +
+      (f.note ? '<p class="f-note"><b>메모</b>' + esc(f.note) + '</p>' : '') +
+      '<p class="f-src">' + (f.sourceUrl ? '<a href="' + esc(f.sourceUrl) + '" target="_blank" rel="noopener">' + esc(f.sourceName || '출처') + ' ↗</a>' : esc(f.sourceName || '출처 확인 예정')) + ' · 확인 ' + esc(f.checkedAt || LAST_UPDATED) + '</p>' +
+      '<div class="f-actions">' +
+        '<button class="btn primary cheer-btn" type="button" data-act="cheer" data-id="' + esc(f.id) + '">응원하기 +1 <span class="cnt" data-cheer="' + esc(f.id) + '">' + c + '</span></button>' +
+        '<button class="btn ghost interest-btn' + (io ? ' is-on' : '') + '" type="button" data-act="interest" data-id="' + esc(f.id) + '" aria-pressed="' + (io ? 'true' : 'false') + '">' + interestLabel(io) + '</button>' +
+        '<button class="f-more" type="button" data-act="open-fighter" data-id="' + esc(f.id) + '">프로필</button>' +
+      '</div>' +
+    '</article>';
+  }
+  function renderFightersList() {
+    renderFighterChips();
     var box = $('#fighterList'); if (!box) return;
-    box.innerHTML = FIGHTERS.map(function (f) {
-      var c = num('sn.cheer.' + f.id), io = isInterest(f.id);
-      var initial = f.name.charAt(0);
-      var sub = f.div + (f.team ? ' · ' + f.team : '');
-      var nextVal = (!f.nextDate)
-        ? '<span class="val pending">' + esc(f.next || '미정') + '</span>'
-        : '<span class="val small">' + esc(fmtDateKo(f.nextDate).replace(/ \([^)]*\)$/, '')) + ' <em class="dday-mini">' + esc(ddayLabel(daysUntil(f.nextDate))) + '</em></span>';
-      return '<article class="fcard" data-fighter="' + esc(f.id) + '">' +
-        '<div class="f-top">' +
-          '<span class="f-avatar" aria-hidden="true">' + esc(initial) + '</span>' +
-          '<div style="flex:1;min-width:0"><h3 class="f-name">' + esc(f.name) + (f.nick ? '<span class="f-nick">' + esc(f.nick) + '</span>' : '') + (f.nameEn ? '<span class="f-en">' + esc(f.nameEn) + '</span>' : '') + '</h3><div class="f-sub">' + esc(sub) + '</div></div>' +
-          '<span class="org-badge ' + orgClass(f.org) + '">' + esc(f.org) + '</span>' +
-        '</div>' +
-        '<div class="f-metrics">' +
-          '<div class="metric"><span class="lab">전적</span>' + (f.rec ? '<span class="val small">' + esc(f.rec) + '</span>' : '<span class="val pending">확인 예정</span>') + '</div>' +
-          '<div class="metric"><span class="lab">체급</span><span class="val small">' + esc(f.div) + '</span></div>' +
-          '<div class="metric"><span class="lab">다음 경기</span>' + nextVal + '</div>' +
-        '</div>' +
-        wbarHtml(f) +
-        (f.nextSub ? '<p class="f-note"><b>다음 경기 상세</b>' + esc(f.nextSub) + '</p>' : '') +
-        (f.recent ? '<p class="f-note"><b>최근 경기</b>' + esc(f.recent) + '</p>' : '') +
-        (f.note ? '<p class="f-note"><b>메모</b>' + esc(f.note) + '</p>' : '') +
-        '<p class="f-src">' + (f.sourceUrl ? '<a href="' + esc(f.sourceUrl) + '" target="_blank" rel="noopener">' + esc(f.sourceName || '출처') + ' ↗</a>' : esc(f.sourceName || '출처 확인 예정')) + ' · 확인 ' + esc(f.checkedAt || LAST_UPDATED) + '</p>' +
-        '<div class="f-actions">' +
-          '<button class="btn primary cheer-btn" type="button" data-act="cheer" data-id="' + esc(f.id) + '">응원하기 +1 <span class="cnt" data-cheer="' + esc(f.id) + '">' + c + '</span></button>' +
-          '<button class="btn ghost interest-btn' + (io ? ' is-on' : '') + '" type="button" data-act="interest" data-id="' + esc(f.id) + '" aria-pressed="' + (io ? 'true' : 'false') + '">' + interestLabel(io) + '</button>' +
-          '<button class="f-more" type="button" data-act="open-fighter" data-id="' + esc(f.id) + '">프로필</button>' +
-        '</div>' +
-      '</article>';
-    }).join('');
-    var cnt = $('#fighterCount'); if (cnt) cnt.textContent = '선수 ' + FIGHTERS.length;
+    var list = FIGHTERS.filter(fighterMatches);
+    if (!list.length) {
+      box.innerHTML = '<div class="empty-box"><b>조건에 맞는 선수가 없습니다.</b>' +
+        (fightState.q ? '‘' + esc(fightState.q) + '’ 검색 결과가 없습니다. 다른 단어로 검색하거나 필터를 초기화해 보세요.' : '단체·체급 필터를 ‘전체’로 바꿔 확인해 보세요.') +
+        '<br><button class="btn ghost sm" type="button" data-act="fight-reset">필터 초기화</button></div>';
+    } else {
+      box.innerHTML = list.map(fighterCardHtml).join('');
+    }
+    var cnt = $('#fighterCount');
+    if (cnt) cnt.textContent = '선수 ' + list.length + (list.length !== FIGHTERS.length ? ' / 전체 ' + FIGHTERS.length : '');
+    var sb = $('#fightSearchBox'); if (sb) sb.classList.toggle('has-val', !!fightState.q);
   }
 
-  /* ---------- render: gear ---------- */
+  /* ---------- render: GEAR / SHOP ---------- */
   function gearUrl(g) {
     if (AFFILIATE_ACTIVE && g.affiliateUrl) return g.affiliateUrl;
     return COUPANG_SEARCH + encodeURIComponent(g.query);
@@ -2029,38 +2413,53 @@ var SN_DATA = {
   }
   function renderGearChips() {
     var box = $('#gearChips'); if (!box) return;
-    box.innerHTML = GEAR_CATS.map(function (c) {
-      return '<button class="chip' + (gearState.cat === c.key ? ' is-on' : '') + '" type="button" role="tab" aria-selected="' + (gearState.cat === c.key ? 'true' : 'false') + '" data-act="gear-filter" data-cat="' + c.key + '">' + esc(c.label) + '</button>';
-    }).join('');
+    renderChips(box, GEAR_CATS.map(function (c) {
+      var on = gearState.cat === c.key;
+      return '<button class="chip' + (on ? ' is-on' : '') + '" type="button" role="tab" aria-selected="' + (on ? 'true' : 'false') + '" data-act="gear-filter" data-cat="' + esc(c.key) + '">' + esc(c.label) + '</button>';
+    }).join(''));
   }
   var OCT_SVG = '<svg class="oct" viewBox="0 0 100 100" aria-hidden="true"><polygon points="30,4 70,4 96,30 96,70 70,96 30,96 4,70 4,30"/></svg>';
   function renderGear() {
     renderGearChips();
     var grid = $('#gearGrid'); if (!grid) return;
     var list = GEAR.filter(function (g) { return gearState.cat === 'all' || g.cat === gearState.cat; });
-    grid.innerHTML = list.map(function (g) {
-      var affTxt = (AFFILIATE_ACTIVE && g.affiliateUrl) ? '쿠팡 파트너스' : '제휴 링크 준비 중';
-      var lvlCls = (g.level === '입문') ? '' : ' is-soft';
-      return '<article class="gear-card" data-cat="' + g.cat + '" style="--c:' + (TONE_COLOR[g.cat === 'gloves' ? 'lime' : g.cat === 'wraps' ? 'blue' : g.cat === 'wear' ? 'violet' : g.cat === 'mouth' ? 'cyan' : g.cat === 'recovery' ? 'amber' : 'pink'] || '#C6FF00') + '">' +
-        '<div class="gear-thumb" data-cat="' + g.cat + '">' + OCT_SVG + String(GEAR_ICONS[g.cat] || '').replace('<svg ', '<svg class="gi" ') +
-          '<span class="gear-lvl' + lvlCls + '">' + esc(g.level || '') + '</span>' +
-          '<span class="gear-aff">' + affTxt + '</span>' +
-        '</div>' +
-        '<div class="gear-body">' +
-          '<span class="gear-cat">' + esc(G_CAT_LABEL[g.cat] || g.cat) + '</span>' +
-          '<h3 class="gear-name">' + esc(g.name) + '</h3>' +
-          (g.point ? '<p class="gear-point">' + esc(g.point) + '</p>' : '') +
-          '<p class="gear-desc">' + esc(g.desc) + '</p>' +
-          '<div class="gear-foot"><span class="gear-price">가격 변동 · 쿠팡에서 확인</span>' +
-          '<a class="btn primary sm gear-buy" href="' + esc(gearUrl(g)) + '" target="_blank" rel="' + gearRel(g) + '" data-coupang-affiliate="" data-query="' + esc(g.query) + '" aria-label="' + esc(g.name) + ' 쿠팡에서 찾아보기">쿠팡에서 찾아보기 ↗</a></div>' +
-        '</div>' +
-      '</article>';
-    }).join('');
+    if (!list.length) {
+      grid.innerHTML = '<div class="empty-box"><b>이 카테고리의 용품이 아직 없습니다.</b>‘전체’로 바꿔 확인해 보세요.</div>';
+    } else {
+      grid.innerHTML = list.map(function (g) {
+        var affTxt = (AFFILIATE_ACTIVE && g.affiliateUrl) ? '쿠팡 파트너스' : '제휴 링크 준비 중';
+        var lvlCls = (g.level === '입문') ? '' : ' is-soft';
+        return '<article class="gear-card" data-cat="' + g.cat + '" style="--c:' + (TONE_COLOR[g.cat === 'gloves' ? 'lime' : g.cat === 'wraps' ? 'blue' : g.cat === 'wear' ? 'violet' : g.cat === 'mouth' ? 'cyan' : g.cat === 'recovery' ? 'amber' : 'pink'] || '#C6FF00') + '">' +
+          '<div class="gear-thumb" data-cat="' + g.cat + '">' + OCT_SVG + String(GEAR_ICONS[g.cat] || '').replace('<svg ', '<svg class="gi" ') +
+            '<span class="gear-lvl' + lvlCls + '">' + esc(g.level || '') + '</span>' +
+            '<span class="gear-aff">' + affTxt + '</span>' +
+          '</div>' +
+          '<div class="gear-body">' +
+            '<span class="gear-cat">' + esc(G_CAT_LABEL[g.cat] || g.cat) + '</span>' +
+            '<h3 class="gear-name">' + esc(g.name) + '</h3>' +
+            (g.point ? '<p class="gear-point">' + esc(g.point) + '</p>' : '') +
+            '<p class="gear-desc">' + esc(g.desc) + '</p>' +
+            '<div class="gear-foot"><span class="gear-price">가격 변동 · 쿠팡에서 확인</span>' +
+            '<a class="btn primary sm gear-buy" href="' + esc(gearUrl(g)) + '" target="_blank" rel="' + gearRel(g) + '" data-coupang-affiliate="" data-query="' + esc(g.query) + '" aria-label="' + esc(g.name) + ' 쿠팡에서 찾아보기">쿠팡에서 찾아보기 ↗</a></div>' +
+          '</div>' +
+        '</article>';
+      }).join('');
+    }
     var cnt = $('#gearCount'); if (cnt) cnt.textContent = '전체 ' + GEAR.length + '개 중 ' + list.length + '개';
   }
   function setGearFilter(cat) {
     gearState.cat = cat || 'all';
     renderGear();
+    syncShopHash(gearState.cat);
+  }
+  function syncShopHash(cat) {
+    if (parseHash().view !== 'shop') return;
+    var target = '#shop' + (cat && cat !== 'all' ? '?cat=' + encodeURIComponent(cat) : '');
+    if (location.hash === target) return;
+    try {
+      history.replaceState(null, '', location.pathname + location.search + target);
+      currentKey = target;
+    } catch (e) {}
   }
 
   /* ---------- bid: shirt simulator ---------- */
@@ -2155,6 +2554,12 @@ var SN_DATA = {
     document.body.classList.remove('no-scroll');
     if (regLastFocus && regLastFocus.focus) { try { regLastFocus.focus(); } catch (e) {} }
   }
+  function closeRegSilent() {
+    if (!regModal || regModal.hidden) return;
+    regModal.hidden = true;
+    document.body.classList.remove('no-scroll');
+    regLastFocus = null;
+  }
   function renderRegs() {
     var ul = $('#regList'), empty = $('#regEmpty'); if (!ul) return;
     var keys = store.keys('sn.reg.').sort(function (a, b) {
@@ -2199,61 +2604,191 @@ var SN_DATA = {
     });
   }
 
-  /* ---------- scroll spy ---------- */
-  function initScrollSpy() {
-    var links = $$('.nav a[data-nav]');
-    var sections = links.map(function (a) { return document.getElementById(a.getAttribute('data-nav')); }).filter(Boolean);
-    if (!links.length || !sections.length) return;
-    function update() {
-      var y = window.scrollY + 96;
-      var cur = sections[0].id;
-      for (var i = 0; i < sections.length; i++) {
-        if (sections[i].offsetTop <= y) cur = sections[i].id;
-      }
-      links.forEach(function (a) { a.classList.toggle('is-active', a.getAttribute('data-nav') === cur); });
+  /* ---------- router: hash based page views ---------- */
+  var VIEWS = ['home', 'schedule', 'news', 'article', 'fighters', 'shop', 'sponsor'];
+  var viewEls = {};
+  VIEWS.forEach(function (v) { viewEls[v] = document.getElementById('view-' + v); });
+  var DEFAULT_TITLE = '세컨노트 — MMA 일정·소식·선수 포털 & MMA 용품';
+  var currentKey = null;
+  var pendingFighterOpen = null;
+
+  function scrollTopNow() {
+    var root = document.documentElement;
+    root.classList.add('is-routing');
+    window.scrollTo(0, 0);
+    window.requestAnimationFrame(function () {
+      window.requestAnimationFrame(function () { root.classList.remove('is-routing'); });
+    });
+  }
+  function parseHash() {
+    var raw = (location.hash || '').replace(/^#/, '');
+    var params = {};
+    var qi = raw.indexOf('?');
+    if (qi >= 0) {
+      raw.slice(qi + 1).split('&').forEach(function (kv) {
+        if (!kv) return;
+        var p = kv.split('=');
+        var k = p[0] || '';
+        var v = '';
+        try { k = decodeURIComponent(k); v = decodeURIComponent((p[1] || '').replace(/\+/g, ' ')); } catch (e) { v = p[1] || ''; }
+        if (k) params[k] = v;
+      });
+      raw = raw.slice(0, qi);
     }
-    var ticking = false;
-    window.addEventListener('scroll', function () {
-      if (ticking) return; ticking = true;
-      window.requestAnimationFrame(function () { update(); ticking = false; });
-    }, { passive: true });
-    update();
+    if (!raw || raw === 'home' || raw === 'main') return { view: 'home', params: params };
+    if (raw === 'schedule') return { view: 'schedule', params: params };
+    if (raw === 'news') return { view: 'news', params: params };
+    if (raw.indexOf('news/') === 0) {
+      var slug = raw.slice(5);
+      try { slug = decodeURIComponent(slug); } catch (e) {}
+      if (ART_BY_SLUG[slug]) return { view: 'article', slug: slug, params: params };
+      return { view: 'news', params: params };
+    }
+    if (raw === 'fighters') return { view: 'fighters', params: params };
+    if (raw === 'shop' || raw === 'gear') return { view: 'shop', params: params };
+    if (raw === 'sponsor' || raw === 'bid' || raw === 'report' || raw === 'register') {
+      return { view: 'sponsor', sub: raw === 'sponsor' ? null : raw, params: params };
+    }
+    return { view: 'home', params: params };
+  }
+  function applyRoute() {
+    var key = location.hash || '#home';
+    if (key === currentKey) return;
+    var isFirstRoute = currentKey === null;
+    currentKey = key;
+    var r = parseHash();
+    closeFighterSilent();
+    closeRegSilent();
+    VIEWS.forEach(function (v) { if (viewEls[v]) viewEls[v].hidden = (v !== r.view); });
+    var navKey = r.view === 'article' ? 'news' : r.view;
+    $$('.nav a[data-nav]').forEach(function (a) {
+      var on = a.getAttribute('data-nav') === navKey;
+      a.classList.toggle('is-active', on);
+      if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    document.body.classList.remove('no-scroll');
+    var title = DEFAULT_TITLE;
+    if (r.view === 'home') {
+      renderHeroSubs();
+      renderHomePortal();
+    } else if (r.view === 'schedule') {
+      title = '대회 일정 — 세컨노트';
+      renderSchedule();
+    } else if (r.view === 'news') {
+      title = '최신 MMA 소식 — 세컨노트';
+      renderNewsList();
+    } else if (r.view === 'article') {
+      title = renderArticlePage(r.slug);
+      if (r.slug && ART_BY_SLUG[r.slug]) title = ART_BY_SLUG[r.slug].title + ' — 세컨노트';
+    } else if (r.view === 'fighters') {
+      title = '주목할 한국인 선수 — 세컨노트';
+      renderFightersList();
+    } else if (r.view === 'shop') {
+      title = 'MMA 용품 큐레이션 — 세컨노트';
+      var cat = r.params.cat || 'all';
+      var ok = cat === 'all' || GEAR_CATS.some(function (c) { return c.key === cat; });
+      gearState.cat = ok ? cat : 'all';
+      renderGear();
+    } else if (r.view === 'sponsor') {
+      title = '선수 스폰서 (준비 중) — 세컨노트';
+    }
+    document.title = title;
+    scrollTopNow();
+    if (!isFirstRoute) {
+      var mainEl = document.getElementById('main');
+      if (mainEl && mainEl.focus) { try { mainEl.focus({ preventScroll: true }); } catch (err) { mainEl.focus(); } }
+    }
+    if (r.view === 'sponsor' && r.sub) {
+      var subEl = document.getElementById(r.sub);
+      if (subEl) subEl.scrollIntoView({ block: 'start' });
+    }
+    if (pendingFighterOpen) {
+      var fid = pendingFighterOpen;
+      pendingFighterOpen = null;
+      if (r.view === 'fighters' && F_BY_ID[fid]) openFighter(fid);
+    }
+  }
+  function initRouter() {
+    window.addEventListener('hashchange', applyRoute);
+    window.addEventListener('popstate', applyRoute);
+    try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}
+  }
+
+  /* ---------- search inputs ---------- */
+  function initSearch() {
+    var ns = $('#newsSearch');
+    if (ns) ns.addEventListener('input', function () { newsState.q = ns.value || ''; renderNewsList(); });
+    var fs = $('#fightSearch');
+    if (fs) fs.addEventListener('input', function () { fightState.q = fs.value || ''; renderFightersList(); });
   }
 
   /* ---------- global click delegation ---------- */
   document.addEventListener('click', function (e) {
-    var t = e.target.closest ? e.target.closest('[data-act]') : null;
+    var cl = e.target.closest ? e.target : null;
+    if (!cl) return;
+
+    var skip = cl.closest('a.skip');
+    if (skip) {
+      e.preventDefault();
+      var mainEl = document.getElementById('main');
+      if (mainEl) { try { mainEl.focus({ preventScroll: true }); } catch (err) { mainEl.focus(); } mainEl.scrollIntoView({ block: 'start' }); }
+      return;
+    }
+    var jump = cl.closest('[data-jump]');
+    if (jump) {
+      e.preventDefault();
+      var jEl = document.getElementById(jump.getAttribute('data-jump'));
+      if (jEl) jEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+    var navA = cl.closest('a[data-nav]');
+    if (navA && navA.getAttribute('href') === location.hash) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    var t = cl.closest('[data-act]');
     if (!t) return;
     var act = t.getAttribute('data-act');
 
-    if (act === 'open-article') {
+    if (act === 'goto-fighter') {
+      var fidG = t.getAttribute('data-fid');
+      if (!fidG || !F_BY_ID[fidG]) return;
       e.preventDefault();
-      openArticle(t.getAttribute('data-slug'), true);
+      if (parseHash().view === 'fighters') { openFighter(fidG); }
+      else { pendingFighterOpen = fidG; location.hash = '#fighters'; }
       return;
     }
     if (act === 'open-fighter') {
       openFighter(t.getAttribute('data-id'));
       return;
     }
+    if (act === 'sched-org') { schedState.org = t.getAttribute('data-org') || 'all'; renderSchedule(); return; }
+    if (act === 'sched-when') { schedState.when = t.getAttribute('data-when') || 'upcoming'; renderSchedule(); return; }
+    if (act === 'news-cat') { newsState.cat = t.getAttribute('data-cat') || 'all'; renderNewsList(); return; }
+    if (act === 'news-clear') {
+      var ni = $('#newsSearch'); newsState.q = ''; if (ni) { ni.value = ''; ni.focus(); } renderNewsList(); return;
+    }
+    if (act === 'news-reset') {
+      var ni2 = $('#newsSearch'); newsState.cat = 'all'; newsState.q = ''; if (ni2) ni2.value = ''; renderNewsList(); return;
+    }
+    if (act === 'fight-org') { fightState.org = t.getAttribute('data-org') || 'all'; renderFightersList(); return; }
+    if (act === 'fight-div') { fightState.div = t.getAttribute('data-div') || 'all'; renderFightersList(); return; }
+    if (act === 'fight-clear') {
+      var fi = $('#fightSearch'); fightState.q = ''; if (fi) { fi.value = ''; fi.focus(); } renderFightersList(); return;
+    }
+    if (act === 'fight-reset') {
+      var fi2 = $('#fightSearch'); fightState.org = 'all'; fightState.div = 'all'; fightState.q = ''; if (fi2) fi2.value = ''; renderFightersList(); return;
+    }
     if (act === 'gear-filter') {
       setGearFilter(t.getAttribute('data-cat'));
       return;
     }
     if (act === 'art-gear') {
-      var cat = t.getAttribute('data-cat') || 'all';
-      closeArticle(true);
-      try { history.replaceState(null, '', '#gear'); } catch (err) {}
-      setGearFilter(cat);
-      var gearEl = $('#gear');
-      if (gearEl) gearEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      toast(cat === 'all' ? 'MMA 용품 전체 보기' : '관련 카테고리: ' + (G_CAT_LABEL[cat] || '전체'));
-      return;
-    }
-    if (act === 'art-fighter') {
-      e.preventDefault();
-      closeArticle(true);
-      try { history.replaceState(null, '', '#fighters'); } catch (err) {}
-      var fEl = $('#fighters'); if (fEl) fEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      var catG = t.getAttribute('data-cat') || 'all';
+      toast(catG === 'all' ? 'MMA 용품 전체 보기' : '관련 카테고리: ' + (G_CAT_LABEL[catG] || '전체'));
+      location.hash = catG === 'all' ? '#shop' : '#shop?cat=' + encodeURIComponent(catG);
       return;
     }
     if (act === 'copy-link') {
@@ -2314,24 +2849,20 @@ var SN_DATA = {
 
   /* ---------- boot ---------- */
   renderHeadDate();
-  renderHeroDday();
   renderUpdated();
   renderFollow();
   renderHeroSubs();
-  renderEvents();
-  renderNews();
-  renderFighters();
   renderAffiliateNotice();
   renderStarter();
   renderGear();
-  initArticles();
   initFighterModal();
   initBid();
   renderBids();
   initReg();
   renderRegs();
-  initScrollSpy();
-  syncRoute();
+  initSearch();
+  initRouter();
+  applyRoute();
 })();
 </script>
 </body>
