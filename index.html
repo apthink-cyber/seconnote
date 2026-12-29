@@ -70,7 +70,7 @@
   @media (max-width:900px){
     .head-in{flex-wrap:wrap;min-height:0;padding-top:3px;row-gap:0}
     .head-date{display:none}
-    .nav{order:3;width:100%;margin-left:0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;overflow:visible}
+    .nav{order:3;width:100%;margin-left:0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;overflow:visible}
     .nav a{height:42px;padding:0 2px;font-size:13px;justify-content:center;letter-spacing:-.03em}
     .nav a .nl{display:none}
     .nav a .ns{display:inline}
@@ -179,6 +179,7 @@
   .org-black{--oc:#B79CFF}
   .org-3ma{--oc:#5AD6C8}
   .org-zfn{--oc:#E8DC7A}
+  .org-one{--oc:#4DA3FF}
   .dday{margin-left:auto;padding:3px 9px;border-radius:8px;border:1px solid var(--lime-line);background:var(--lime-soft);font-family:var(--f-disp);font-size:19px;font-weight:800;color:var(--lime);letter-spacing:.03em;line-height:1;font-variant-numeric:tabular-nums}
   .dday.is-off{color:var(--faint);border-color:var(--line2);background:transparent}
   .dday-mini{font-style:normal;font-family:var(--f-disp);font-size:14px;font-weight:800;color:var(--lime);letter-spacing:.02em;margin-left:2px;font-variant-numeric:tabular-nums}
@@ -679,6 +680,55 @@
   #artPageBody .art-summary{margin-top:20px}
   #artPageBody .art-more{margin-top:30px}
   @media (max-width:520px){.art-page{padding-top:12px}.art-crumb{display:none}}
+
+  /* ============ V5 · RANKINGS ============ */
+  .org-one{--oc:#4DA3FF}
+  .pcard-links{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+  .rank-link{display:inline-flex;align-items:center;min-height:36px;padding:0 13px;border:1px solid var(--lime-line);border-radius:999px;background:var(--lime-soft);color:var(--lime);font-size:12px;font-weight:800;text-decoration:none;white-space:nowrap;margin-top:2px}
+  .rank-link:hover{background:rgba(198,255,0,.18)}
+  .rank-meta{display:flex;flex-direction:column;gap:6px;margin:0 0 16px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surf);font-size:12px;color:var(--muted);line-height:1.6;word-break:keep-all}
+  .rank-meta-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .rank-meta .rm-note{margin:0;color:var(--muted)}
+  .rank-meta .rm-src{margin:0;font-size:11px;color:var(--faint);line-height:1.5}
+  .rank-meta .rm-src a{color:var(--muted);text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:2px}
+  .rank-meta .rm-src a:hover{color:var(--lime)}
+  .rank-groups{display:flex;flex-direction:column;gap:22px}
+  .rank-group-head{margin:0 0 10px}
+  .rank-group-title{margin:0;font-size:15px;font-weight:900;letter-spacing:-.01em;line-height:1.3;word-break:keep-all;display:flex;align-items:center;gap:8px}
+  .rank-group-title::before{content:"";display:block;width:14px;height:2px;border-radius:2px;background:var(--lime);flex:0 0 auto}
+  .rank-group-note{margin:5px 0 0;font-size:11.5px;color:var(--faint);line-height:1.55;word-break:keep-all}
+  .rank-grid{display:grid;grid-template-columns:1fr;gap:12px;align-items:start}
+  @media (min-width:840px){.rank-grid{grid-template-columns:1fr 1fr}}
+  .rank-card{display:flex;flex-direction:column;gap:8px;padding:14px 14px 11px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,#141418 0%,#0f0f12 100%);min-width:0}
+  .rank-card-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+  .rank-div{margin:0;font-size:16.5px;font-weight:900;letter-spacing:-.015em;line-height:1.2;word-break:keep-all}
+  .rank-wt{flex:0 0 auto;font-family:var(--f-mono);font-size:10.5px;color:var(--faint);white-space:nowrap}
+  .rank-champ{display:flex;align-items:center;gap:8px;padding:9px 10px;border:1px solid var(--lime-line);border-radius:10px;background:var(--lime-soft);min-width:0}
+  .rank-c-badge{flex:0 0 auto;display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 5px;border-radius:7px;background:var(--lime);color:#09090b;font-family:var(--f-disp);font-size:16px;font-weight:800;line-height:1}
+  .rc-main{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
+  .rc-name{font-size:15.5px;font-weight:900;color:#fff;line-height:1.25;letter-spacing:-.01em;overflow-wrap:anywhere}
+  .rc-nick{font-size:11px;color:var(--muted);line-height:1.35;overflow-wrap:anywhere}
+  .rc-rec{flex:0 0 auto;font-family:var(--f-mono);font-size:11.5px;font-weight:700;color:var(--lime);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .kr-badge{flex:0 0 auto;display:inline-grid;place-items:center;padding:1px 5px;border-radius:5px;border:1px solid var(--lime-line);background:var(--lime-soft);color:var(--lime);font-family:var(--f-disp);font-size:11px;font-weight:800;letter-spacing:.02em;line-height:1.35}
+  .rank-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+  .rank-row{display:flex;align-items:center;gap:8px;padding:7px 2px;border-bottom:1px solid var(--line);min-width:0}
+  .rank-row:last-child{border-bottom:0}
+  .rank-row.is-kr{background:linear-gradient(90deg,rgba(198,255,0,.055),transparent 72%)}
+  .rr-no{flex:0 0 24px;height:22px;display:grid;place-items:center;font-family:var(--f-disp);font-size:15px;font-weight:800;color:var(--faint);font-variant-numeric:tabular-nums;line-height:1}
+  .rank-row.is-top .rr-no{color:var(--lime)}
+  .rr-main{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
+  .rr-name{font-size:13.5px;font-weight:800;color:#f4f4f5;line-height:1.3;letter-spacing:-.01em;overflow-wrap:anywhere}
+  .rr-nick{font-size:10.5px;color:var(--muted);line-height:1.35;overflow-wrap:anywhere}
+  .rr-rec{flex:0 0 auto;font-family:var(--f-mono);font-size:10.5px;color:var(--ink2);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .rr-mv{flex:0 0 auto;font-size:10px;font-weight:800;color:var(--faint);white-space:nowrap}
+  .rank-card-note{margin:0;padding-top:7px;border-top:1px dashed var(--line);font-size:11px;color:var(--muted);line-height:1.55;word-break:keep-all}
+  .rank-empty{padding:10px 12px;border:1px dashed var(--line2);border-radius:10px;font-size:11.5px;color:var(--muted);line-height:1.55;word-break:keep-all}
+  @media (max-width:420px){
+    .rank-card{padding:12px 11px 9px}
+    .rr-no{flex-basis:20px;font-size:14px}
+    .rr-name{font-size:13px}
+    .rr-rec{font-size:10px}
+  }
 </style>
 </head>
 <body>
@@ -696,6 +746,7 @@
       <a href="#schedule" data-nav="schedule"><span class="nl">일정·대회</span><span class="ns">일정</span></a>
       <a href="#news" data-nav="news">소식</a>
       <a href="#fighters" data-nav="fighters">선수</a>
+      <a href="#rankings" data-nav="rankings">랭킹</a>
       <a href="#shop" data-nav="shop"><span class="nl">MMA 용품</span><span class="ns">용품</span></a>
       <a href="#sponsor" data-nav="sponsor"><span class="nl">스폰서</span><span class="ns">스폰서</span><span class="soon">준비 중</span></a>
     </nav>
@@ -774,7 +825,7 @@
         <article class="pcard" aria-labelledby="pvFightersTitle">
           <header class="pcard-head">
             <div><span class="pcard-eyebrow">03 · Fighters</span><h3 class="pcard-title" id="pvFightersTitle">주목할 선수</h3></div>
-            <a class="pcard-more" href="#fighters">선수 전체 →</a>
+            <span class="pcard-links"><a class="pcard-more" href="#rankings">랭킹 →</a><a class="pcard-more" href="#fighters">선수 전체 →</a></span>
           </header>
           <div class="pcard-body"><div class="plist" id="homeFighters"></div></div>
         </article>
@@ -891,6 +942,7 @@
         <div class="sec-side">
           <span class="sec-count" id="fighterCount">선수 10</span>
           <span class="sec-updated" id="updatedFighters">최종 정보 갱신: 2026-12-28 · 공식 발표·므마·Tapology·Sherdog 교차 확인</span>
+          <a class="rank-link" href="#rankings">🏆 단체별 공식 랭킹 보기 →</a>
         </div>
       </div>
       <div class="toolbar" aria-label="선수 필터·검색">
@@ -909,6 +961,33 @@
         </div>
       </div>
       <div class="fighters" id="fighterList"></div>
+    </section>
+  </div>
+
+
+  <!-- ================= VIEW · 랭킹 (단체별 공식 랭킹) ================= -->
+  <div class="view" id="view-rankings" data-view="rankings" hidden>
+    <section class="wrap page-sec" aria-labelledby="rankingsTitle">
+      <div class="sec-head">
+        <div class="sec-head-main">
+          <div class="sec-eyebrow"><i></i>Rankings · 공식 랭킹</div>
+          <h1 class="sec-title" id="rankingsTitle">단체별 공식 랭킹</h1>
+          <p class="sec-sub">각 단체 공식 홈페이지에 게시된 랭킹·챔피언 현황만 그대로 옮겼습니다. 공식 랭킹을 운영하지 않거나 아직 발표하지 않은 단체·체급은 순위를 지어내지 않고 ‘공식 랭킹 미운영(또는 준비 중)’과 현 챔피언·타이틀 현황만 표기합니다. KR 배지는 한국인 선수입니다.</p>
+        </div>
+        <div class="sec-side">
+          <span class="sec-count" id="rankCount">6개 단체</span>
+          <span class="sec-updated" id="rankUpdated">기준일 2026-12-30 · 단체 공식 홈페이지 확인</span>
+        </div>
+      </div>
+      <div class="toolbar" aria-label="단체 랭킹 필터">
+        <div class="filter-row">
+          <span class="filter-lab">단체</span>
+          <div class="chips" id="rankOrgChips" role="tablist" aria-label="단체 필터"></div>
+        </div>
+      </div>
+      <div class="rank-meta" id="rankOrgMeta"></div>
+      <div class="rank-groups" id="rankGroups"></div>
+      <p class="hint" style="margin-top:18px">※ 랭킹은 단체가 발표한 기준일 시점의 순위이며, 경기 결과에 따라 수시로 바뀝니다. 각 단체 탭의 공식 출처 링크에서 최신 랭킹을 확인하세요.</p>
     </section>
   </div>
 
@@ -1140,7 +1219,7 @@
       </div>
       <div>
         <h4 class="foot-h">출처 · 안내</h4>
-        <p class="foot-note">일정·소식 출처: 므마 · UFC.com · 판크라스 공식 · RIZIN 공식 · ROAD FC 공식 · 링챔피언십 · MK스포츠 · 스포츠동아 · 스포츠조선 · GROGGY · Sherdog · Tapology · UFCalendar</p>
+        <p class="foot-note">일정·소식 출처: 므마 · UFC.com · 판크라스 공식 · RIZIN 공식 · ROAD FC 공식 · 링챔피언십 · MK스포츠 · 스포츠동아 · 스포츠조선 · GROGGY · Sherdog · Tapology · UFCalendar<br>랭킹 출처: 블랙컴뱃 공식 랭킹 · UFC.com/rankings · ZFN 공식 · ROAD FC 공식 랭킹 · RIZIN 공식 · ONE 공식 (공식 랭킹 미운영 단체는 챔피언 현황만 표기)</p>
         <p class="foot-note">용품 안내: 가격·재고·배송 조건은 쿠팡에서 확인해야 하며, 쿠팡 파트너스 제휴 링크는 연결 전입니다(연결 시 상단 공정위 문구 자동 표시). 보충제는 의약품이 아닌 식품입니다.</p>
         <p class="foot-note" id="footUpdated">최종 정보 갱신: 2026-12-28 (KST) · 공식 발표·므마·Tapology·Sherdog 교차 확인</p>
       </div>
@@ -1356,7 +1435,303 @@ var SN_DATA = {
     { id: 'lee-dogyeom', name: '이도겸', nameEn: 'Lee Do-gyeom', nick: '’야인’', org: '블랙컴뱃', div: '페더급', team: '', rec: '12승 9패 (KO/TKO 8·서브 2·판정 2)', w: 12, l: 9,
       recent: '2026.11.21 블랙컴뱃 17 — 플라비오 산토스 연장 4R 3-0(10-9×3) 판정승', next: '', nextDate: '',
       nextSub: '다음 경기 미정', note: '36세·170cm·리치 175cm · 전 UAE Warriors 페더급 챔피언 · 12.28 블랙컴뱃 17 명경기 선정·보너스 2,000만 원(두 선수가 수령, 분배 방식 미공개)',
-      sourceName: '므마 12.28 · 스포츠투데이 11.21 · 므마 선수 페이지', sourceUrl: 'https://mmma.co.kr/post/cmy7995dv09ym27dt5hwt41tj', checkedAt: '2026-12-29' }
+      sourceName: '므마 12.28 · 스포츠투데이 11.21 · 므마 선수 페이지', sourceUrl: 'https://mmma.co.kr/post/cmy7995dv09ym27dt5hwt41tj', checkedAt: '2026-12-29' },
+    { id: 'woo-seonghun', name: '우성훈', nameEn: 'Woo Seong-hun', nick: '’우마왕’', org: '블랙컴뱃', div: '플라이급', team: '창원 팀매드', rec: '14승 4패 (KO/TKO 9·판정 5)', w: 14, l: 4,
+      recent: '2026.11.21 블랙컴뱃 17 — Gabriel Rodrigues 3-0(29-28·30-27) 만장일치 판정승 (플라이급 1차 방어)', next: '', nextDate: '',
+      nextSub: '다음 방어전 상대·일정 미정 (블랙컴뱃 18 공식 발표 없음)', note: '블랙컴뱃 플라이급 4대 챔피언 (2026.07.26 등극) · 전 ONE(2022~2023) · 34세·165cm·리치 170cm · 국내 통합 플라이급 2위',
+      sourceName: '므마 선수 페이지 · 블랙컴뱃 공식 랭킹(12.27) · 블랙컴뱃 17', sourceUrl: 'https://mmma.co.kr/fighter/%EC%9A%B0%EC%84%B1%ED%9B%88', checkedAt: '2026-12-30' },
+    { id: 'jung-hankuk', name: '정한국', nameEn: 'Jung Han-guk', nick: '’캡틴 코리아’', org: '블랙컴뱃', div: '라이트급', team: '울산 팀매드', rec: '15승 11패 2무 1무효 (KO 5·서브 6·판정 4)', w: 15, l: 11,
+      recent: '2026.11.21 블랙컴뱃 17 — 박어진 연장 4R 전원일치(10-9) 판정승 (라이트급 1차 방어)', next: '', nextDate: '',
+      nextSub: '다음 방어전 상대·일정 미정 (블랙컴뱃 18 공식 발표 없음)', note: '블랙컴뱃 라이트급 5대 챔피언 (2026.01.31 등극) · 전 ZEUS FC·젠틀맨플라워FC 챔피언 · 34세·169cm·리치 170cm · 국내 통합 라이트급 4위',
+      sourceName: '므마 선수 페이지 · 블랙컴뱃 공식 랭킹(12.27) · 블랙컴뱃 17', sourceUrl: 'https://mmma.co.kr/fighter/%EC%A0%95%ED%95%9C%EA%B5%AD', checkedAt: '2026-12-30' },
+    { id: 'sultan-omarov', name: 'Sultan Omarov', nameEn: 'Sultan Omarov', nick: '’헌츠맨’', org: '블랙컴뱃', div: '웰터급', team: 'KHK MMA Team', rec: '10승 0패 (KO/TKO 5·서브 4·판정 1)', w: 10, l: 0,
+      recent: '2026.11.21 블랙컴뱃 17 — Luan Santiago 2R 2:50 리어네이키드 초크승 (웰터급 타이틀 획득)', next: '', nextDate: '',
+      nextSub: '다음 방어전 상대·일정 미정 (블랙컴뱃 18 공식 발표 없음)', note: '블랙컴뱃 웰터급 2대 챔피언 (2026.11.21 등극) · 183cm·나이 미확인 · 2025.11.01 Luan Santiago 판정승 후 2026.11.21 타이틀전 재대결 승',
+      sourceName: '므마 선수 페이지 · 블랙컴뱃 공식 랭킹(12.27) · 블랙컴뱃 17', sourceUrl: 'https://mmma.co.kr/fighter/Sultan-Omarov', checkedAt: '2026-12-30' },
+    { id: 'park-jungmin', name: '박정민', nameEn: 'Park Jung-min', nick: '’플라밍고’', org: '블랙컴뱃', div: '미들급', team: '부산 팀매드', rec: '10승 2패 (KO 5·서브 4·판정 1)', w: 10, l: 2,
+      recent: '2026.11.21 블랙컴뱃 17 — 오일학 1R 0:20 KO/TKO승 (미들급 타이틀 획득)', next: '', nextDate: '',
+      nextSub: '다음 방어전 상대·일정 미정 (블랙컴뱃 18 공식 발표 없음)', note: '블랙컴뱃 미들급 3대 챔피언 (2026.11.21 등극) · 전 더블지FC 웰터급 타이틀 도전(2022 패) · 184cm·국내 통합 미들급 3위 · 2026년 블랙컵 2승(코샨 우라코프·간툴가)',
+      sourceName: '므마 선수 페이지 · 블랙컴뱃 공식 랭킹(12.27) · 블랙컴뱃 17', sourceUrl: 'https://mmma.co.kr/fighter/%EB%B0%95%EC%A0%95%EB%AF%BC', checkedAt: '2026-12-30' },
+    { id: 'gabriel-rodrigues', name: 'Gabriel Rodrigues', nameEn: 'Gabriel Rodrigues', nick: '’인디언킹’', org: '블랙컴뱃', div: '플라이급', team: 'Cães do Ringue (브라질)', rec: '7승 2패', w: 7, l: 2,
+      recent: '2026.11.21 블랙컴뱃 17 — 우성훈전 0-3 만장일치 판정패 (플라이급 타이틀전)', next: '', nextDate: '',
+      nextSub: '다음 경기 미정', note: '블랙컴뱃 플라이급 랭킹 1위 (12.27) · 25세·165cm·브라질 · 2026.05.02 블랙컵 박태호 2R 4:08 서브미션승 · 2026.01.31 타이틀 도전 패(코마키네)',
+      sourceName: '므마 선수 페이지 · 블랙컴뱃 공식 랭킹(12.27) · 블랙컴뱃 17', sourceUrl: 'https://mmma.co.kr/fighter/gabriel-rodrigues', checkedAt: '2026-12-30' },
+    { id: 'kim-seongung', name: '김성웅', nameEn: 'Kim Seong-ung', nick: '’바이퍼’', org: '블랙컴뱃', div: '플라이급', team: '블랙컴뱃 본관 송내점', rec: '9승 9패 (KO 3·서브 3·판정 3)', w: 9, l: 9,
+      recent: '2026.11.21 블랙컴뱃 17 — 토마스 아시스 1R 3:07 리어네이키드 초크승', next: '', nextDate: '',
+      nextSub: '다음 경기 미정', note: '블랙컴뱃 플라이급 2대 전 챔피언(2023.11.18~2024.01.19 박탈) · 랭킹 6위 (12.27) · 175cm·리치 170cm · 2026.07.26 블랙컵 신창현전 1R TKO 패',
+      sourceName: '므마 선수 페이지 · 블랙컴뱃 공식 랭킹(12.27) · 블랙컴뱃 17', sourceUrl: 'https://mmma.co.kr/fighter/%EA%B9%80%EC%84%B1%EC%9B%85', checkedAt: '2026-12-30' },
+    { id: 'yun-hoyeong', name: '윤호영', nameEn: 'Yun Ho-yeong', nick: '’윤방관’', org: '블랙컴뱃', div: '플라이급', team: '킹덤주짓수 복현 (대구)', rec: '7승 6패 1무 (KO 1·서브 2·판정 4)', w: 7, l: 6,
+      recent: '2026.07.26 블랙컵: 한국 오메가 vs 몽골 — Bayanduuren Gantumur 판정패', next: '', nextDate: '',
+      nextSub: '다음 경기 미정', note: '블랙컴뱃 플라이급 랭킹 3위 (12.27) · 35세·170cm · 2024.12.28 플라이급 타이틀전 패(코마키네) · 2026.05.02 블랙컵 Bagylan Zhakansha 1R 2:59 TKO승',
+      sourceName: '므마 선수 페이지 · 블랙컴뱃 공식 랭킹(12.27) · 블랙컵', sourceUrl: 'https://mmma.co.kr/fighter/%EC%9C%A4%ED%98%B8%EC%98%81', checkedAt: '2026-12-30' },
+    { id: 'daichi-takenaka', name: '타케나카 다이치', nameEn: 'Daichi Takenaka', nick: '’무사’', org: '블랙컴뱃', div: '밴텀급', team: '', rec: '19승 4패 1무', w: 19, l: 4,
+      recent: '2026.11.21 블랙컴뱃 17 — Aydemir Kazbekov 2R 2:21 리어네이키드 초크승', next: '', nextDate: '',
+      nextSub: '다음 경기 미정', note: '블랙컴뱃 밴텀급 랭킹 1위 (12.27) · 전 슈토·GLADIATOR 밴텀급 챔피언 · 36세·168cm·일본 · 2026.01.31 김재웅 타이틀전 2R 4:05 TKO 패',
+      sourceName: '므마 선수 페이지 · 블랙컴뱃 공식 랭킹(12.27) · 블랙컴뱃 17', sourceUrl: 'https://mmma.co.kr/fighter/%ED%83%80%EC%BC%80%EB%82%98%EC%B9%B4-%EB%8B%A4%EC%9D%B4%EC%B9%98', checkedAt: '2026-12-30' },
+    { id: 'ruslan-amuyev', name: 'Ruslan Amuyev', nameEn: 'Ruslan Amuyev', nick: '’쿠르드 이글’', org: '블랙컴뱃', div: '밴텀급', team: '', rec: '12승 0패 (KO 1·서브 4·판정 7)', w: 12, l: 0,
+      recent: '2026.08.29 블랙컵 4강: 일본 vs 미국 — Marcelo Guarilha 3-0 만장일치 판정승', next: '', nextDate: '',
+      nextSub: '다음 경기 미정', note: '블랙컴뱃 밴텀급 랭킹 3위 (12.27) · 키르기스스탄·170cm · 전 CFL 밴텀급·GFC(조지아) 플라이급 챔피언 · 2026.01.31 블랙컴뱃 16 김동규 판정승',
+      sourceName: '므마 선수 페이지 · 블랙컴뱃 공식 랭킹(12.27) · 블랙컵', sourceUrl: 'https://mmma.co.kr/fighter/Ruslan-Amuyev', checkedAt: '2026-12-30' },
+    { id: 'aydemir-kazbekov', name: 'Aydemir Kazbekov', nameEn: 'Aydemir Kazbekov', nick: '’백사자’', org: '블랙컴뱃', div: '밴텀급', team: '', rec: '15승 3패 (KO 5·서브 7·판정 3)', w: 15, l: 3,
+      recent: '2026.11.21 블랙컴뱃 17 — 타케나카 다이치전 2R 2:21 서브미션 패', next: '', nextDate: '',
+      nextSub: '다음 경기 미정', note: '블랙컴뱃 밴텀급 랭킹 4위 (12.27) · 29세·167cm·리치 167cm·러시아 · 2026.05.02 블랙컵 박성준 판정승 · 2026.08.29 정경열 1R 4:59 서브미션승',
+      sourceName: '므마 선수 페이지 · 블랙컴뱃 공식 랭킹(12.27) · 블랙컴뱃 17', sourceUrl: 'https://mmma.co.kr/fighter/Aydemir-Kazbekov', checkedAt: '2026-12-30' },
+    { id: 'shin-changhyun', name: '신창현', nameEn: 'Shin Chang-hyun', nick: '’티그로’', org: '블랙컴뱃', div: '밴텀급', team: 'TEAM SOLID 김포 솔리드짐', rec: '5승 1패 (KO/TKO 4·서브 1)', w: 5, l: 1,
+      recent: '2026.11.21 블랙컴뱃 17 — 박성준 1R 0:47 KO/TKO승', next: '', nextDate: '',
+      nextSub: '다음 경기 미정', note: '블랙컴뱃 밴텀급 랭킹 8위 (12.27) · 174cm · 2026.12.13 BreakingDown 22 변칙룰 승(전적 미포함) · 2026.07.26 블랙컵 김성웅 1R TKO승',
+      sourceName: '므마 선수 페이지 · 블랙컴뱃 공식 랭킹(12.27) · 블랙컴뱃 17', sourceUrl: 'https://mmma.co.kr/fighter/%EC%8B%A0%EC%B0%BD%ED%98%84', checkedAt: '2026-12-30' },
+    { id: 'kim-taegyun', name: '김태균', nameEn: 'Kim Tae-gyun', nick: '’아레스’', org: '블랙컴뱃', div: '페더급', team: '블랙컴뱃 본관 송내점', rec: '12승 4패 (KO 3·서브 4·판정 5)', w: 12, l: 4,
+      recent: '2026.11.21 블랙컴뱃 17 — 방성혁전 1R 3:02 KO/TKO 패 (페더급 타이틀전)', next: '', nextDate: '',
+      nextSub: '다음 경기 미정', note: '블랙컴뱃 페더급 랭킹 1위 (12.27) · 32세·180cm·리치 180cm · 전 PFL(2025, 1승 1패) · 2026.07.26 블랙컵 Victor Hugo 판정승',
+      sourceName: '므마 선수 페이지 · 블랙컴뱃 공식 랭킹(12.27) · 블랙컴뱃 17', sourceUrl: 'https://mmma.co.kr/fighter/%EA%B9%80%ED%83%9C%EA%B7%A0', checkedAt: '2026-12-30' },
+    { id: 'ji-hyeokmin', name: '지혁민', nameEn: 'Ji Hyeok-min', nick: '’붉은매’', org: '블랙컴뱃', div: '페더급', team: '춘천 팀매드', rec: '9승 1패 (9승 전부 KO/TKO)', w: 9, l: 1,
+      recent: '2026.11.21 블랙컴뱃 17 — Victor Hugo 1R 0:24 KO/TKO승', next: '', nextDate: '',
+      nextSub: '다음 경기 미정 · 페더급 차기 도전자 후보로 거론 (랭크파이브 11.27 박평화 대표 인터뷰)', note: '블랙컴뱃 페더급 랭킹 2위 (12.27) · 21세·176cm·리치 178cm · 2026년 4연승 전부 KO/TKO(남의철·펠리페 페레이라·이스마일 켈레메토프·Victor Hugo) · 방성혁과 같은 팀(춘천 팀매드)',
+      sourceName: '므마 선수 페이지 · 블랙컴뱃 공식 랭킹(12.27) · 블랙컴뱃 17 · 랭크파이브', sourceUrl: 'https://mmma.co.kr/fighter/%EC%A7%80%ED%98%81%EB%AF%BC', checkedAt: '2026-12-30' },
+    { id: 'victor-hugo', name: 'Victor Hugo', nameEn: 'Victor Hugo', nick: '’싸이코’', org: '블랙컴뱃', div: '페더급', team: 'Astra Fight Team (브라질)', rec: '27승 9패 (KO 9·서브 10·판정 8)', w: 27, l: 9,
+      recent: '2026.11.21 블랙컴뱃 17 — 지혁민전 1R 0:24 KO/TKO 패', next: '', nextDate: '',
+      nextSub: '다음 경기 미정', note: '블랙컴뱃 페더급 랭킹 3위 (12.27) · 34세·171cm·리치 182cm·브라질 · 전 UFC(2024, 1승 1패) · 2026.05.02 블랙컵 Adilet Nurmatov 1R 1:48 서브미션승 · 전적은 므마 27승 9패 / 블랙컴뱃 공식 랭킹 26승 9패',
+      sourceName: '므마 선수 페이지 · 블랙컴뱃 공식 랭킹(12.27) · 블랙컴뱃 17', sourceUrl: 'https://mmma.co.kr/fighter/Victor-Hugo', checkedAt: '2026-12-30' },
+    { id: 'kim-minwoo', name: '김민우', nameEn: 'Kim Min-woo', nick: '’코리안 모아이’', org: '블랙컴뱃', div: '페더급', team: '모아이짐 상계본점', rec: '13승 2패 1무효 (KO 5·서브 3·판정 5)', w: 13, l: 2,
+      recent: '2026.08.29 블랙컵 4강: 일본 vs 미국 — Lucas Bento 1R 1:37 KO/TKO승', next: '', nextDate: '',
+      nextSub: '다음 경기 미정 (블랙컴뱃 17 김민우–Adilet Nurmatov전은 취소)', note: '블랙컴뱃 페더급 랭킹 5위 (12.27) · 전 로드FC 밴텀급 챔피언 · 33세·177cm·리치 183cm · 2024.01.20 유수영전 무효',
+      sourceName: '므마 선수 페이지 · 블랙컴뱃 공식 랭킹(12.27) · 블랙컵', sourceUrl: 'https://mmma.co.kr/fighter/%EA%B9%80%EB%AF%BC%EC%9A%B0', checkedAt: '2026-12-30' },
+    { id: 'ortsa-gudaev', name: 'Ortsa Gudaev', nameEn: 'Ortsa Gudaev', nick: '’데드샷’', org: '블랙컴뱃', div: '페더급', team: '', rec: '15승 4패 (KO 13·서브 1·판정 1)', w: 15, l: 4,
+      recent: '2026.11.21 블랙컴뱃 17 — 방재혁 3-0 만장일치 판정승', next: '', nextDate: '',
+      nextSub: '다음 경기 미정', note: '블랙컴뱃 페더급 랭킹 6위 (12.27) · 28세·178cm·리치 183cm·러시아 · 2026.06.06 라이즈 9 허선행 1R 4:52 TKO승 · 전적은 므마 15승 4패 / 블랙컴뱃 공식 랭킹 16승 4패',
+      sourceName: '므마 선수 페이지 · 블랙컴뱃 공식 랭킹(12.27) · 블랙컴뱃 17', sourceUrl: 'https://mmma.co.kr/fighter/Ortsa-Gudaev', checkedAt: '2026-12-30' },
+    { id: 'ali-gadzhiev', name: 'Ali Gadzhiev', nameEn: 'Ali Gadzhiev', nick: '’다게르’', org: '블랙컴뱃', div: '라이트급', team: '', rec: '3승 0패 (KO 1·판정 2)', w: 3, l: 0,
+      recent: '2026.11.21 블랙컴뱃 17 — 난딘에르덴 3-0 만장일치 판정승', next: '', nextDate: '',
+      nextSub: '다음 경기 미정', note: '블랙컴뱃 라이트급 랭킹 1위 (12.27) · 28세·180cm·리치 173cm·러시아 · 전적은 블랙컴뱃 공식 랭킹 6승 0패 / 므마는 공식 전적 3승 0패로 집계(2023년 3승 비집계) · 2026.05.02 블랙컵 진태호 1R 0:29 TKO승 · 2026.07.26 문기범 판정승',
+      sourceName: '므마 선수 페이지 · 블랙컴뱃 공식 랭킹(12.27) · 블랙컴뱃 17', sourceUrl: 'https://mmma.co.kr/fighter/Ali-Gadzhiev', checkedAt: '2026-12-30' },
+    { id: 'park-eojin', name: '박어진', nameEn: 'Park Eo-jin', nick: '’영보스’', org: '블랙컴뱃', div: '라이트급', team: '블랙컴뱃 본관 송내점', rec: '11승 3패 1무 (KO 4·서브 4·판정 3)', w: 11, l: 3,
+      recent: '2026.11.21 블랙컴뱃 17 — 정한국전 연장 4R 0-3 만장일치 판정패 (라이트급 타이틀전)', next: '', nextDate: '',
+      nextSub: '다음 경기 미정', note: '블랙컴뱃 라이트급 랭킹 3위 (12.27) · 25세·182cm·리치 183cm · 2025.05.22 ROAD TO UFC Keiichiro Nakamura전 2R TKO 패 · 2024.12.28 정한국 판정승',
+      sourceName: '므마 선수 페이지 · 블랙컴뱃 공식 랭킹(12.27) · 블랙컴뱃 17', sourceUrl: 'https://mmma.co.kr/fighter/%EB%B0%95%EC%96%B4%EC%A7%84', checkedAt: '2026-12-30' },
+    { id: 'moon-gibeom', name: '문기범', nameEn: 'Moon Gi-beom', nick: '’직쏘’', org: '블랙컴뱃', div: '라이트급', team: '부산 팀매드', rec: '14승 9패 1무효 (KO 4·서브 1·판정 9)', w: 14, l: 9,
+      recent: '2026.07.26 블랙컵: 한국 오메가 vs 몽골 — Ali Gadzhiev 판정패', next: '', nextDate: '',
+      nextSub: '다음 경기 미정', note: '블랙컴뱃 라이트급 4대 전 챔피언(2024.12.28~2025.08.23) · 37세·174cm·리치 173cm · 전 AFC 페더급 챔피언 · 2026.01.31 블랙컴뱃 16 황도윤 판정승',
+      sourceName: '므마 선수 페이지 · 블랙컴뱃 공식 랭킹(12.27) · 블랙컴뱃 16', sourceUrl: 'https://mmma.co.kr/fighter/%EB%AC%B8%EA%B8%B0%EB%B2%94', checkedAt: '2026-12-30' },
+    { id: 'luan-santiago', name: 'Luan Santiago', nameEn: 'Luan Santiago', nick: '’레오파드’', org: '블랙컴뱃', div: '웰터급', team: 'CM System (브라질)', rec: '24승 9패 (KO 17·판정 7)', w: 24, l: 9,
+      recent: '2026.11.21 블랙컴뱃 17 — Sultan Omarov전 2R 2:50 리어네이키드 초크 패 (웰터급 타이틀전)', next: '', nextDate: '',
+      nextSub: '다음 경기 미정', note: '블랙컴뱃 웰터급 랭킹 1위 (12.27) · 전 BRAVE CF 라이트급 챔피언(2019) · 32세·178cm·브라질 · 전 Karate Combat 3연승(2024~2025) · 2025.11.01 Sultan Omarov 판정패',
+      sourceName: '므마 선수 페이지 · 블랙컴뱃 공식 랭킹(12.27) · 블랙컴뱃 17', sourceUrl: 'https://mmma.co.kr/fighter/luan-santiago-53250', checkedAt: '2026-12-30' },
+    { id: 'oh-ilhak', name: '오일학', nameEn: 'Oh Il-hak', nick: '’킹콩’', org: '블랙컴뱃', div: '웰터급', team: '', rec: '6승 5패 (KO 2·서브 1·판정 3)', w: 6, l: 5,
+      recent: '2026.11.21 블랙컴뱃 17 — 박정민전 1R 0:20 KO/TKO 패 (미들급 타이틀전)', next: '', nextDate: '',
+      nextSub: '다음 경기 미정', note: '블랙컴뱃 미들급 2대 전 챔피언(2024.12.28~2026.11.21) · 웰터급 랭킹 2위 (12.27) · 24세·177cm · 2026.08.29 블랙컵 Patrick Kelvin 1R 0:37 KO승',
+      sourceName: '므마 선수 페이지 · 블랙컴뱃 공식 랭킹(12.27) · 블랙컴뱃 17', sourceUrl: 'https://mmma.co.kr/fighter/%EC%98%A4%EC%9D%BC%ED%95%99', checkedAt: '2026-12-30' },
+    { id: 'jin-taeho', name: '진태호', nameEn: 'Jin Tae-ho', nick: '’동백’', org: '블랙컴뱃', div: '웰터급', team: 'Ronin Crew', rec: '13승 10패 (KO 3·서브 5·판정 5)', w: 13, l: 10,
+      recent: '2026.10.30 Beatdown Promotions 15 (호주) — Brodie Mayocchi전 1R 4:11 KO/TKO 패', next: '', nextDate: '',
+      nextSub: '다음 경기 미정', note: '블랙컴뱃 웰터급 랭킹 3위 (12.27) · 전 더블지FC 웰터급 챔피언(2020) · 37세·185cm·리치 193cm · 2026.07.26 블랙컵 뷰렌저릭 1R 1:15 서브미션승 · 전적은 므마 13승 10패 / 블랙컴뱃 공식 랭킹 13승 9패',
+      sourceName: '므마 선수 페이지 · 블랙컴뱃 공식 랭킹(12.27) · 블랙컵', sourceUrl: 'https://mmma.co.kr/fighter/%EC%A7%84%ED%83%9C%ED%98%B8', checkedAt: '2026-12-30' },
+    { id: 'yeo-dongju', name: '여동주', nameEn: 'Yeo Dong-ju', nick: '’엄지장군’', org: '블랙컴뱃', div: '웰터급', team: '부산 팀매드', rec: '5승 1패 (KO 3·판정 2)', w: 5, l: 1,
+      recent: '2026.06.06 블랙컴뱃 라이즈 9 — 파브리시우 아제베도 3-0(29-28) 만장일치 판정승', next: '', nextDate: '',
+      nextSub: '다음 경기 미정', note: '블랙컴뱃 웰터급 랭킹 5위 (12.27) · 188cm·리치 188cm · 2026.03.14 블랙컵 8강: 미국 vs 한국 알파에서 Dylan O\'Sullivan 1R 3:03 TKO승 · 2026년 3전 전승',
+      sourceName: '므마 선수 페이지 · 블랙컴뱃 공식 랭킹(12.27) · 라이즈 9', sourceUrl: 'https://mmma.co.kr/fighter/%EC%97%AC%EB%8F%99%EC%A3%BC', checkedAt: '2026-12-30' },
+    { id: 'cha-junghwan', name: '차정환', nameEn: 'Cha Jung-hwan', nick: '’짱돌’', org: '블랙컴뱃', div: '미들급', team: '', rec: '15승 5패 3무 (KO 5·서브 6·판정 4)', w: 15, l: 5,
+      recent: '2026.08.29 블랙컵 4강: 일본 vs 미국 — 함자트 차파노프 1R 4:03 KO/TKO승', next: '', nextDate: '',
+      nextSub: '다음 경기 미정', note: '블랙컴뱃 미들급 랭킹 2위 (12.27) · 전 로드FC 미들급 챔피언(2016) · 42세·182cm·리치 182cm · 2024.12.28 Roque Martinez 판정승 · 2025~2026 3연승',
+      sourceName: '므마 선수 페이지 · 블랙컴뱃 공식 랭킹(12.27) · 블랙컵', sourceUrl: 'https://mmma.co.kr/fighter/%EC%B0%A8%EC%A0%95%ED%99%98', checkedAt: '2026-12-30' },
+    { id: 'dylan-osullivan', name: 'Dylan O\'Sullivan', nameEn: 'Dylan O\'Sullivan', nick: '’디멘터’', org: '블랙컴뱃', div: '미들급', team: '', rec: '7승 3패 (KO 5·서브 1·판정 1)', w: 7, l: 3,
+      recent: '2026.08.29 블랙컵 4강: 일본 vs 미국 — Ryutaro Sato 3-0(30-27) 만장일치 판정승', next: '2027.01.16', nextDate: '2027-01-16',
+      nextSub: '블랙컵 결승: 미국 vs 몽골 — 미들급 vs Gantulga(제베) · 몽골 울란바토르 · 공식 경기 순서·시각 미발표 (양 팀 로스터 기준 체급 매치업)', note: '블랙컴뱃 미들급 랭킹 5위 (12.27) · 32세·185cm·리치 185cm·미국 · 전 Showcase MMA 미들급 챔피언 · 2026.03.14 블랙컵 여동주전 TKO 패',
+      sourceName: '므마 선수 페이지 · 블랙컴뱃 공식 랭킹(12.27) · 블랙컵 결승', sourceUrl: 'https://mmma.co.kr/fighter/Dylan-O%27Sullivan', checkedAt: '2026-12-30' },
+    { id: 'yang-haejun', name: '양해준', nameEn: 'Yang Hae-jun', nick: '’빅가이’', org: '블랙컴뱃', div: '헤비급', team: '팀파시', rec: '16승 6패 (KO 9·서브 4·판정 3)', w: 16, l: 6,
+      recent: '2024.07.13 블랙컴뱃 11 — Shalawati Hali 서브미션승 (마지막 경기 · 2년 5개월 공백)', next: '', nextDate: '',
+      nextSub: '다음 경기 미정 (2024.07 이후 실전 없음)', note: '블랙컴뱃 초대 헤비급 챔피언(2022.10.22~2025.04.27 타이틀 반납) · 헤비급 랭킹 1위 (12.27) · 전 로드FC 미들급 챔피언(2019) · 38세·181cm',
+      sourceName: '므마 선수 페이지 · 블랙컴뱃 공식 랭킹(12.27) · 블랙컴뱃 11', sourceUrl: 'https://mmma.co.kr/fighter/%EC%96%91%ED%95%B4%EC%A4%80', checkedAt: '2026-12-30' },
+    { id: 'kim-myeonghwan', name: '김명환', nameEn: 'Kim Myeong-hwan', nick: '’맘모스’', org: '블랙컴뱃', div: '헤비급', team: '익스트림 컴뱃', rec: '11승 4패 (KO 5·서브 1·판정 5)', w: 11, l: 4,
+      recent: '2026.07.26 블랙컵: 한국 오메가 vs 몽골 — Richard Jacobi 3-0 만장일치 판정승 (2026.10.11 야차클럽 복마전 변칙룰 승은 전적 미포함)', next: '', nextDate: '',
+      nextSub: '다음 경기 미정', note: '블랙컴뱃 헤비급 랭킹 2위 (12.27) · 전 더블지FC 헤비급 챔피언 · 29세·183cm·리치 183cm · 2026.03.14 블랙컵 O\'Shay Jordan 판정승',
+      sourceName: '므마 선수 페이지 · 블랙컴뱃 공식 랭킹(12.27) · 블랙컵', sourceUrl: 'https://mmma.co.kr/fighter/%EA%B9%80%EB%AA%85%ED%99%98', checkedAt: '2026-12-30' },
+    { id: 'oshay-jordan', name: 'O\'Shay Jordan', nameEn: 'O\'Shay Jordan', nick: '’잭팟’', org: '블랙컴뱃', div: '헤비급', team: 'Freestyle MMA (미국)', rec: '6승 3패 (KO 5·서브 1)', w: 6, l: 3,
+      recent: '2026.08.29 블랙컵 4강: 일본 vs 미국 — Oban Takaaki 1R 2:14 헤드킥 KO승', next: '2027.01.16', nextDate: '2027-01-16',
+      nextSub: '블랙컵 결승: 미국 vs 몽골 — 헤비급 vs Enkhjin Unenkhuu(무칼리) · 몽골 울란바토르 · 경기 순서·시각 미발표', note: '블랙컴뱃 헤비급 랭킹 4위 (12.27) · 29세·188cm·리치 188cm·미국 · 2026.03.14 블랙컵 김명환 판정패 · 2026.08.29 4강 헤드킥 KO로 결승 진출',
+      sourceName: '므마 선수 페이지 · 블랙컴뱃 공식 랭킹(12.27) · 블랙컵 결승', sourceUrl: 'https://mmma.co.kr/fighter/O%27Shay-Jordan', checkedAt: '2026-12-30' },
+    { id: 'enkhjin-unenkhuu', name: 'Enkhjin Unenkhuu', nameEn: 'Enkhjin Unenkhuu', nick: '’무칼리’', org: '블랙컴뱃', div: '헤비급', team: '', rec: '2승 0패 (KO 1·판정 1)', w: 2, l: 0,
+      recent: '2026.07.26 블랙컵 4강: 한국 오메가 vs 몽골 — 정세윤 2R 1:00 TKO승', next: '2027.01.16', nextDate: '2027-01-16',
+      nextSub: '블랙컵 결승: 미국 vs 몽골 — 헤비급 vs O\'Shay Jordan(잭팟) · 몽골 울란바토르 · 경기 순서·시각 미발표', note: '블랙컴뱃 헤비급 랭킹 5위 (12.27) · 27세·191cm·몽골 · 2026.04.11 블랙컵 중국전(류야오청) 판정승 · 프로 2전 전승',
+      sourceName: '므마 선수 페이지 · 블랙컴뱃 공식 랭킹(12.27) · 블랙컵 결승', sourceUrl: 'https://mmma.co.kr/fighter/enkhjin-unenkhuu-555567', checkedAt: '2026-12-30' },
+    { id: 'jeon-sumin', name: '전수민', nameEn: 'Jeon Su-min', nick: '’짱구’', org: '블랙컴뱃', div: '여성 밴텀급', team: '스트롱 MMA 평내', rec: '2승 1패 (KO 1·서브 1)', w: 2, l: 1,
+      recent: '2025.08.02 블랙컴뱃 라이즈 7 — Alena Agisheva 0-3 만장일치 판정패 (마지막 경기)', next: '', nextDate: '',
+      nextSub: '다음 경기 미정', note: '블랙컴뱃 여성부 랭킹 1위 (12.27) · 19세·175cm · 2024.08.10 라이즈 04 TKO승 · 2024.04.20 라이즈 02 서브미션승',
+      sourceName: '므마 선수 페이지 · 블랙컴뱃 공식 랭킹(12.27) · 라이즈 7', sourceUrl: 'https://mmma.co.kr/fighter/%EC%A0%84%EC%88%98%EB%AF%BC', checkedAt: '2026-12-30' },
+    { id: 'choi-doo-ho', name: '최두호', nameEn: 'Choi Doo-ho', nick: '’코리안 슈퍼보이’', org: 'UFC', div: '페더급', team: '팀매드 대구 최두호짐', rec: '17승 5패 1무 (KO 14·서브 1·판정 2)', w: 17, l: 5,
+      recent: '2026.09.20 UFC 331 — 파트리시오 핏불 1R KO/TKO 패', next: '', nextDate: '',
+      nextSub: '다음 경기 미정', note: 'UFC 페더급 · 35세·178cm·리치 178cm · 2026.05.16 다니엘 산토스 2R 4:29 TKO승 · 국내 P4P 3위 (므마)',
+      sourceName: '므마 선수 페이지 · UFC', sourceUrl: 'https://mmma.co.kr/fighter/%EC%B5%9C%EB%91%90%ED%98%B8', checkedAt: '2026-12-30' },
+    { id: 'park-hyun-sung', name: '박현성', nameEn: 'Park Hyun-sung', nick: '’Peace of Mind’', org: 'UFC', div: '플라이급', team: 'Tiger Muay Thai', rec: '10승 2패 (KO 4·서브 5·판정 1)', w: 10, l: 2,
+      recent: '2025.10.18 UFC Fight Night — Bruno Silva 3R 2:15 서브미션 패', next: '', nextDate: '',
+      nextSub: '다음 경기 미정 (마지막 경기 2025.10 · 1년 2개월 공백)', note: 'UFC 플라이급 · 31세·174cm·리치 168cm · 전 더블지FC 플라이급 챔피언(2021.12.30) · 국내 P4P 8위·플라이급 1위 (므마)',
+      sourceName: '므마 선수 페이지 · UFC', sourceUrl: 'https://mmma.co.kr/fighter/%EB%B0%95%ED%98%84%EC%84%B1', checkedAt: '2026-12-30' },
+    { id: 'yoo-soo-young', name: '유수영', nameEn: 'Yoo Soo-young', nick: '’Yoo-Jitsu’', org: 'UFC', div: '밴텀급', team: '블랙컴뱃 본관 송내점', rec: '17승 4패 2무효 (KO 3·서브 6·판정 8)', w: 17, l: 4,
+      recent: '2026.10.18 UFC Fight Night: Buckley vs. Malott — 코디 코반첵 3R 4:19 서브미션승', next: '', nextDate: '',
+      nextSub: '다음 경기 미정', note: 'UFC 밴텀급 · 31세·171cm·리치 165cm · 전 블랙컴뱃 라이트급(2022)·페더급(2022) 챔피언 · 전 ZEUS FC 밴텀급 챔피언 · 국내 P4P 9위·밴텀급 1위 (므마)',
+      sourceName: '므마 선수 페이지 · UFC', sourceUrl: 'https://mmma.co.kr/fighter/%EC%9C%A0%EC%88%98%EC%98%81', checkedAt: '2026-12-30' },
+    { id: 'lee-chang-ho', name: '이창호', nameEn: 'Lee Chang-ho', nick: '', org: 'UFC', div: '밴텀급', team: '익스트림 컴뱃', rec: '11승 2패 (KO 5·서브 2·판정 4)', w: 11, l: 2,
+      recent: '2025.11.01 UFC Fight Night — 티모시 쿠암바 판정패', next: '', nextDate: '',
+      nextSub: '다음 경기 미정 (마지막 경기 2025.11)', note: 'UFC 밴텀급 · 32세·173cm·리치 175cm · 국내 P4P 15위·밴텀급 3위 (므마) · 2022.11.05 블랙컴뱃서 신창현 TKO승',
+      sourceName: '므마 선수 페이지 · UFC', sourceUrl: 'https://mmma.co.kr/fighter/%EC%9D%B4%EC%B0%BD%ED%98%B8', checkedAt: '2026-12-30' },
+    { id: 'lee-jeong-yeong', name: '이정영', nameEn: 'Lee Jeong-yeong', nick: '’Korean Tiger’', org: 'UFC', div: '페더급', team: 'Fight Ready', rec: '11승 4패 (KO 4·서브 3·판정 4)', w: 11, l: 4,
+      recent: '2026.11.01 UFC Fight Night: Moicano vs. Nolan — 줄리안 이로사 1R KO/TKO 패', next: '', nextDate: '',
+      nextSub: '다음 경기 미정 (므마 프로필에 前 UFC 은퇴 표기)', note: 'UFC 페더급 · 31세·178cm·리치 187cm · 전 로드FC 페더급 챔피언(2018~2019) · 2024.07 이후 UFC 3연패 · 국내 P4P 19위 (므마)',
+      sourceName: '므마 선수 페이지 · UFC', sourceUrl: 'https://mmma.co.kr/fighter/JeongYeong-Lee', checkedAt: '2026-12-30' },
+    { id: 'choi-dong-hoon', name: '최동훈', nameEn: 'Choi Dong-hoon', nick: '', org: 'UFC', div: '플라이급', team: '팀매드 포항점', rec: '9승 0패 (KO 4·판정 5)', w: 9, l: 0,
+      recent: '2024.11.23 UFC Fight Night — 키루 싱 사호타 1R 2:36 TKO승 (UFC 데뷔전)', next: '', nextDate: '',
+      nextSub: '다음 경기 미정 (마지막 경기 2024.11)', note: 'UFC 플라이급 · 27세·165cm·리치 165cm · 전 더블지FC 플라이급 챔피언 · 2024 ROAD TO UFC 시즌3 플라이급 우승 · 국내 플라이급 3위 (므마)',
+      sourceName: '므마 선수 페이지 · UFC', sourceUrl: 'https://mmma.co.kr/fighter/%EC%B5%9C%EB%8F%99%ED%9B%88', checkedAt: '2026-12-30' },
+    { id: 'lee-yi-sak', name: '이이삭', nameEn: 'Lee Yi-sak', nick: '’The Tank’', org: 'UFC', div: '미들급', team: '코리안탑팀', rec: '8승 2패 (KO 4·서브 3·판정 1)', w: 8, l: 2,
+      recent: '2026.05.30 UFC Fight Night — 루이스 펠리페 디아스 1R 3:40 KO/TKO 패', next: '', nextDate: '',
+      nextSub: '다음 경기 미정', note: 'UFC 미들급 · 26세·188cm·리치 183cm · 국내 미들급 4위 (므마)',
+      sourceName: '므마 선수 페이지 · UFC', sourceUrl: 'https://mmma.co.kr/fighter/YiSak-Lee', checkedAt: '2026-12-30' },
+    { id: 'kim-ji-yeon', name: '김지연', nameEn: 'Kim Ji-yeon', nick: '’Fire Fist’', org: 'UFC', div: '여성 플라이급', team: 'Syndicate MMA', rec: '9승 7패 2무 (KO 2·서브 3·판정 4)', w: 9, l: 7,
+      recent: '2023.05.13 UFC on ABC 4 — Mandy Böhm 판정패 (마지막 경기)', next: '', nextDate: '',
+      nextSub: '다음 경기 미정 (마지막 경기 2023.05)', note: 'UFC 여성 플라이급 · 37세·170cm·리치 170cm · 전 DEEP JEWELS 챔피언 · 국내 P4P 16위 (므마)',
+      sourceName: '므마 선수 페이지 · UFC', sourceUrl: 'https://mmma.co.kr/fighter/%EA%B9%80%EC%A7%80%EC%97%B0', checkedAt: '2026-12-30' },
+    { id: 'park-chan-soo', name: '박찬수', nameEn: 'Park Chan-soo', nick: '’CHANCE’', org: 'ZFN', div: '페더급', team: '다이아 MMA (다이아멀티짐)', rec: '11승 3패 1무 (KO 4·판정 7)', w: 11, l: 3,
+      recent: '2026.12.19 ZFN 05 — 헤이날도 엑손 3R 4:25 KO/TKO승 (ZFN 페더급 타이틀 획득)', next: '', nextDate: '',
+      nextSub: '다음 경기 미정 (ZFN 발표 일정 없음)', note: 'ZFN 페더급 챔피언 (2026.12.19 등극) · 30세·180cm·리치 178cm · 전 더블지FC 페더급 타이틀전 패(2024.06) · 2026.05.09 ZFN 4서 서규태에 2R TKO 패',
+      sourceName: '므마 선수 페이지 · ZFN', sourceUrl: 'https://mmma.co.kr/fighter/%EB%B0%95%EC%B0%AC%EC%88%98', checkedAt: '2026-12-30' },
+    { id: 'choi-jun-seo', name: '최준서', nameEn: 'Choi Jun-seo', nick: '’CHOSEN’', org: 'ZFN', div: '웰터급', team: '코리안 좀비 MMA', rec: '10승 4패 (KO 6·서브 1·판정 3)', w: 10, l: 4,
+      recent: '2026.05.09 ZFN 4 — 조쉬 퀸란 판정승', next: '', nextDate: '',
+      nextSub: '다음 경기 미정 (마지막 경기 2026.05)', note: 'ZFN 웰터급 · 전 블랙컴뱃 웰터급 초대 챔피언(2025.05.06~2025.11.07 박탈) · 25세·182cm·리치 182cm · 국내 통합 웰터급 5위',
+      sourceName: '므마 선수 페이지 · ZFN', sourceUrl: 'https://mmma.co.kr/fighter/%EC%B5%9C%EC%A4%80%EC%84%9C', checkedAt: '2026-12-30' },
+    { id: 'jang-yun-sung', name: '장윤성', nameEn: 'Jang Yun-sung', nick: '', org: 'ZFN', div: '웰터급', team: '코리안 좀비 MMA', rec: '9승 2패 (KO 4·서브 1·판정 4)', w: 9, l: 2,
+      recent: '2026.12.19 ZFN 05 — 키노시타 유사쿠 1R 3:19 KO/TKO승', next: '', nextDate: '',
+      nextSub: '다음 경기 미정', note: 'ZFN 웰터급 랭킹 1위 (므마 12.23) · 국내 통합 웰터급 3위 · 24세·182cm·리치 183cm · 2025 ROAD TO UFC Kitt Campbell 판정패',
+      sourceName: '므마 선수 페이지 · ZFN', sourceUrl: 'https://mmma.co.kr/fighter/%EC%9E%A5%EC%9C%A4%EC%84%B1', checkedAt: '2026-12-30' },
+    { id: 'choi-seung-guk', name: '최승국', nameEn: 'Choi Seung-guk', nick: '', org: 'ZFN', div: '플라이급', team: '코리안 좀비 MMA', rec: '10승 3패 (KO 2·서브 1·판정 7)', w: 10, l: 3,
+      recent: '2026.05.09 ZFN 4 — 주동조 2R 판정승', next: '', nextDate: '',
+      nextSub: '다음 경기 미정 (마지막 경기 2026.05)', note: 'ZFN 플라이급 랭킹 1위 (므마 12.23) · 국내 통합 플라이급 6위 · 전 더블지FC 플라이급 챔피언(2024.03.09) · 30세·168cm·리치 168cm',
+      sourceName: '므마 선수 페이지 · ZFN', sourceUrl: 'https://mmma.co.kr/fighter/%EC%B5%9C%EC%8A%B9%EA%B5%AD', checkedAt: '2026-12-30' },
+    { id: 'byeon-jae-woong', name: '변재웅', nameEn: 'Byeon Jae-woong', nick: '’NO DOUBT’', org: 'ZFN', div: '플라이급', team: '코리안 좀비 MMA', rec: '6승 4패 (KO 1·서브 2·판정 3)', w: 6, l: 4,
+      recent: '2026.06.13 ZFN Origin 4 — 야마우치 와타루 판정승', next: '', nextDate: '',
+      nextSub: '다음 경기 미정', note: 'ZFN 플라이급 랭킹 8위 (므마 12.23) · 29세·171cm·리치 173cm · 2026.02.14 ZFN Origin 3서 고동혁 1R 1:40 서브미션승',
+      sourceName: '므마 선수 페이지 · ZFN', sourceUrl: 'https://mmma.co.kr/fighter/%EB%B3%80%EC%9E%AC%EC%9B%85', checkedAt: '2026-12-30' },
+    { id: 'gyeong-da-hyun', name: '경다현', nameEn: 'Gyeong Da-hyun', nick: '’코리안 오크’', org: 'ZFN', div: '밴텀급', team: '공주 팀피니쉬', rec: '5승 1패 (5승 전부 판정)', w: 5, l: 1,
+      recent: '2026.12.19 ZFN 05 — 지민찬 3-0 만장일치 판정승', next: '', nextDate: '',
+      nextSub: '다음 경기 미정', note: 'ZFN 밴텀급 · 175cm · 2026.05.09 ZFN 4서 나비 나비예프에 1R 1:18 서브미션 패',
+      sourceName: '므마 선수 페이지 · ZFN', sourceUrl: 'https://mmma.co.kr/fighter/%EA%B2%BD%EB%8B%A4%ED%98%84', checkedAt: '2026-12-30' },
+    { id: 'yun-chang-min', name: '윤창민', nameEn: 'Yun Chang-min', nick: '’빅하트’', org: 'ZFN', div: '페더급', team: '', rec: '9승 3패 1무 (KO 1·서브 4·판정 4)', w: 9, l: 3,
+      recent: '2026.08.22 ZFN Origin 5 — 서규태 3-0 만장일치 판정승', next: '', nextDate: '',
+      nextSub: '다음 경기 미정', note: 'ZFN 페더급 · 32세·170cm·리치 178cm · 전 ONE(2019~2023) · 2024.12.14 ZFN 2 박찬수와 무승부 · 2025 ROAD TO UFC 1승 1패',
+      sourceName: '므마 선수 페이지 · ZFN', sourceUrl: 'https://mmma.co.kr/fighter/%EC%9C%A4%EC%B0%BD%EB%AF%BC', checkedAt: '2026-12-30' },
+    { id: 'seo-gyu-tae', name: '서규태', nameEn: 'Seo Gyu-tae', nick: '’Spear’', org: 'ZFN', div: '라이트급', team: '엠에프짐', rec: '3승 2패 (KO 2·서브 1)', w: 3, l: 2,
+      recent: '2026.08.22 ZFN Origin 5 — 윤창민 판정패', next: '', nextDate: '',
+      nextSub: '다음 경기 미정', note: 'ZFN 라이트급 · 183cm·리치 183cm · 2026.05.09 ZFN 4서 박찬수 2R 2:06 TKO승 · 세컨노트 12.29 슬롯3 인터뷰 주인공',
+      sourceName: '므마 선수 페이지 · ZFN', sourceUrl: 'https://mmma.co.kr/fighter/%EC%84%9C%EA%B7%9C%ED%83%9C', checkedAt: '2026-12-30' },
+    { id: 'park-jae-hyun', name: '박재현', nameEn: 'Park Jae-hyun', nick: '’퍼스트프로스펙트’', org: 'ZFN', div: '라이트급', team: '코리안 좀비 MMA', rec: '9승 4패 (KO 4·서브 3·판정 2)', w: 9, l: 4,
+      recent: '2026.02.14 ZFN Origin 3 — 김민형 2R 1:42 서브미션승', next: '', nextDate: '',
+      nextSub: '다음 경기 미정 (마지막 경기 2026.02)', note: 'ZFN 라이트급 랭킹 1위 (므마 12.23) · 국내 통합 라이트급 6위 · 전 AFC 라이트급 챔피언(2022~2023) · 25세·173cm·리치 173cm',
+      sourceName: '므마 선수 페이지 · ZFN', sourceUrl: 'https://mmma.co.kr/fighter/%EB%B0%95%EC%9E%AC%ED%98%84', checkedAt: '2026-12-30' },
+    { id: 'kang-ji-won', name: '강지원', nameEn: 'Kang Ji-won', nick: '’Mighty Warrior’', org: 'ZFN', div: '헤비급', team: '왕호MMA/주짓수/킥복싱/헬스 체육관', rec: '10승 4패 (KO 8·판정 2)', w: 10, l: 4,
+      recent: '2026.12.19 ZFN 05 — 이승준 3-0 만장일치 판정승', next: '', nextDate: '',
+      nextSub: '다음 경기 미정', note: 'ZFN 라이트헤비·헤비급 랭킹 1위 (므마 12.23) · 전 ONE(2021~2025) · 31세·183cm·리치 183cm · 2021 ONE서 아미르 알리악바리 TKO승',
+      sourceName: '므마 선수 페이지 · ZFN', sourceUrl: 'https://mmma.co.kr/fighter/%EA%B0%95%EC%A7%80%EC%9B%90', checkedAt: '2026-12-30' },
+    { id: 'choi-se-hoon', name: '최세훈', nameEn: 'Choi Se-hoon', nick: '’양산 광인’', org: 'ZFN', div: '라이트헤비급', team: '울산 엠케이짐 (MK짐)', rec: '5승 0패 (KO 4·판정 1)', w: 5, l: 0,
+      recent: '2026.12.19 ZFN 05 — 안상일 1R 2:08 KO/TKO승', next: '', nextDate: '',
+      nextSub: '다음 경기 미정', note: 'ZFN 라이트헤비급 랭킹 6위 (므마 12.23) · 5전 5승 · 183cm · 2026년 3연속 KO/TKO승',
+      sourceName: '므마 선수 페이지 · ZFN', sourceUrl: 'https://mmma.co.kr/fighter/%EC%B5%9C%EC%84%B8%ED%9B%88', checkedAt: '2026-12-30' },
+    { id: 'hong-jun-yeong', name: '홍준영', nameEn: 'Hong Jun-yeong', nick: '’RED’', org: 'ZFN', div: '웰터급', team: '코리안 좀비 MMA', rec: '13승 9패 1무 (KO 6·서브 1·판정 6)', w: 13, l: 9,
+      recent: '2024.12.14 ZFN 2 — 난딘에르덴 1R 2:39 TKO 패 (마지막 경기)', next: '', nextDate: '',
+      nextSub: '다음 경기 미정 (마지막 경기 2024.12)', note: 'ZFN 웰터급 · 36세·173cm·리치 173cm · 전 AFC 라이트급 잠정 챔피언(2023) · 전 더블지FC·AFC 페더급 챔피언(2021)',
+      sourceName: '므마 선수 페이지 · ZFN', sourceUrl: 'https://mmma.co.kr/fighter/%ED%99%8D%EC%A4%80%EC%98%81', checkedAt: '2026-12-30' },
+    { id: 'kim-soo-chul', name: '김수철', nameEn: 'Kim Soo-chul', nick: '', org: '로드FC', div: '밴텀급', team: '', rec: '24승 10패 1무 1무효 (KO 8·서브 6·판정 10)', w: 24, l: 10,
+      recent: '2026.11.08 RIZIN 55 — Ryuya Fukuda 0-3 만장일치 판정패', next: '', nextDate: '',
+      nextSub: '다음 경기 미정 · ROAD FC 080은 2027.03.21 장충체육관 (대진 미발표)', note: '로드FC 밴텀급 챔피언 (2026.12.27 기준) · 전 ONE 밴텀급 챔피언(2012) · 전 로드FC 페더급 챔피언(2022) · 35세·171cm·리치 171cm · RIZIN 병행 · 2026.03.15 로드FC 76 양지용 4R 판정승',
+      sourceName: '므마 선수 페이지 · 로드FC 공식 랭킹(12.27)', sourceUrl: 'https://mmma.co.kr/fighter/%EA%B9%80%EC%88%98%EC%B2%A0-2', checkedAt: '2026-12-30' },
+    { id: 'yoon-tae-young', name: '윤태영', nameEn: 'Yoon Tae-young', nick: '', org: '로드FC', div: '웰터급', team: '제주 팀더킹', rec: '9승 4패 (KO 5·판정 4)', w: 9, l: 4,
+      recent: '2025.12.07 ROAD FC 75 — Quemuel Ottoni 1R 3:15 TKO승 (웰터급 타이틀 획득)', next: '', nextDate: '',
+      nextSub: '다음 경기 미정 (마지막 경기 2025.12) · ROAD FC 080 (2027.03.21) 대진 미발표', note: '로드FC 웰터급 챔피언 (2025.12.07 등극) · 30세·184cm · 국내 통합 웰터급 4위 (므마)',
+      sourceName: '므마 선수 페이지 · 로드FC 공식 랭킹(12.27)', sourceUrl: 'https://mmma.co.kr/fighter/%EC%9C%A4%ED%83%9C%EC%98%81', checkedAt: '2026-12-30' },
+    { id: 'park-jeong-eun', name: '박정은', nameEn: 'Park Jeong-eun', nick: '’Little Wolf’', org: '로드FC', div: '여성 아톰급', team: '스트롱 MMA 평내', rec: '11승 7패 1무 (KO 6·서브 2·판정 3)', w: 11, l: 7,
+      recent: '2026.05.30 ROAD FC 77 — 박서영 3-0 판정승 (여성 아톰급 타이틀전)', next: '', nextDate: '',
+      nextSub: '다음 경기 미정 (마지막 경기 2026.05)', note: '로드FC 여성 아톰급 챔피언 (2026.05.30 등극) · 30세·158cm · 2023.12.26 잠정 챔피언 지명 · 전 로드FC 여성 아톰급 타이틀 도전(2018·2021)',
+      sourceName: '므마 선수 페이지 · 로드FC 공식 랭킹(12.27)', sourceUrl: 'https://mmma.co.kr/fighter/%EB%B0%95%EC%A0%95%EC%9D%80', checkedAt: '2026-12-30' },
+    { id: 'kim-ji-kyung', name: '김지경', nameEn: 'Kim Ji-kyung', nick: '', org: '로드FC', div: '밴텀급', team: 'TEAM AOM (아트오브MMA)', rec: '7승 1패 (KO 2·서브 5)', w: 7, l: 1,
+      recent: '2026.12.26 ROAD FC FIGHT X-MAS — 사르도르 2R 4:10 리어네이키드 초크승 (-65kg 계약체중)', next: '', nextDate: '',
+      nextSub: '다음 경기 미정 · ROAD FC 080은 2027.03.21 장충체육관 (대진 미발표)', note: '로드FC 밴텀급 랭킹 3위 (12.27) · 22세·182cm · 2026.05.30 로드FC 77서 최영찬에 1R 2:06 서브미션 패 (유일한 1패)',
+      sourceName: '므마 선수 페이지 · 로드FC 공식 랭킹(12.27)', sourceUrl: 'https://mmma.co.kr/fighter/%EA%B9%80%EC%A7%80%EA%B2%BD', checkedAt: '2026-12-30' },
+    { id: 'choi-young-chan', name: '최영찬', nameEn: 'Choi Young-chan', nick: '', org: '로드FC', div: '밴텀급', team: '로드FC 군산점', rec: '6승 6패 1무효 (서브 3·판정 3)', w: 6, l: 6,
+      recent: '2026.12.26 ROAD FC FIGHT X-MAS — 윤민국 1R 2:29 KO/TKO 패', next: '', nextDate: '',
+      nextSub: '다음 경기 미정 · ROAD FC 080은 2027.03.21 장충체육관 (대진 미발표)', note: '로드FC 밴텀급 랭킹 1위 (12.27) · 2026 기량발전상 · 22세·175cm · 2026.05.30 김지경 서브미션승 · 2026.08.29 박민수 판정승',
+      sourceName: '므마 선수 페이지 · 로드FC 공식 랭킹(12.27)', sourceUrl: 'https://mmma.co.kr/fighter/%EC%B5%9C%EC%98%81%EC%B0%AC', checkedAt: '2026-12-30' },
+    { id: 'yang-ji-yong', name: '양지용', nameEn: 'Yang Ji-yong', nick: '', org: '로드FC', div: '밴텀급', team: '제주 팀더킹', rec: '10승 6패 1무효 (KO 5·서브 2·판정 3)', w: 10, l: 6,
+      recent: '2026.08.29 ROAD FC 78 — 김현우전 2R 2:58 KO/TKO 패', next: '', nextDate: '',
+      nextSub: '다음 경기 미정 · ROAD FC 080은 2027.03.21 장충체육관 (대진 미발표)', note: '로드FC 밴텀급 랭킹 4위 (12.27) · 30세·170cm·리치 177cm · 2026.03.15 로드FC 76 김수철 판정패 · 2025.07 이후 3연패',
+      sourceName: '므마 선수 페이지 · 로드FC 공식 랭킹(12.27)', sourceUrl: 'https://mmma.co.kr/fighter/%EC%96%91%EC%A7%80%EC%9A%A9', checkedAt: '2026-12-30' },
+    { id: 'park-si-won', name: '박시원', nameEn: 'Park Si-won', nick: '', org: '로드FC', div: '라이트급', team: '다이아 MMA (다이아멀티짐)', rec: '9승 2패 (KO 6·판정 3)', w: 9, l: 2,
+      recent: '2026.11.01 ROAD FC 79 — 아르투르 솔로비예프 3-0 만장일치 판정승', next: '', nextDate: '',
+      nextSub: '다음 경기 미정 · ROAD FC 080은 2027.03.21 장충체육관 (대진 미발표)', note: '로드FC 라이트급 랭킹 1위 (12.27) · 전 로드FC 라이트급 챔피언(2022~2025) · 24세·186cm · 국내 통합 라이트급 2위 (므마)',
+      sourceName: '므마 선수 페이지 · 로드FC 공식 랭킹(12.27)', sourceUrl: 'https://mmma.co.kr/fighter/%EB%B0%95%EC%8B%9C%EC%9B%90', checkedAt: '2026-12-30' },
+    { id: 'lim-dong-hwan', name: '임동환', nameEn: 'Lim Dong-hwan', nick: '', org: '로드FC', div: '미들급', team: '팀스트롱울프', rec: '7승 9패 (KO 4·서브 1·판정 2)', w: 7, l: 9,
+      recent: '2026.12.26 ROAD FC FIGHT X-MAS — 정승호 2R 2:24 KO/TKO승 (RTF 초대 챔피언전 · 무제한급)', next: '', nextDate: '',
+      nextSub: '다음 경기 미정 · ROAD FC 080은 2027.03.21 장충체육관 (대진 미발표)', note: '로드FC 미들급 랭킹 1위 (12.27) · 전 로드FC 미들급 잠정 챔피언(2024.12.29) · 2026.12.26 RTF 초대 챔피언 · 31세·183cm',
+      sourceName: '므마 선수 페이지 · 로드FC 공식 랭킹(12.27)', sourceUrl: 'https://mmma.co.kr/fighter/%EC%9E%84%EB%8F%99%ED%99%98', checkedAt: '2026-12-30' },
+    { id: 'jung-seung-ho', name: '정승호', nameEn: 'Jung Seung-ho', nick: '', org: '로드FC', div: '미들급', team: '최정규 종합체육관', rec: '4승 1패 (KO 2·서브 1·판정 1)', w: 4, l: 1,
+      recent: '2026.12.26 ROAD FC FIGHT X-MAS — 임동환 2R 2:24 KO/TKO 패 (무제한급 RTF 타이틀전)', next: '', nextDate: '',
+      nextSub: '다음 경기 미정 · ROAD FC 080은 2027.03.21 장충체육관 (대진 미발표)', note: '로드FC 미들급 랭킹 3위 (12.27) · ZFN 랭킹 7위(라이트헤비·헤비급) · 2026 로드FC 어워즈 올해의 서브미션상 · 25세·170cm · 2026.11.01 정호연 1R 1:48 토 홀드승',
+      sourceName: '므마 선수 페이지 · 로드FC 공식 랭킹(12.27)', sourceUrl: 'https://mmma.co.kr/fighter/%EC%A0%95%EC%8A%B9%ED%98%B8-190188', checkedAt: '2026-12-30' },
+    { id: 'cho-joon-gun', name: '조준건', nameEn: 'Cho Joon-gun', nick: '’Tyrant’', org: '로드FC', div: '플라이급', team: '더짐랩', rec: '8승 5패 1무 (KO 3·서브 1·판정 4)', w: 8, l: 5,
+      recent: '2026.08.29 ROAD FC 78 — 아얼츠리 1-2 스플릿 판정패', next: '', nextDate: '',
+      nextSub: '다음 경기 미정 · ROAD FC 080은 2027.03.21 장충체육관 (대진 미발표)', note: '로드FC 플라이급 랭킹 4위 (12.27) · 20세·162cm·리치 165cm · 2025.06.28 로드FC 73서 편예준에 3R 4:12 TKO 패',
+      sourceName: '므마 선수 페이지 · 로드FC 공식 랭킹(12.27)', sourceUrl: 'https://mmma.co.kr/fighter/%EC%A1%B0%EC%A4%80%EA%B1%B4', checkedAt: '2026-12-30' },
+    { id: 'yoo-jae-nam', name: '유재남', nameEn: 'Yoo Jae-nam', nick: '’The Solo’', org: '로드FC', div: '플라이급', team: '로드FC 원주 태장', rec: '10승 12패 (KO 2·서브 4·판정 4)', w: 10, l: 12,
+      recent: '2026.05.30 ROAD FC 77 — 편예준 1R 2:52 TKO 패', next: '', nextDate: '',
+      nextSub: '다음 경기 미정 · ROAD FC 080은 2027.03.21 장충체육관 (대진 미발표)', note: '로드FC 플라이급 랭킹 6위 (12.27) · 39세·167cm · 2025~2026 2연패',
+      sourceName: '므마 선수 페이지 · 로드FC 공식 랭킹(12.27)', sourceUrl: 'https://mmma.co.kr/fighter/%EC%9C%A0%EC%9E%AC%EB%82%A8', checkedAt: '2026-12-30' },
+    { id: 'lee-yoo-chan', name: '이유찬', nameEn: 'Lee Yoo-chan', nick: '', org: '로드FC', div: '밴텀급', team: '로드FC 김태인짐', rec: '2승 2패 (KO 2)', w: 2, l: 2,
+      recent: '2026.11.01 ROAD FC 79 — 송현우 0-2 만장일치 판정패', next: '', nextDate: '',
+      nextSub: '다음 경기 미정 · ROAD FC 080은 2027.03.21 장충체육관 (대진 미발표)', note: '로드FC 밴텀급 랭킹 5위 (12.27) · 22세·176cm · 2승 모두 TKO · 2026.05.30 윤민국에 1R TKO 패',
+      sourceName: '므마 선수 페이지 · 로드FC 공식 랭킹(12.27)', sourceUrl: 'https://mmma.co.kr/fighter/%EC%9D%B4%EC%9C%A0%EC%B0%AC', checkedAt: '2026-12-30' },
+    { id: 'choi-eun-seok', name: '최은석', nameEn: 'Choi Eun-seok', nick: '’LION HEART’', org: '로드FC', div: '페더급', team: '파이터 100', rec: '5승 2패 (KO 3·판정 2)', w: 5, l: 2,
+      recent: '2026.11.01 ROAD FC 79 — 하라구치 신 3R 2:30 서브미션 패', next: '', nextDate: '',
+      nextSub: '다음 경기 미정 · ROAD FC 080은 2027.03.21 장충체육관 (대진 미발표)', note: '로드FC 페더급 랭킹 2위 (12.27) · 20세·178cm·리치 178cm · 2025.04.05 ZFN Origin서 이동현 1R TKO승',
+      sourceName: '므마 선수 페이지 · 로드FC 공식 랭킹(12.27)', sourceUrl: 'https://mmma.co.kr/fighter/%EC%B5%9C%EC%9D%80%EC%84%9D', checkedAt: '2026-12-30' },
+    { id: 'cheon-seung-mu', name: '천승무', nameEn: 'Cheon Seung-mu', nick: '', org: '로드FC', div: '페더급', team: 'Road FC Jeonju', rec: '4승 2패 (KO 1·서브 1·판정 2)', w: 4, l: 2,
+      recent: '2026.11.01 ROAD FC 79 — 한윤수 3-0 만장일치 판정승', next: '', nextDate: '',
+      nextSub: '다음 경기 미정 · ROAD FC 080은 2027.03.21 장충체육관 (대진 미발표)', note: '로드FC 페더급 랭킹 3위 (12.27) · 23세·173cm · 2026.08.29 박준서 1R 1:57 서브미션승',
+      sourceName: '므마 선수 페이지 · 로드FC 공식 랭킹(12.27)', sourceUrl: 'https://mmma.co.kr/fighter/%EC%B2%9C%EC%8A%B9%EB%AC%B4', checkedAt: '2026-12-30' },
+    { id: 'han-sang-kwon', name: '한상권', nameEn: 'Han Sang-kwon', nick: '’Korean Wrestler’', org: '로드FC', div: '라이트급', team: 'H3 트레이닝센터', rec: '8승 6패 (KO 1·서브 5·판정 2)', w: 8, l: 6,
+      recent: '2026.08.29 ROAD FC 78 — 오하라 주리 3-0 만장일치 판정승', next: '', nextDate: '',
+      nextSub: '다음 경기 미정 · ROAD FC 080은 2027.03.21 장충체육관 (대진 미발표)', note: '로드FC 라이트급 랭킹 3위 (12.27) · 30세·175cm · 2026년 4연승',
+      sourceName: '므마 선수 페이지 · 로드FC 공식 랭킹(12.27)', sourceUrl: 'https://mmma.co.kr/fighter/%ED%95%9C%EC%83%81%EA%B6%8C', checkedAt: '2026-12-30' },
+    { id: 'kim-san', name: '김산', nameEn: 'Kim San', nick: '', org: '로드FC', div: '라이트급', team: '최정규 종합체육관', rec: '5승 1패 (서브 3·판정 2)', w: 5, l: 1,
+      recent: '2026.08.29 ROAD FC 78 — 손진호 3-0 만장일치 판정승', next: '', nextDate: '',
+      nextSub: '다음 경기 미정 · ROAD FC 080은 2027.03.21 장충체육관 (대진 미발표)', note: '로드FC 라이트급 랭킹 4위 (12.27) · 25세·180cm · 2023.12.16 로드FC 67서 신동국 판정승',
+      sourceName: '므마 선수 페이지 · 로드FC 공식 랭킹(12.27)', sourceUrl: 'https://mmma.co.kr/fighter/%EA%B9%80%EC%82%B0', checkedAt: '2026-12-30' },
+    { id: 'kim-min-hyung', name: '김민형', nameEn: 'Kim Min-hyung', nick: '’The Freak’', org: '로드FC', div: '라이트급', team: '팀피니쉬 본관 (스웰즈코리아)', rec: '7승 6패 (KO 2·서브 1·판정 4)', w: 7, l: 6,
+      recent: '2026.05.30 ROAD FC 77 — 한상권 판정패', next: '', nextDate: '',
+      nextSub: '다음 경기 미정 (마지막 경기 2026.05)', note: '로드FC 라이트급 랭킹 5위 (12.27) · 28세·180cm · 2026.02.14 ZFN Origin 3서 박재현에 서브미션 패',
+      sourceName: '므마 선수 페이지 · 로드FC 공식 랭킹(12.27)', sourceUrl: 'https://mmma.co.kr/fighter/%EA%B9%80%EB%AF%BC%ED%98%95', checkedAt: '2026-12-30' },
+    { id: 'park-hyun-bin', name: '박현빈', nameEn: 'Park Hyun-bin', nick: '’Super Rookie’', org: '로드FC', div: '라이트급', team: 'ROAD FC SSMA 상승도장', rec: '5승 3패 (KO 4·판정 1)', w: 5, l: 3,
+      recent: '2026.08.29 ROAD FC 78 — 신동국 1R 4:39 KO/TKO 패 (2026 올해의 경기)', next: '', nextDate: '',
+      nextSub: '다음 경기 미정 · ROAD FC 080은 2027.03.21 장충체육관 (대진 미발표)', note: '로드FC 라이트급 랭킹 7위 (12.27) · 24세·180cm · 2026.03.15 홍영기 2R 1:04 TKO승',
+      sourceName: '므마 선수 페이지 · 로드FC 공식 랭킹(12.27)', sourceUrl: 'https://mmma.co.kr/fighter/%EB%B0%95%ED%98%84%EB%B9%88', checkedAt: '2026-12-30' },
+    { id: 'cho-seung-gi', name: '조승기', nameEn: 'Cho Seung-gi', nick: '', org: '로드FC', div: '미들급', team: '병점 MMA (본주짓수 병점)', rec: '3승 0패 (서브 1·판정 2)', w: 3, l: 0,
+      recent: '2026.05.30 ROAD FC 77 — Daichi Mikami 3R 2:44 서브미션승', next: '', nextDate: '',
+      nextSub: '다음 경기 미정 (마지막 경기 2026.05)', note: '로드FC 미들급 랭킹 2위 (12.27) · 35세·183cm · 3전 전승',
+      sourceName: '므마 선수 페이지 · 로드FC 공식 랭킹(12.27)', sourceUrl: 'https://mmma.co.kr/fighter/%EC%A1%B0%EC%8A%B9%EA%B8%B0', checkedAt: '2026-12-30' },
+    { id: 'park-seo-young', name: '박서영', nameEn: 'Park Seo-young', nick: '', org: '로드FC', div: '여성 아톰급', team: '로드FC 군산점', rec: '6승 6패 1무효 (서브 2·판정 4)', w: 6, l: 6,
+      recent: '2026.11.01 ROAD FC 79 — 와다 세리나 1R 2:32 서브미션승', next: '', nextDate: '',
+      nextSub: '다음 경기 미정 · ROAD FC 080은 2027.03.21 장충체육관 (대진 미발표)', note: '로드FC 여성부 랭킹 1위 (12.27) · 23세·156cm · 2026.05.30 여성 아톰급 타이틀전 패(박정은)',
+      sourceName: '므마 선수 페이지 · 로드FC 공식 랭킹(12.27)', sourceUrl: 'https://mmma.co.kr/fighter/%EB%B0%95%EC%84%9C%EC%98%81', checkedAt: '2026-12-30' },
+    { id: 'lee-bo-mi', name: '이보미', nameEn: 'Lee Bo-mi', nick: '', org: '로드FC', div: '여성 아톰급', team: 'ROAD FC SSMA 상승도장', rec: '3승 2패 (KO 2·서브 1)', w: 3, l: 2,
+      recent: '2026.03.07 RIZIN 52 — Noeru Narita 1R 2:07 서브미션 패', next: '', nextDate: '',
+      nextSub: '다음 경기 미정 (마지막 경기 2026.03)', note: '로드FC 여성부 랭킹 2위 (12.27) · 27세·160cm · RIZIN 2경기 출전(2025~2026)',
+      sourceName: '므마 선수 페이지 · 로드FC 공식 랭킹(12.27)', sourceUrl: 'https://mmma.co.kr/fighter/%EC%9D%B4%EB%B3%B4%EB%AF%B8-427035', checkedAt: '2026-12-30' },
+    { id: 'hong-yun-ha', name: '홍윤하', nameEn: 'Hong Yun-ha', nick: '’Cage Vixen’', org: '로드FC', div: '여성 아톰급', team: '본주짓수 송탄 (로드FC 송탄MMA)', rec: '5승 6패 (서브 3·판정 2)', w: 5, l: 6,
+      recent: '2026.11.01 ROAD FC 79 — 김단비 1R 1:37 서브미션승', next: '', nextDate: '',
+      nextSub: '다음 경기 미정 · ROAD FC 080은 2027.03.21 장충체육관 (대진 미발표)', note: '로드FC 여성부 랭킹 3위 (12.27) · 37세·160cm',
+      sourceName: '므마 선수 페이지 · 로드FC 공식 랭킹(12.27)', sourceUrl: 'https://mmma.co.kr/fighter/%ED%99%8D%EC%9C%A4%ED%95%98-131110', checkedAt: '2026-12-30' },
+    { id: 'kim-dan-bi', name: '김단비', nameEn: 'Kim Dan-bi', nick: '', org: '로드FC', div: '여성 아톰급', team: '레드훅 멀티짐', rec: '3승 4패 (KO 1·서브 1·판정 1)', w: 3, l: 4,
+      recent: '2026.11.01 ROAD FC 79 — 홍윤하 1R 1:37 서브미션 패', next: '', nextDate: '',
+      nextSub: '다음 경기 미정 · ROAD FC 080은 2027.03.21 장충체육관 (대진 미발표)', note: '로드FC 여성부 랭킹 5위 (12.27) · 25세·163cm · 2026.08.29 이은정 1R 1:24 KO/TKO승',
+      sourceName: '므마 선수 페이지 · 로드FC 공식 랭킹(12.27)', sourceUrl: 'https://mmma.co.kr/fighter/%EA%B9%80%EB%8B%A8%EB%B9%84', checkedAt: '2026-12-30' },
+    { id: 'jung-min-ji', name: '정민지', nameEn: 'Jung Min-ji', nick: '', org: '로드FC', div: '여성 아톰급', team: '팀금천', rec: '1승 1패 (판정 1)', w: 1, l: 1,
+      recent: '2026.08.29 ROAD FC 78 — 와다 세리나 1R 0:45 KO/TKO 패', next: '', nextDate: '',
+      nextSub: '다음 경기 미정', note: '로드FC 여성부 랭킹 8위 (12.27) · 18세·158cm · 2026.05.30 김단비 판정승',
+      sourceName: '므마 선수 페이지 · 로드FC 공식 랭킹(12.27)', sourceUrl: 'https://mmma.co.kr/fighter/%EC%A0%95%EB%AF%BC%EC%A7%80', checkedAt: '2026-12-30' }
   ],
 
   // ─────────────────────────── 3. 스폰서 입찰 위치 데모 (ZONES) ───────────────────────────
@@ -2655,7 +3030,11 @@ var SN_DATA = {
     { id: 'g14', img: 'gear_14.webp', cat: 'home', feat: 0, level: '홈트', point: '스탠드 포함으로 바로 설치', name: '스탠딩 샌드백 세트', desc: '스탠드 포함으로 바로 설치. 설치 높이와 바닥 면적을 먼저 확인하세요.', query: '스탠딩 샌드백 세트', affiliateUrl: 'https://link.coupang.com/a/jQs4Kjxt3k', partnerProductName: '마르스 쓰러지지 않는 가정용 스탠딩 스탠드 복싱 권투 펀치 샌드백, 블랙 170cm+글러브', checkedAt: '2026-12-28' },
     { id: 'g15', img: 'gear_15.webp', cat: 'home', feat: 0, level: '홈트', point: '천장·벽걸이 설치형 헤비백', name: '헤비백 샌드백(천장·벽걸이형)', desc: '펀치·킥 연습용 헤비백. 설치 방식(천장·벽걸이·스탠드)을 먼저 확인하세요.', query: '헤비백 샌드백', affiliateUrl: 'https://link.coupang.com/a/jQs6S0RSbQ', partnerProductName: '컨텐더 다이나믹 파워샌드백 120 CPB-308, 블랙', checkedAt: '2026-12-28' },
     { id: 'g16', img: 'gear_16.webp', cat: 'home', feat: 0, level: '홈트', point: '워밍업·체력 훈련 기본', name: '복싱 줄넘기', desc: '워밍업·체력 훈련 기본. 베어링 방식과 길이 조절 여부를 확인하세요.', query: '복싱 줄넘기', affiliateUrl: 'https://link.coupang.com/a/jQs9hqC6V2', partnerProductName: '윈어블 복싱 RPM 실내 실외 스피드 다이어트 더블언더 크로스핏 운동 와이어 줄넘기, 블랙', checkedAt: '2026-12-28' }
-  ]
+  ],
+
+  // ─────────────────────────── 6. 단체별 공식 랭킹 (RANKINGS) ───────────────────────────
+  // 공식 출처만 사용 (2026-12-30 확인). 공식 랭킹 미운영 단체는 순위 없이 챔피언·타이틀 현황만 기록.
+  RANKINGS: {"UPDATED": "2026-12-30", "ORGS": [{"key": "blackcombat", "label": "블랙컴뱃", "cls": "org-black", "asOf": "2026-12-30 확인 · 공식 페이지 갱신일 미표기", "sourceName": "블랙컴뱃 공식 랭킹 (RANKING · FIGHTER)", "sourceUrl": "https://blackcombat-official.com/ranking.php", "note": "블랙컴뱃 공식 홈페이지 랭킹 페이지를 그대로 옮겼습니다. 체급별 챔피언(C)과 1~10위까지 표시(공식 페이지는 체급별 최대 30위까지 게시). ▲▼·New는 공식 페이지 표기이며, KR 배지는 공식 페이지의 대한민국 국기(fi-kr) 기준입니다.", "sections": [{"title": "공식 랭킹 (체급별 챔피언 + 1~10위)", "note": "", "divisions": [{"key": "fly", "label": "플라이급", "weight": "", "champ": {"name": "우성훈", "nick": "우마왕", "rec": "14-4-0", "kr": true}, "ranks": [{"r": 1, "name": "Gabriel Rodrigues", "nick": "인디언킹", "rec": "7-2-0", "kr": false, "mv": "▲ 1"}, {"r": 2, "name": "Bayanduuren", "nick": "보로클", "rec": "5-2-0", "kr": false, "mv": "▲ 1"}, {"r": 3, "name": "윤호영", "nick": "윤방관", "rec": "7-6-1", "kr": true, "mv": "▲ 1"}, {"r": 4, "name": "Elias Da Cruz", "nick": "크로커다일", "rec": "18-4-1", "kr": false, "mv": "▲ 1"}, {"r": 5, "name": "김성재", "nick": "김관장", "rec": "9-10-1", "kr": true, "mv": "▲ 1"}, {"r": 6, "name": "김성웅", "nick": "바이퍼", "rec": "9-9-0", "kr": true, "mv": "▲ 1"}, {"r": 7, "name": "박태호", "nick": "앤쵸비", "rec": "9-7-0", "kr": true, "mv": "▲ 1"}, {"r": 8, "name": "Thomas Assis", "nick": "아마존 키드", "rec": "12-5-1", "kr": false, "mv": "▲ 1"}, {"r": 9, "name": "정원희", "nick": "투견", "rec": "10-9-0", "kr": true, "mv": "▲ 1"}, {"r": 10, "name": "Rangel dos Santos", "nick": "부기맨", "rec": "12-6-1", "kr": false, "mv": "▲ 1"}], "note": ""}, {"key": "bantam", "label": "밴텀급", "weight": "", "champ": {"name": "김재웅", "nick": "투신", "rec": "17-8-0", "kr": true}, "ranks": [{"r": 1, "name": "타케나카 다이치", "nick": "무사", "rec": "19-4-1", "kr": false, "mv": "▲ 1"}, {"r": 2, "name": "강경호", "nick": "Mr. Perfect", "rec": "19-12-0", "kr": true, "mv": "New"}, {"r": 3, "name": "Ruslan Amuyev", "nick": "쿠르드 이글", "rec": "12-0-0", "kr": false, "mv": "▲ 3"}, {"r": 4, "name": "Aydemir Kazbekov", "nick": "백사자", "rec": "15-3-0", "kr": false, "mv": ""}, {"r": 5, "name": "Daniiar Toichubek", "nick": "펜리르", "rec": "12-0-0", "kr": false, "mv": "▼ 4"}, {"r": 6, "name": "이진세", "nick": "빡세", "rec": "7-6-0", "kr": true, "mv": "▼ 3"}, {"r": 7, "name": "Matheus Correia", "nick": "골든보이", "rec": "12-0-0", "kr": false, "mv": "▲ 1"}, {"r": 8, "name": "신창현", "nick": "티그로", "rec": "5-1-0", "kr": true, "mv": "▲ 12"}, {"r": 9, "name": "박성준", "nick": "언더독", "rec": "7-7-1", "kr": true, "mv": "▼ 4"}, {"r": 10, "name": "Bat-Itgelt", "nick": "보오르추", "rec": "5-1-0", "kr": false, "mv": "▼ 1"}], "note": ""}, {"key": "feather", "label": "페더급", "weight": "", "champ": {"name": "방성혁", "nick": "시라소니", "rec": "9-0-0", "kr": true}, "ranks": [{"r": 1, "name": "김태균", "nick": "아레스", "rec": "12-4-0", "kr": true, "mv": ""}, {"r": 2, "name": "지혁민", "nick": "붉은매", "rec": "9-1-0", "kr": true, "mv": "▲ 5"}, {"r": 3, "name": "Victor Hugo", "nick": "싸이코", "rec": "26-9-0", "kr": false, "mv": "▼ 1"}, {"r": 4, "name": "Adilet Nurmatov", "nick": "울프킹", "rec": "14-3-0", "kr": false, "mv": "▼ 1"}, {"r": 5, "name": "김민우", "nick": "코리안 모아이", "rec": "13-2-0", "kr": true, "mv": "▼ 1"}, {"r": 6, "name": "Ortsa Gudaev", "nick": "데드샷", "rec": "16-4-0", "kr": false, "mv": ""}, {"r": 7, "name": "Lucas Bento", "nick": "락스톤", "rec": "9-7-0", "kr": false, "mv": "▼ 2"}, {"r": 8, "name": "Ismail Kelemetov", "nick": "불곰", "rec": "11-2-0", "kr": false, "mv": ""}, {"r": 9, "name": "Sodnomdorj", "nick": "젤메", "rec": "9-3-0", "kr": false, "mv": ""}, {"r": 10, "name": "방재혁", "nick": "불주먹", "rec": "17-11-0", "kr": true, "mv": ""}], "note": ""}, {"key": "light", "label": "라이트급", "weight": "", "champ": {"name": "정한국", "nick": "캡틴 코리아", "rec": "15-11-2", "kr": true}, "ranks": [{"r": 1, "name": "Ali Gadzhiev", "nick": "다게르", "rec": "6-0-0", "kr": false, "mv": "▲ 2"}, {"r": 2, "name": "난딘에르덴", "nick": "수부타이", "rec": "19-12-0", "kr": false, "mv": "▼ 1"}, {"r": 3, "name": "박어진", "nick": "영보스", "rec": "11-3-1", "kr": true, "mv": "▼ 1"}, {"r": 4, "name": "문기범", "nick": "직쏘", "rec": "14-9-0", "kr": true, "mv": ""}, {"r": 5, "name": "Chuka Willis", "nick": "라이언킹", "rec": "18-7-0", "kr": false, "mv": ""}, {"r": 6, "name": "김정균", "nick": "곰주먹", "rec": "6-4-0", "kr": true, "mv": "▲ 3"}, {"r": 7, "name": "이송하", "nick": "피에로", "rec": "4-5-0", "kr": true, "mv": "▼ 1"}, {"r": 8, "name": "황도윤", "nick": "사쿠라", "rec": "3-7-0", "kr": true, "mv": "▼ 1"}, {"r": 9, "name": "박종헌", "nick": "헌터", "rec": "7-6-0", "kr": true, "mv": "▼ 1"}, {"r": 10, "name": "이영훈", "nick": "영타이거", "rec": "8-5-1", "kr": true, "mv": ""}], "note": ""}, {"key": "welter", "label": "웰터급", "weight": "", "champ": {"name": "Sultan Omarov", "nick": "헌츠맨", "rec": "10-0-0", "kr": false}, "ranks": [{"r": 1, "name": "Luan Santiago", "nick": "레오파드", "rec": "24-9-0", "kr": false, "mv": "▲ 1"}, {"r": 2, "name": "오일학", "nick": "킹콩", "rec": "6-5-0", "kr": true, "mv": "▲ 1"}, {"r": 3, "name": "진태호", "nick": "동백", "rec": "13-9-0", "kr": true, "mv": "▲ 1"}, {"r": 4, "name": "Patrick Kelvin", "nick": "사무라이", "rec": "10-3-0", "kr": false, "mv": "▲ 1"}, {"r": 5, "name": "여동주", "nick": "엄지장군", "rec": "5-1-0", "kr": true, "mv": "▲ 3"}, {"r": 6, "name": "Fabricio Azevedo", "nick": "젠틀맨", "rec": "12-4-0", "kr": false, "mv": "▲ 3"}, {"r": 7, "name": "박원식", "nick": "코리안 갱스터", "rec": "16-9-1", "kr": true, "mv": "▼ 1"}, {"r": 8, "name": "Lucas Marques", "nick": "바이킹", "rec": "19-6-0", "kr": false, "mv": "▼ 1"}, {"r": 9, "name": "김율", "nick": "블랙맘바", "rec": "9-9-0", "kr": true, "mv": "▲ 1"}, {"r": 10, "name": "Sander Silva", "nick": "너드", "rec": "4-0-0", "kr": false, "mv": "▲ 1"}], "note": ""}, {"key": "middle", "label": "미들급", "weight": "", "champ": {"name": "박정민", "nick": "플라밍고", "rec": "10-2-0", "kr": true}, "ranks": [{"r": 1, "name": "오일학", "nick": "킹콩", "rec": "6-5-0", "kr": true, "mv": "▼ 1"}, {"r": 2, "name": "차정환", "nick": "짱돌", "rec": "15-5-3", "kr": true, "mv": ""}, {"r": 3, "name": "Eduardo Garvon", "nick": "타노스", "rec": "17-6-1", "kr": false, "mv": ""}, {"r": 4, "name": "함자트 차파노프", "nick": "람로", "rec": "17-5-0", "kr": false, "mv": ""}, {"r": 5, "name": "Dylan O'Sullivan", "nick": "디멘터", "rec": "7-3-0", "kr": false, "mv": ""}, {"r": 6, "name": "Sato Ryutaro", "nick": "모모", "rec": "10-3-0", "kr": false, "mv": ""}, {"r": 7, "name": "Lucas Paredes", "nick": "예티", "rec": "5-2-1", "kr": false, "mv": ""}, {"r": 8, "name": "최순태", "nick": "선봉장", "rec": "4-2-0", "kr": true, "mv": ""}, {"r": 9, "name": "Marcos Vinicius", "nick": "피닉스", "rec": "6-2-1", "kr": false, "mv": ""}, {"r": 10, "name": "Khusan Urakov", "nick": "알라딘", "rec": "7-2-0", "kr": false, "mv": ""}], "note": ""}, {"key": "heavy", "label": "헤비급", "weight": "", "champ": null, "ranks": [{"r": 1, "name": "양단겸", "nick": "빅가이", "rec": "16-6-0", "kr": true, "mv": ""}, {"r": 2, "name": "김명환", "nick": "맘모스", "rec": "11-4-0", "kr": true, "mv": ""}, {"r": 3, "name": "Richard Jacobi", "nick": "보스베이비", "rec": "10-3-1", "kr": false, "mv": ""}, {"r": 4, "name": "O'Shay Jordan", "nick": "잭팟", "rec": "6-3-0", "kr": false, "mv": ""}, {"r": 5, "name": "Unenkhuu", "nick": "무칼리", "rec": "2-0-0", "kr": false, "mv": ""}, {"r": 6, "name": "정세윤", "nick": "나이트", "rec": "5-5-0", "kr": true, "mv": ""}, {"r": 7, "name": "정민훈", "nick": "슬라임", "rec": "3-3-0", "kr": true, "mv": ""}, {"r": 8, "name": "홍희원", "nick": "세비지", "rec": "3-1-0", "kr": true, "mv": ""}, {"r": 9, "name": "알리조다", "nick": "스콜피온", "rec": "4-2-0", "kr": false, "mv": "▲ 1"}, {"r": 10, "name": "김석민", "nick": "마우이", "rec": "0-5-0", "kr": true, "mv": "▲ 1"}], "note": ""}, {"key": "underground", "label": "언더그라운드", "weight": "", "champ": {"name": "검정", "nick": "Godfather", "rec": "3-0-0", "kr": true}, "ranks": [{"r": 1, "name": "박원식", "nick": "코리안 갱스터", "rec": "16-9-1", "kr": true, "mv": ""}, {"r": 2, "name": "정도한", "nick": "조커", "rec": "2-9-0", "kr": true, "mv": ""}, {"r": 3, "name": "소재호", "nick": "KOKO", "rec": "1-1-0", "kr": true, "mv": ""}, {"r": 4, "name": "오반", "nick": "The Lion", "rec": "0-1-0", "kr": true, "mv": ""}, {"r": 5, "name": "김남신", "nick": "사신", "rec": "0-1-0", "kr": true, "mv": ""}, {"r": 6, "name": "호철", "nick": "뚝배기사범", "rec": "0-2-0", "kr": true, "mv": ""}], "note": ""}, {"key": "women", "label": "여성부", "weight": "", "champ": null, "ranks": [{"r": 1, "name": "전수민", "nick": "짱구", "rec": "2-1-0", "kr": true, "mv": ""}, {"r": 2, "name": "홍예린", "nick": "고스트", "rec": "5-6-0", "kr": true, "mv": ""}, {"r": 3, "name": "히라타 아야네", "nick": "바비", "rec": "4-3-0", "kr": false, "mv": ""}, {"r": 4, "name": "조은비", "nick": "Libby", "rec": "1-7-0", "kr": true, "mv": ""}], "note": ""}]}]}, {"key": "ufc", "label": "UFC", "cls": "org-ufc", "asOf": "2026-12-30 확인 · UFC.com 최종 갱신 2026.12.15 (Meta 12.12)", "sourceName": "UFC 공식 랭킹 (ufc.com/rankings)", "sourceUrl": "https://www.ufc.com/rankings", "note": "UFC 공식 홈페이지 랭킹(미디어 투표 패널) 기준 · 각 체급 1~15위. 이번 공식 Top 15에 한국인 선수(유주상·박준용·고석현)는 포함되어 있지 않습니다. UFC 공식 페이지는 랭커의 전적을 표기하지 않습니다.", "sections": [{"title": "공식 랭킹 (P4P · 남녀 체급별 1~15위)", "note": "", "divisions": [{"key": "p4p", "label": "남성 P4P 랭킹", "weight": "Pound-for-Pound", "p4p": true, "champ": null, "note": "", "ranks": [{"r": 1, "name": "Islam Makhachev", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 2, "name": "Alexander Volkanovski", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 3, "name": "Petr Yan", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 4, "name": "Justin Gaethje", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 5, "name": "Ilia Topuria", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 6, "name": "Joshua Van", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 7, "name": "Ciryl Gane", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 8, "name": "Tom Aspinall", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 9, "name": "Sean Strickland", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 10, "name": "Alex Pereira", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 11, "name": "Merab Dvalishvili", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 12, "name": "Khamzat Chimaev", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 13, "name": "Arman Tsarukyan", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 14, "name": "Diego Lopes", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 15, "name": "Carlos Ulberg", "nick": "", "rec": "", "kr": false, "mv": ""}]}, {"key": "fly", "label": "플라이급", "weight": "", "champ": {"name": "Joshua Van", "nick": "", "rec": "", "kr": false}, "note": "", "ranks": [{"r": 1, "name": "Manel Kape", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 2, "name": "Alexandre Pantoja", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 3, "name": "Brandon Royval", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 4, "name": "Tatsuro Taira", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 5, "name": "Kyoji Horiguchi", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 6, "name": "Lone’er Kavanagh", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 7, "name": "Brandon Moreno", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 8, "name": "Asu Almabayev", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 9, "name": "Amir Albazi", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 10, "name": "Ramazan Temirov", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 11, "name": "Tim Elliott", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 12, "name": "Steve Erceg", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 13, "name": "Sumudaerji", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 14, "name": "Tagir Ulanbekov", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 15, "name": "Alex Perez", "nick": "", "rec": "", "kr": false, "mv": ""}]}, {"key": "bantam", "label": "밴텀급", "weight": "", "champ": {"name": "Petr Yan", "nick": "", "rec": "", "kr": false}, "note": "공식 페이지에 12위 동률(Deiveson Figueiredo · Marcus McGhee) 표기.", "ranks": [{"r": 1, "name": "Merab Dvalishvili", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 2, "name": "Sean O'Malley", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 3, "name": "Song Yadong", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 4, "name": "Umar Nurmagomedov", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 5, "name": "Mario Bautista", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 6, "name": "Cory Sandhagen", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 7, "name": "Payton Talbott", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 8, "name": "David Martinez", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 9, "name": "Aiemann Zahabi", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 10, "name": "Raul Rosas Jr.", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 11, "name": "Marlon Vera", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 12, "name": "Deiveson Figueiredo", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 12, "name": "Marcus McGhee", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 14, "name": "Raoni Barcelos", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 15, "name": "Bryce Mitchell", "nick": "", "rec": "", "kr": false, "mv": ""}]}, {"key": "feather", "label": "페더급", "weight": "", "champ": {"name": "Alexander Volkanovski", "nick": "", "rec": "", "kr": false}, "note": "", "ranks": [{"r": 1, "name": "Movsar Evloev", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 2, "name": "Diego Lopes", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 3, "name": "Lerone Murphy", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 4, "name": "Jean Silva", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 5, "name": "Kevin Vallejos", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 6, "name": "Aljamain Sterling", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 7, "name": "Arnold Allen", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 8, "name": "Yair Rodriguez", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 9, "name": "Youssef Zalal", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 10, "name": "Steve Garcia", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 11, "name": "Aaron Pico", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 12, "name": "Patricio Pitbull", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 13, "name": "Pat Sabatini", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 14, "name": "David Onama", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 15, "name": "Josh Emmett", "nick": "", "rec": "", "kr": false, "mv": ""}]}, {"key": "light", "label": "라이트급", "weight": "", "champ": {"name": "Justin Gaethje", "nick": "", "rec": "", "kr": false}, "note": "", "ranks": [{"r": 1, "name": "Ilia Topuria", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 2, "name": "Arman Tsarukyan", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 3, "name": "Diego Lopes", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 4, "name": "Charles Oliveira", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 5, "name": "Paddy Pimblett", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 6, "name": "Max Holloway", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 7, "name": "Benoît Saint Denis", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 8, "name": "Quillan Salkilld", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 9, "name": "Mauricio Ruffy", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 10, "name": "Salahdine Parnasse", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 11, "name": "Mateusz Gamrot", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 12, "name": "Tom Nolan", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 13, "name": "Rafael Fiziev", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 14, "name": "Dan Hooker", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 15, "name": "Renato Moicano", "nick": "", "rec": "", "kr": false, "mv": ""}]}, {"key": "welter", "label": "웰터급", "weight": "", "champ": {"name": "Islam Makhachev", "nick": "", "rec": "", "kr": false}, "note": "", "ranks": [{"r": 1, "name": "Ian Machado Garry", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 2, "name": "Carlos Prates", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 3, "name": "Michael Morales", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 4, "name": "Jack Della Maddalena", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 5, "name": "Gabriel Bonfim", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 6, "name": "Sean Brady", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 7, "name": "Belal Muhammad", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 8, "name": "Leon Edwards", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 9, "name": "Mike Malott", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 10, "name": "Kamaru Usman", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 11, "name": "Uroš Medić", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 12, "name": "Yaroslav Amosov", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 13, "name": "Joaquin Buckley", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 14, "name": "Kevin Holland", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 15, "name": "Daniel Rodriguez", "nick": "", "rec": "", "kr": false, "mv": ""}]}, {"key": "middle", "label": "미들급", "weight": "", "champ": {"name": "Sean Strickland", "nick": "", "rec": "", "kr": false}, "note": "", "ranks": [{"r": 1, "name": "Khamzat Chimaev", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 2, "name": "Dricus Du Plessis", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 3, "name": "Nassourdine Imavov", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 4, "name": "Brendan Allen", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 5, "name": "Caio Borralho", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 6, "name": "Joe Pyfer", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 7, "name": "Gregory Rodrigues", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 8, "name": "Anthony Hernandez", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 9, "name": "Christian Leroy Duncan", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 10, "name": "Roman Kopylov", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 11, "name": "Ikram Aliskerov", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 12, "name": "Abus Magomedov", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 13, "name": "Israel Adesanya", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 14, "name": "Bo Nickal", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 15, "name": "Shara Magomedov", "nick": "", "rec": "", "kr": false, "mv": ""}]}, {"key": "lhw", "label": "라이트헤비급", "weight": "", "champ": {"name": "Carlos Ulberg", "nick": "", "rec": "", "kr": false}, "note": "", "ranks": [{"r": 1, "name": "Magomed Ankalaev", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 2, "name": "Navajo Stirling", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 3, "name": "Jiří Procházka", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 4, "name": "Alex Pereira", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 5, "name": "Khalil Rountree Jr.", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 6, "name": "Dominick Reyes", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 7, "name": "Paulo Costa", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 8, "name": "Bogdan Guskov", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 9, "name": "Azamat Murzakanov", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 10, "name": "Robert Whittaker", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 11, "name": "Jan Błachowicz", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 12, "name": "Abdul Rakhman Yakhyaev", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 13, "name": "Alonzo Menifield", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 14, "name": "Reinier de Ridder", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 15, "name": "Nikita Krylov", "nick": "", "rec": "", "kr": false, "mv": ""}]}, {"key": "heavy", "label": "헤비급", "weight": "", "champ": {"name": "Ciryl Gane", "nick": "", "rec": "", "kr": false}, "note": "", "ranks": [{"r": 1, "name": "Tom Aspinall", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 2, "name": "Alexander Volkov", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 3, "name": "Alex Pereira", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 4, "name": "Josh Hokit", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 5, "name": "Sergei Pavlovich", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 6, "name": "Curtis Blaydes", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 7, "name": "Johnny Walker", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 8, "name": "Rizvan Kuniev", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 9, "name": "Waldo Cortes Acosta", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 10, "name": "Vitor Petrino", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 11, "name": "Serghei Spivac", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 12, "name": "Ante Delija", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 13, "name": "Valter Walker", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 14, "name": "Tyrell Fortune", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 15, "name": "Derrick Lewis", "nick": "", "rec": "", "kr": false, "mv": ""}]}, {"key": "wp4p", "label": "여성 P4P 랭킹", "weight": "Women's Pound-for-Pound", "p4p": true, "champ": null, "note": "", "ranks": [{"r": 1, "name": "Kayla Harrison", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 2, "name": "Valentina Shevchenko", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 3, "name": "Zhang Weili", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 4, "name": "Natalia Silva", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 5, "name": "Mackenzie Dern", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 6, "name": "Alexa Grasso", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 7, "name": "Amanda Nunes", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 8, "name": "Manon Fiorot", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 9, "name": "Tatiana Suarez", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 10, "name": "Jasmine Jasudavicius", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 11, "name": "Erin Blanchfield", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 12, "name": "Julianna Peña", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 13, "name": "Rose Namajunas", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 14, "name": "Denise Gomes", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 15, "name": "Joselyne Edwards", "nick": "", "rec": "", "kr": false, "mv": ""}]}, {"key": "wsw", "label": "여성 스트로급", "weight": "", "champ": {"name": "Mackenzie Dern", "nick": "", "rec": "", "kr": false}, "note": "", "ranks": [{"r": 1, "name": "Zhang Weili", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 2, "name": "Tatiana Suarez", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 3, "name": "Denise Gomes", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 4, "name": "Gillian Robertson", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 5, "name": "Fatima Kline", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 6, "name": "Yan Xiaonan", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 7, "name": "Loopy Godinez", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 8, "name": "Alexia Thainara", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 9, "name": "Tabatha Ricci", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 10, "name": "Amanda Lemos", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 11, "name": "Jéssica Andrade", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 12, "name": "Piera Rodriguez", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 13, "name": "Amanda Ribas", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 14, "name": "Angela Hill", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 15, "name": "Mizuki", "nick": "", "rec": "", "kr": false, "mv": ""}]}, {"key": "wfly", "label": "여성 플라이급", "weight": "", "champ": {"name": "Natalia Silva", "nick": "", "rec": "", "kr": false}, "note": "", "ranks": [{"r": 1, "name": "Valentina Shevchenko", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 2, "name": "Alexa Grasso", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 3, "name": "Manon Fiorot", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 4, "name": "Jasmine Jasudavicius", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 5, "name": "Erin Blanchfield", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 6, "name": "Rose Namajunas", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 7, "name": "Maycee Barber", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 8, "name": "Wang Cong", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 9, "name": "Tracy Cortez", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 10, "name": "Miranda Maverick", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 11, "name": "Karine Silva", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 12, "name": "Casey O'Neill", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 13, "name": "Eduarda Moura", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 14, "name": "Regina Tarin", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 15, "name": "Gabriella Fernandes", "nick": "", "rec": "", "kr": false, "mv": ""}]}, {"key": "wbw", "label": "여성 밴텀급", "weight": "", "champ": {"name": "Kayla Harrison", "nick": "", "rec": "", "kr": false}, "note": "", "ranks": [{"r": 1, "name": "Amanda Nunes", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 2, "name": "Joselyne Edwards", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 3, "name": "Julianna Peña", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 4, "name": "Ailin Perez", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 5, "name": "Luana Santos", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 6, "name": "Yana Santos", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 7, "name": "Bia Mesquita", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 8, "name": "Michelle Montague", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 9, "name": "Raquel Pennington", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 10, "name": "Karol Rosa", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 11, "name": "Jacqueline Cavalcanti", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 12, "name": "Nora Cornolle", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 13, "name": "Alice Pereira", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 14, "name": "Chelsea Chandler", "nick": "", "rec": "", "kr": false, "mv": ""}, {"r": 15, "name": "Melissa Croden", "nick": "", "rec": "", "kr": false, "mv": ""}]}]}]}, {"key": "zfn", "label": "ZFN", "cls": "org-zfn", "asOf": "2026-12-30 확인 · ZFN 05(2026.12.19) 기준", "sourceName": "ZFN 공식 홈페이지(zfnofficial.com) · ZFN 05 공식 결과", "sourceUrl": "http://zfnofficial.com/home", "note": "ZFN은 공식 랭킹을 운영하지 않습니다(공식 홈페이지에 랭킹 페이지 없음 · 2026-12-30 확인). 순위를 지어내지 않고, 2026-12-19 ZFN 05에서 탄생한 초대 페더급 챔피언 등 공식 타이틀 현황만 표기합니다.", "sections": [{"title": "공식 랭킹 미운영 — 현 챔피언·타이틀 현황", "note": "", "divisions": [{"key": "feather", "label": "페더급", "weight": "", "champ": {"name": "박찬수", "nick": "초대 챔피언 (ZFN 05 · 2026.12.19)", "rec": "11-3-1", "kr": true}, "note": "ZFN 05(2026.12.19 인천 인스파이어 아레나) 페더급 타이틀전에서 헤이날도 엑손을 3R 4:25 TKO로 꺾고 초대 챔피언 등극. 1차 방어전 상대·일정 미발표(12.20 기준).", "ranks": []}, {"key": "fly", "label": "플라이급", "weight": "", "champ": null, "note": "공식 타이틀·챔피언 미발표.", "ranks": []}, {"key": "bantam", "label": "밴텀급", "weight": "", "champ": null, "note": "공식 타이틀·챔피언 미발표.", "ranks": []}, {"key": "light", "label": "라이트급", "weight": "", "champ": null, "note": "공식 타이틀·챔피언 미발표.", "ranks": []}, {"key": "middle", "label": "미들급", "weight": "", "champ": null, "note": "공식 타이틀·챔피언 미발표.", "ranks": []}]}]}, {"key": "roadfc", "label": "로드FC", "cls": "org-roadfc", "asOf": "2026-12-30 확인 · 로드FC 공식 랭킹 페이지(2026-11-19 첫 발표 이후)", "sourceName": "ROAD FC 공식 랭킹 (roadfc.co.kr · ?class=fly/bantam/feather/light/middle/female)", "sourceUrl": "https://www.roadfc.co.kr/mobile/fighter/ranking.php", "note": "로드FC는 2026-11-19 출범 후 처음으로 체급별 공식 랭킹을 공개했습니다(여성부·플라이·밴텀·페더·라이트·미들 6개 부문, 챔피언 별도 표기 + 1~10위). 공식 페이지의 랭킹 이미지를 그대로 옮겼으며, 웰터급·헤비급 랭킹은 공식 페이지에 “준비 중”으로 표기되어 있습니다.", "sections": [{"title": "공식 랭킹 (6개 부문 + 웰터·헤비급 현 챔피언)", "note": "", "divisions": [{"key": "fly", "label": "플라이급", "weight": "-57kg", "champ": null, "note": "공식 랭킹 이미지에 챔피언 표기 없음(공석).", "ranks": [{"r": 1, "name": "편예준", "nick": "PYEON YE-JUN", "rec": "6-2-0", "kr": true, "mv": ""}, {"r": 2, "name": "사르도르", "nick": "SARDOR", "rec": "4-0-0", "kr": false, "mv": ""}, {"r": 3, "name": "조수환", "nick": "CHO SOO-HWAN", "rec": "4-1-0", "kr": true, "mv": ""}, {"r": 4, "name": "조준건", "nick": "CHO JOON-GUN", "rec": "8-5-1", "kr": true, "mv": ""}, {"r": 5, "name": "정해완", "nick": "CHUNG HAE-WAN", "rec": "3-1-0", "kr": true, "mv": ""}, {"r": 6, "name": "유재남", "nick": "YOO JAE-NAM", "rec": "10-13-0", "kr": true, "mv": ""}, {"r": 7, "name": "이재훈", "nick": "LEE JAE-HUN", "rec": "3-4-0", "kr": true, "mv": ""}, {"r": 8, "name": "황덕영", "nick": "HWANG DUK-YOUNG", "rec": "2-1-0", "kr": true, "mv": ""}, {"r": 9, "name": "아얼츠리", "nick": "AERCHILI", "rec": "5-4-0", "kr": false, "mv": ""}, {"r": 10, "name": "수나툴로 아지조프", "nick": "SUNATULLO AZIZOV", "rec": "4-1-0", "kr": false, "mv": ""}]}, {"key": "bantam", "label": "밴텀급", "weight": "-61.5kg", "champ": {"name": "김수철", "nick": "KIM SOO-CHUL", "rec": "24-10-1-1", "kr": true}, "note": "공식 랭킹 이미지에 잠정 챔피언(IC) 김현우 (KIM HYUN WOO · 8-3-0) 별도 표기.", "ranks": [{"r": 1, "name": "최영찬", "nick": "CHOI YOUNG-CHAN", "rec": "6-5-0", "kr": true, "mv": ""}, {"r": 2, "name": "윤민국", "nick": "YOON MIN-GUK", "rec": "4-0-0", "kr": true, "mv": ""}, {"r": 3, "name": "김지경", "nick": "KIM JI-KYUNG", "rec": "6-1-0", "kr": true, "mv": ""}, {"r": 4, "name": "양지용", "nick": "YANG JI-YONG", "rec": "12-6-0-1", "kr": true, "mv": ""}, {"r": 5, "name": "이유찬", "nick": "LEE YOU-CHAN", "rec": "2-2-0", "kr": true, "mv": ""}, {"r": 6, "name": "박재성", "nick": "PARK JAE-SEONG", "rec": "6-5-0", "kr": true, "mv": ""}, {"r": 7, "name": "윤찬희", "nick": "YOON CHAN-HEE", "rec": "2-0-0", "kr": true, "mv": ""}, {"r": 8, "name": "송호준", "nick": "SONG HO-JUN", "rec": "2-1-0", "kr": true, "mv": ""}, {"r": 9, "name": "김진국", "nick": "KIM JIN-KUK", "rec": "5-10-0", "kr": true, "mv": ""}, {"r": 10, "name": "김태원", "nick": "KIM TAE-WON", "rec": "2-1-0", "kr": true, "mv": ""}]}, {"key": "feather", "label": "페더급", "weight": "-65.5kg", "champ": {"name": "으르스켈디 두이셰프", "nick": "YRYSKELDI DUYSHEEV", "rec": "13-0-0", "kr": false}, "note": "", "ranks": [{"r": 1, "name": "하라구치 신", "nick": "HARAGUCHI SHIN", "rec": "12-3-0", "kr": false, "mv": ""}, {"r": 2, "name": "최은석", "nick": "CHOI EUN-SEOK", "rec": "5-2-0", "kr": true, "mv": ""}, {"r": 3, "name": "천승무", "nick": "CHUN SEUNG-MU", "rec": "4-2-0", "kr": true, "mv": ""}, {"r": 4, "name": "알림세이토프 에디", "nick": "ALYMSEITOV ELDIYAR", "rec": "5-1-1", "kr": false, "mv": ""}, {"r": 5, "name": "한윤수", "nick": "HAN YOON-SOO", "rec": "4-4-0", "kr": true, "mv": ""}, {"r": 6, "name": "박준현", "nick": "PARK JUN-HYUN", "rec": "2-1-0", "kr": true, "mv": ""}, {"r": 7, "name": "박준서", "nick": "PARK JUN-SEO", "rec": "1-1-0", "kr": true, "mv": ""}, {"r": 8, "name": "최 세르게이", "nick": "CHOI SERGEI", "rec": "1-4-0", "kr": true, "mv": ""}, {"r": 9, "name": "이선주", "nick": "LEE SEON-JU", "rec": "1-4-0", "kr": true, "mv": ""}]}, {"key": "light", "label": "라이트급", "weight": "-70kg", "champ": {"name": "카밀 마고메도프", "nick": "KAMIL MAGOMEDOV", "rec": "21-4-0", "kr": false}, "note": "", "ranks": [{"r": 1, "name": "박시원", "nick": "PARK SI-WON", "rec": "12-2-0", "kr": true, "mv": ""}, {"r": 2, "name": "아르투르 솔로비예프", "nick": "ARTUR SOLOVIEV", "rec": "14-7-0", "kr": false, "mv": ""}, {"r": 3, "name": "한상권", "nick": "HAN SANG-KWON", "rec": "9-8-0", "kr": true, "mv": ""}, {"r": 4, "name": "김 산", "nick": "KIM SAN", "rec": "6-3-0", "kr": true, "mv": ""}, {"r": 5, "name": "김민형", "nick": "KIM MIN-HYUNG", "rec": "7-6-0", "kr": true, "mv": ""}, {"r": 6, "name": "최지운", "nick": "CHOI JI-UN", "rec": "6-4-0", "kr": true, "mv": ""}, {"r": 7, "name": "박현빈", "nick": "PARK HYEON-BIN", "rec": "5-3-0", "kr": true, "mv": ""}, {"r": 8, "name": "장재욱", "nick": "JANG JAE-UK", "rec": "2-1-0", "kr": true, "mv": ""}, {"r": 9, "name": "박찬훈", "nick": "PARK CHAN-HOON", "rec": "2-1-0", "kr": true, "mv": ""}, {"r": 10, "name": "오하라 주리", "nick": "OHARA JURI", "rec": "38-22-2-3", "kr": false, "mv": ""}]}, {"key": "welter", "label": "웰터급", "weight": "", "champ": {"name": "윤태영", "nick": "ROAD FC 075 웰터급 타이틀전 승리 (2025.12.07)", "rec": "", "kr": true}, "note": "공식 랭킹 준비 중 — ROAD FC 공식 랭킹 페이지 “WELTERWEIGHT DIVISION 랭킹 준비 중입니다.”(2026-12-30 확인).", "ranks": []}, {"key": "middle", "label": "미들급", "weight": "-84kg", "champ": null, "note": "공식 랭킹 이미지에 챔피언 표기 없음(공석).", "ranks": [{"r": 1, "name": "임동환", "nick": "LIM DONG-HWAN", "rec": "7-9-0", "kr": true, "mv": ""}, {"r": 2, "name": "조승기", "nick": "JO SEUNG-GI", "rec": "3-0-0", "kr": true, "mv": ""}, {"r": 3, "name": "정승호", "nick": "JUNG SEUNG-HO", "rec": "4-3-0", "kr": true, "mv": ""}, {"r": 4, "name": "미카미 다이치", "nick": "MIKAMI DAICHI", "rec": "6-4-0", "kr": false, "mv": ""}, {"r": 5, "name": "라인재", "nick": "LA IN-JAE", "rec": "11-5-1", "kr": true, "mv": ""}, {"r": 6, "name": "최승빈", "nick": "CHOI SEUNG-BIN", "rec": "2-1-0", "kr": true, "mv": ""}, {"r": 7, "name": "이영철", "nick": "LEE YOUNG-CHUL", "rec": "1-5-0", "kr": true, "mv": ""}, {"r": 8, "name": "정호연", "nick": "JUNG HO-YEON", "rec": "1-4-0", "kr": true, "mv": ""}, {"r": 9, "name": "고경진", "nick": "KO KYUNG-JIN", "rec": "0-6-0", "kr": true, "mv": ""}]}, {"key": "heavy", "label": "헤비급", "weight": "", "champ": {"name": "김태인", "nick": "ROAD FC 076 헤비급 1차 방어 성공 (2026.03.15)", "rec": "6-1-0", "kr": true}, "note": "공식 랭킹 준비 중 — ROAD FC 공식 랭킹 페이지 “HEAVYWEIGHT DIVISION 랭킹 준비 중입니다.”(2026-12-30 확인).", "ranks": []}, {"key": "female", "label": "여성부", "weight": "", "champ": {"name": "박정은", "nick": "PARK JEONG-EUN", "rec": "11-7-1", "kr": true}, "note": "", "ranks": [{"r": 1, "name": "박서영", "nick": "PARK SEO-YOUNG", "rec": "6-7-0-1", "kr": true, "mv": ""}, {"r": 2, "name": "이보미", "nick": "LEE BO-MI", "rec": "3-2-0", "kr": true, "mv": ""}, {"r": 3, "name": "홍윤하", "nick": "HONG YUN-HA", "rec": "5-6-0", "kr": true, "mv": ""}, {"r": 4, "name": "신유진", "nick": "SHIN YU-JIN", "rec": "6-2-0-1", "kr": true, "mv": ""}, {"r": 5, "name": "김단비", "nick": "KIM DAN-BI", "rec": "3-4-0", "kr": true, "mv": ""}, {"r": 6, "name": "와다 세리나", "nick": "WADA SERINA", "rec": "1-1-0", "kr": false, "mv": ""}, {"r": 7, "name": "김수영", "nick": "KIM SU-YEONG", "rec": "1-0-0", "kr": true, "mv": ""}, {"r": 8, "name": "정민지", "nick": "JEONG MIN-JI", "rec": "1-2-0", "kr": true, "mv": ""}, {"r": 9, "name": "이은정", "nick": "LEE EUN-JUNG", "rec": "3-7-0", "kr": true, "mv": ""}]}]}]}, {"key": "rizin", "label": "RIZIN", "cls": "org-rizin", "asOf": "2026-12-30 확인 (jp.rizinff.com 공식 선수 페이지)", "sourceName": "RIZIN 공식 홈페이지 — Champion(역대王者)", "sourceUrl": "https://jp.rizinff.com/fighters", "note": "RIZIN은 공식 랭킹을 운영하지 않습니다(공식 홈페이지에 랭킹 페이지 없음 · 2026-12-30 확인). 순위를 지어내지 않고, 공식 홈페이지에 게시된 체급별 현 챔피언·공석 현황만 표기합니다.", "sections": [{"title": "공식 랭킹 미운영 — 현 챔피언·타이틀 현황", "note": "", "divisions": [{"key": "fly", "label": "플라이급", "weight": "", "champ": {"name": "Tony Laramie", "nick": "4대 챔피언 (2026.11) · 캐나다", "rec": "", "kr": false}, "ranks": [], "note": ""}, {"key": "bantam", "label": "밴텀급", "weight": "", "champ": {"name": "Danny Sabatello", "nick": "8대 챔피언 (2026.07) · 미국", "rec": "", "kr": false}, "ranks": [], "note": "12.31 超RIZIN.6 타이틀전 예정(vs Yrysbek Tilenov)."}, {"key": "feather", "label": "페더급", "weight": "", "champ": {"name": "Razhabali Shaidulloev", "nick": "7대 챔피언 (2026.09) · 키르기스스탄", "rec": "", "kr": false}, "ranks": [], "note": "12.31 超RIZIN.6 타이틀전 예정(vs 秋元強真)."}, {"key": "light", "label": "라이트급", "weight": "", "champ": {"name": "Luiz Gustavo", "nick": "3대 챔피언 (2026.05) · 브라질", "rec": "", "kr": false}, "ranks": [], "note": ""}, {"key": "lhw", "label": "라이트헤비급", "weight": "", "champ": null, "ranks": [], "note": "RIZIN 공식 선수 페이지 기준 현 챔피언 공석(初代 Iliya Prohazka)."}, {"key": "w-satom", "label": "여성 슈퍼아톰급", "weight": "", "champ": null, "ranks": [], "note": "RIZIN 공식 선수 페이지 기준 현 챔피언 공석(4대 伊澤星花). 12.31 超RIZIN.6 타이틀전(大島沙緒里 vs Natalia Kuziutina) 예정."}]}]}, {"key": "one", "label": "ONE", "cls": "org-one", "asOf": "2026-12-30 확인 · 공식 랭킹 2026-09-22 기준", "sourceName": "ONE 공식 World Champions · Athlete Rankings", "sourceUrl": "https://www.onefc.com/rankings/", "note": "ONE은 공식 랭킹을 아직 무에타이 4체급만 운영합니다(“추가 체급·종목 순차 공개 예정”, 2026-09-22 기준). MMA 체급 공식 랭킹은 미운영이므로, MMA는 공식 World Champions 페이지의 현 챔피언만 표기합니다(랭킹 순위는 넣지 않았습니다).", "sections": [{"title": "MMA 월드챔피언 (공식 World Champions 페이지)", "note": "onefc.com/world-champions — 2026-12-30 확인. 공식 페이지에 챔피언이 등재된 MMA 체급만 아래에 이름을 올렸습니다.", "divisions": [{"key": "straw", "label": "스트로급 (MMA)", "weight": "", "champ": {"name": "Joshua Pacio", "nick": "The Passion", "rec": "", "kr": false}, "ranks": [], "note": ""}, {"key": "fly", "label": "플라이급 (MMA)", "weight": "", "champ": {"name": "Avazbek Kholmirzaev", "nick": "Ninzya", "rec": "", "kr": false}, "ranks": [], "note": ""}, {"key": "bantam", "label": "밴텀급 (MMA)", "weight": "", "champ": {"name": "Elbek Alyshov", "nick": "", "rec": "", "kr": false}, "ranks": [], "note": ""}, {"key": "feather", "label": "페더급 (MMA)", "weight": "", "champ": null, "ranks": [], "note": "ONE 공식 World Champions 페이지에 챔피언 미등재(2026-12-30 확인)."}, {"key": "light", "label": "라이트급 (MMA)", "weight": "", "champ": {"name": "Tye Ruotolo", "nick": "", "rec": "", "kr": false}, "ranks": [], "note": "웰터급 서브미션 그래플링 챔피언 겸임."}, {"key": "welter", "label": "웰터급 (MMA)", "weight": "", "champ": null, "ranks": [], "note": "ONE 공식 World Champions 페이지에 챔피언 미등재(2026-12-30 확인)."}, {"key": "middle", "label": "미들급 (MMA)", "weight": "", "champ": null, "ranks": [], "note": "ONE 공식 World Champions 페이지에 챔피언 미등재(2026-12-30 확인)."}, {"key": "lhw", "label": "라이트헤비급 (MMA)", "weight": "", "champ": null, "ranks": [], "note": "ONE 공식 World Champions 페이지에 챔피언 미등재(2026-12-30 확인)."}, {"key": "heavy", "label": "헤비급 (MMA)", "weight": "", "champ": null, "ranks": [], "note": "ONE 공식 World Champions 페이지에 챔피언 미등재(2026-12-30 확인)."}, {"key": "w-atom", "label": "여성 아톰급 (MMA)", "weight": "", "champ": null, "ranks": [], "note": "ONE 공식 World Champions 페이지에 챔피언 미등재(2026-12-30 확인)."}]}, {"title": "공식 랭킹 — 무에타이 4체급 (2026-09-22 기준)", "note": "onefc.com/rankings — 공식 랭킹은 현재 무에타이 4체급만 공개(각 체급 챔피언 + 1~5위).", "divisions": [{"key": "mt-fly", "label": "플라이급 무에타이", "weight": "Muay Thai", "champ": {"name": "Asadula Imangazaliev", "nick": "Russia", "rec": "", "kr": false}, "note": "", "ranks": [{"r": 1, "name": "Aslamjon Ortikov", "nick": "Uzbekistan", "rec": "", "kr": false, "mv": ""}, {"r": 2, "name": "Nong-O Hama", "nick": "Thailand", "rec": "", "kr": false, "mv": ""}, {"r": 3, "name": "Shimon Yoshinari", "nick": "Japan", "rec": "", "kr": false, "mv": ""}, {"r": 4, "name": "Rodtang Jitmuangnon", "nick": "Thailand", "rec": "", "kr": false, "mv": ""}, {"r": 5, "name": "Ubaid Hussain", "nick": "Pakistan / United Kingdom", "rec": "", "kr": false, "mv": ""}]}, {"key": "mt-bantam", "label": "밴텀급 무에타이", "weight": "Muay Thai", "champ": {"name": "Yod-IQ Or Pimolsri", "nick": "Thailand", "rec": "", "kr": false}, "note": "", "ranks": [{"r": 1, "name": "Rambolek Chor Ajalaboon", "nick": "Thailand", "rec": "", "kr": false, "mv": ""}, {"r": 2, "name": "Suakim Pongsuphan PK", "nick": "Thailand", "rec": "", "kr": false, "mv": ""}, {"r": 3, "name": "Nabil Anane", "nick": "Algeria / Thailand", "rec": "", "kr": false, "mv": ""}, {"r": 4, "name": "Abdulla Dayakaev", "nick": "Russia", "rec": "", "kr": false, "mv": ""}, {"r": 5, "name": "Kiamran Nabati", "nick": "Russia", "rec": "", "kr": false, "mv": ""}]}, {"key": "mt-feather", "label": "페더급 무에타이", "weight": "Muay Thai", "champ": {"name": "Nico Carrillo", "nick": "Scotland", "rec": "", "kr": false}, "note": "", "ranks": [{"r": 1, "name": "Tawanchai PK Saenchai", "nick": "Thailand", "rec": "", "kr": false, "mv": ""}, {"r": 2, "name": "Shadow Mavinn", "nick": "Thailand", "rec": "", "kr": false, "mv": ""}, {"r": 3, "name": "Mohammad Siasarani", "nick": "Iran", "rec": "", "kr": false, "mv": ""}, {"r": 4, "name": "Ricardo Bravo", "nick": "Argentina", "rec": "", "kr": false, "mv": ""}, {"r": 5, "name": "Bampara Kouyate", "nick": "France / Mali", "rec": "", "kr": false, "mv": ""}]}, {"key": "mt-watom", "label": "여성 아톰급 무에타이", "weight": "Muay Thai", "champ": {"name": "Allycia Hellen Rodrigues", "nick": "Brazil", "rec": "", "kr": false}, "note": "", "ranks": [{"r": 1, "name": "Phetjeeja Lukjaoporongtom", "nick": "Thailand", "rec": "", "kr": false, "mv": ""}, {"r": 2, "name": "Vero", "nick": "Myanmar", "rec": "", "kr": false, "mv": ""}, {"r": 3, "name": "Stamp Fairtex", "nick": "Thailand", "rec": "", "kr": false, "mv": ""}, {"r": 4, "name": "Selina Flores", "nick": "United States", "rec": "", "kr": false, "mv": ""}, {"r": 5, "name": "Yu Yau Pui", "nick": "Hong Kong SAR China", "rec": "", "kr": false, "mv": ""}]}]}]}]}
 };
 </script>
 <script id="seconnote-app">
@@ -2752,6 +3131,11 @@ var SN_DATA = {
   var GEAR_ICONS = DATA.GEAR_ICONS || {};
   var GEAR = DATA.GEAR || [];
   var gearState = { cat: 'all' };
+  var RANKINGS = DATA.RANKINGS || { ORGS: [] };
+  var RANK_ORGS = RANKINGS.ORGS || [];
+  var RANK_BY_KEY = {};
+  RANK_ORGS.forEach(function (o) { RANK_BY_KEY[o.key] = o; });
+  var rankState = { org: (RANK_ORGS[0] && RANK_ORGS[0].key) || '' };
 
   var TONE_COLOR = { lime: '#C6FF00', amber: '#FFC766', blue: '#7BB0FF', violet: '#B79CFF', cyan: '#5AD6C8', pink: '#FF8FB1' };
   var ORG_CLASS = { 'UFC': 'org-ufc', 'RIZIN': 'org-rizin', '판크라스': 'org-pancrase', '링챔피언십': 'org-ring', '로드FC': 'org-roadfc', '블랙컴뱃': 'org-black', '3MA': 'org-3ma', 'ZFN': 'org-zfn' };
@@ -3298,13 +3682,15 @@ var SN_DATA = {
   /* ---------- render: FIGHTERS (org / division chips + search) ---------- */
   var fightState = { org: 'all', div: 'all', q: '' };
   var DIV_ORDER = ['플라이급', '밴텀급', '페더급', '라이트급', '웰터급', '미들급', '헤비급'];
+  var ORG_PRIORITY = ['블랙컴뱃', 'UFC', 'ZFN', '로드FC', 'RIZIN', 'ONE'];
   function fighterOrgList() {
     var counts = {}, order = [];
     FIGHTERS.forEach(function (f) {
       if (!counts[f.org]) { counts[f.org] = 0; order.push(f.org); }
       counts[f.org]++;
     });
-    return order.sort(function (a, b) { return counts[b] - counts[a]; });
+    function rank(o) { var i = ORG_PRIORITY.indexOf(o); return i < 0 ? ORG_PRIORITY.length : i; }
+    return order.sort(function (a, b) { return rank(a) - rank(b) || counts[b] - counts[a]; });
   }
   function fighterDivList() {
     var present = {};
@@ -3377,6 +3763,78 @@ var SN_DATA = {
     var cnt = $('#fighterCount');
     if (cnt) cnt.textContent = '선수 ' + list.length + (list.length !== FIGHTERS.length ? ' / 전체 ' + FIGHTERS.length : '');
     var sb = $('#fightSearchBox'); if (sb) sb.classList.toggle('has-val', !!fightState.q);
+  }
+
+  /* ---------- render: RANKINGS (단체별 공식 랭킹) ---------- */
+  function krBadgeHtml(kr) {
+    return kr ? '<span class="kr-badge" title="한국인 선수">KR</span>' : '';
+  }
+  function rankChampHtml(c) {
+    if (!c) return '';
+    return '<div class="rank-champ">' +
+      '<span class="rank-c-badge" aria-label="챔피언">C</span>' +
+      '<span class="rc-main"><span class="rc-name">' + esc(c.name) + '</span>' +
+      (c.nick ? '<span class="rc-nick">' + esc(c.nick) + '</span>' : '') + '</span>' +
+      krBadgeHtml(c.kr) +
+      (c.rec ? '<span class="rc-rec">' + esc(c.rec) + '</span>' : '') +
+    '</div>';
+  }
+  function rankDivHtml(d) {
+    var rows = (d.ranks || []).map(function (x) {
+      return '<li class="rank-row' + (x.r === 1 ? ' is-top' : '') + (x.kr ? ' is-kr' : '') + '">' +
+        '<span class="rr-no">' + esc(x.r) + '</span>' +
+        '<span class="rr-main"><span class="rr-name">' + esc(x.name) + '</span>' +
+        (x.nick ? '<span class="rr-nick">' + esc(x.nick) + '</span>' : '') + '</span>' +
+        krBadgeHtml(x.kr) +
+        (x.rec ? '<span class="rr-rec">' + esc(x.rec) + '</span>' : '') +
+        (x.mv ? '<span class="rr-mv">' + esc(x.mv) + '</span>' : '') +
+      '</li>';
+    }).join('');
+    var body = '';
+    if (d.champ) body += rankChampHtml(d.champ);
+    if (rows) body += '<ol class="rank-list" aria-label="' + esc(d.label) + ' 순위">' + rows + '</ol>';
+    if (!d.champ && !rows && d.note) body += '<div class="rank-empty">' + esc(d.note) + '</div>';
+    return '<article class="rank-card" data-div="' + esc(d.key || '') + '">' +
+      '<div class="rank-card-head"><h3 class="rank-div">' + esc(d.label) + '</h3>' +
+      (d.weight ? '<span class="rank-wt">' + esc(d.weight) + '</span>' : '') + '</div>' +
+      body +
+      ((d.champ || rows) && d.note ? '<p class="rank-card-note">' + esc(d.note) + '</p>' : '') +
+    '</article>';
+  }
+  function renderRankings() {
+    if (!RANK_ORGS.length) return;
+    var o = RANK_BY_KEY[rankState.org] || RANK_ORGS[0];
+    rankState.org = o.key;
+    var chipBox = $('#rankOrgChips');
+    if (chipBox) {
+      renderChips(chipBox, RANK_ORGS.map(function (x) {
+        return chipHtml(x.key === o.key, 'rank-org', 'data-org', x.key, x.label);
+      }).join(''));
+    }
+    var meta = $('#rankOrgMeta');
+    if (meta) {
+      meta.innerHTML = '<div class="rank-meta-top"><span class="org-badge ' + esc(o.cls || '') + '">' + esc(o.label) + '</span></div>' +
+        (o.note ? '<p class="rm-note">' + esc(o.note) + '</p>' : '') +
+        '<p class="rm-src">기준: ' + esc(o.asOf || '') + ' · <a href="' + esc(o.sourceUrl) + '" target="_blank" rel="noopener">' + esc(o.sourceName || '공식 출처') + ' ↗</a></p>';
+    }
+    var box = $('#rankGroups');
+    if (box) {
+      var html = '';
+      (o.sections || []).forEach(function (sec) {
+        html += '<section class="rank-group">' +
+          '<div class="rank-group-head"><h2 class="rank-group-title">' + esc(sec.title || '') + '</h2>' +
+          (sec.note ? '<p class="rank-group-note">' + esc(sec.note) + '</p>' : '') + '</div>' +
+          '<div class="rank-grid">' + (sec.divisions || []).map(rankDivHtml).join('') + '</div>' +
+        '</section>';
+      });
+      box.innerHTML = html;
+    }
+    var total = 0;
+    (o.sections || []).forEach(function (sec) { (sec.divisions || []).forEach(function (d) { total += (d.ranks || []).length; }); });
+    var cnt = $('#rankCount');
+    if (cnt) cnt.textContent = o.label + ' · ' + (total ? '공식 순위 ' + total + '명' : '챔피언·타이틀 현황');
+    var rup = $('#rankUpdated');
+    if (rup) rup.textContent = '기준일 ' + (RANKINGS.UPDATED || '') + ' · 단체 공식 홈페이지 확인';
   }
 
   /* ---------- render: GEAR / SHOP ---------- */
@@ -3608,7 +4066,7 @@ var SN_DATA = {
   }
 
   /* ---------- router: hash based page views ---------- */
-  var VIEWS = ['home', 'schedule', 'news', 'article', 'fighters', 'shop', 'sponsor'];
+  var VIEWS = ['home', 'schedule', 'news', 'article', 'fighters', 'rankings', 'shop', 'sponsor'];
   var viewEls = {};
   VIEWS.forEach(function (v) { viewEls[v] = document.getElementById('view-' + v); });
   var DEFAULT_TITLE = '세컨노트 — MMA 일정·소식·선수 포털 & MMA 용품';
@@ -3648,6 +4106,10 @@ var SN_DATA = {
       return { view: 'news', params: params };
     }
     if (raw === 'fighters') return { view: 'fighters', params: params };
+    if (raw === 'rankings') {
+      if (params.org && RANK_BY_KEY[params.org]) rankState.org = params.org;
+      return { view: 'rankings', params: params };
+    }
     if (raw === 'shop' || raw === 'gear') return { view: 'shop', params: params };
     if (raw === 'sponsor' || raw === 'bid' || raw === 'report' || raw === 'register') {
       return { view: 'sponsor', sub: raw === 'sponsor' ? null : raw, params: params };
@@ -3687,6 +4149,9 @@ var SN_DATA = {
     } else if (r.view === 'fighters') {
       title = '주목할 한국인 선수 — 세컨노트';
       renderFightersList();
+    } else if (r.view === 'rankings') {
+      title = '단체별 공식 랭킹 — 세컨노트';
+      renderRankings();
     } else if (r.view === 'shop') {
       title = 'MMA 용품 큐레이션 — 세컨노트';
       var cat = r.params.cat || 'all';
@@ -3777,6 +4242,14 @@ var SN_DATA = {
     if (act === 'news-reset') {
       var ni2 = $('#newsSearch'); newsState.cat = 'all'; newsState.q = ''; if (ni2) ni2.value = ''; renderNewsList(); return;
     }
+    if (act === 'rank-org') {
+      var rok = t.getAttribute('data-org') || '';
+      if (!rok || !RANK_BY_KEY[rok]) return;
+      rankState.org = rok;
+      renderRankings();
+      try { if (window.history && history.replaceState) history.replaceState(null, '', '#rankings?org=' + encodeURIComponent(rok)); } catch (e) {}
+      return;
+    }
     if (act === 'fight-org') { fightState.org = t.getAttribute('data-org') || 'all'; renderFightersList(); return; }
     if (act === 'fight-div') { fightState.div = t.getAttribute('data-div') || 'all'; renderFightersList(); return; }
     if (act === 'fight-clear') {
@@ -3860,6 +4333,7 @@ var SN_DATA = {
   renderAffiliateNotice();
   renderStarter();
   renderGear();
+  renderRankings();
   initFighterModal();
   initBid();
   renderBids();
