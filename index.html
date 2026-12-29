@@ -108,6 +108,8 @@
   .hero-date{font-size:12px;color:var(--ink2);font-weight:700;font-variant-numeric:tabular-nums}
   .hero-title{margin:16px 0 0;font-size:clamp(34px,6.2vw,62px);line-height:1.05;letter-spacing:-.03em;font-weight:900;word-break:keep-all;text-shadow:0 4px 30px rgba(0,0,0,.6)}
   .hero-title span{display:block;color:var(--lime)}
+  .hero-title.is-long{font-size:clamp(30px,4.6vw,46px)}
+  .hero-title.is-xlong{font-size:clamp(25px,3.7vw,38px)}
   .hero-lead{margin:14px 0 0;color:#d4d4d8;font-size:14.5px;line-height:1.7;max-width:600px;word-break:keep-all;text-shadow:0 1px 12px rgba(0,0,0,.7)}
   .hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
   .hero-meta{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0 0;padding:0;list-style:none}
@@ -702,24 +704,21 @@
       <div class="hero-copy">
         <div class="hero-kicker">
           <span class="mag-tag"><i aria-hidden="true"></i>SECONNOTE MAGAZINE</span>
-          <span class="cat-badge tone-lime">3MA 14 결과</span>
-          <span class="hero-date">2026.12.28 08:30 KST</span>
+          <span class="cat-badge tone-lime" id="heroCat">커버 스토리</span>
+          <span class="hero-date" id="heroDate"></span>
         </div>
-        <h1 class="hero-title">94:6 언더독 뒤집고<span>성낙찬 1R TKO승</span></h1>
-        <p class="hero-lead">미얀마 양곤 3MA 14 밴텀급 메인이벤트. 성낙찬(코리안좀비MMA)이 쿤 소 모 나잉을 1라운드 3분 24초 TKO로 꺾고 해외 원정 2연승(통산 3승 2패)을 달성했습니다.</p>
+        <h1 class="hero-title" id="heroTitle">세컨노트 최신 MMA 소식</h1>
+        <p class="hero-lead" id="heroLead"></p>
         <div class="hero-cta">
-          <a class="btn primary lg" href="#news/seongnakchan-3ma14">전체 기사 보기</a>
+          <a class="btn primary lg" id="heroLink" href="#news">전체 기사 보기</a>
           <a class="btn ghost lg" href="#schedule">대회 일정 보기</a>
         </div>
-        <ul class="hero-meta">
-          <li><b>대회</b> 3MA 14 · 미얀마 양곤</li>
-          <li><b>체급</b> 밴텀급 61.2kg</li>
-          <li><b>출처</b> 므마 · Tapology · 3MA</li>
-          <li><b>최종 갱신</b> <span id="heroUpdated">2026-12-28</span></li>
+        <ul class="hero-meta" id="heroMeta">
+          <li><b>최종 갱신</b> <span id="heroUpdated"></span></li>
         </ul>
       </div>
-      <a class="hero-cover" href="#news/seongnakchan-3ma14" aria-label="커버 스토리: 성낙찬 1R TKO승 전체 기사 보기">
-        <span class="hero-cover-img"><img src="cover_seongnakchan.webp" width="720" height="900" alt="3MA 14 94:6 언더독 뒤집고 성낙찬 1R TKO승 커버"></span>
+      <a class="hero-cover" id="heroCover" href="#news" aria-label="커버 스토리 전체 기사 보기">
+        <span class="hero-cover-img"><img id="heroCoverImg" src="hero_arena.webp" width="720" height="900" alt="세컨노트 커버 스토리"></span>
         <span class="cover-cap"><b>커버 스토리</b><span>전체 기사 보기 →</span></span>
       </a>
     </div>
@@ -2825,10 +2824,52 @@ var SN_DATA = {
     var box = $('#followLinksMain'); if (box) box.innerHTML = followLinksHtml();
     var fl = $('#footLinks'); if (fl) fl.innerHTML = footLinksHtml();
   }
+  function heroTitleParts(title) {
+    var t = String(title || '').trim();
+    var m = t.match(/^(.+?)\s+[—–]\s+(.+)$/);
+    if (m) return { main: m[1].trim(), sub: m[2].trim() };
+    return { main: t, sub: '' };
+  }
+  function renderHero() {
+    var n = NEWS[0];
+    if (!n) return;
+    var cat = $('#heroCat');
+    if (cat) { cat.className = 'cat-badge tone-' + (n.tone || 'lime'); cat.textContent = n.cat || '소식'; }
+    var date = $('#heroDate');
+    if (date) date.textContent = ((n.date || '') + ' ' + (n.time || '')).trim();
+    var h1 = $('#heroTitle');
+    if (h1) {
+      var t = String(n.title || '');
+      var parts = heroTitleParts(t);
+      h1.className = 'hero-title' + (t.length > 42 ? ' is-xlong' : (t.length > 26 ? ' is-long' : ''));
+      h1.innerHTML = esc(parts.main) + (parts.sub ? '<span>' + esc(parts.sub) + '</span>' : '');
+    }
+    var lead = $('#heroLead');
+    if (lead) lead.textContent = n.sum || (n.summary && n.summary[0]) || '';
+    var href = '#news/' + n.slug;
+    var link = $('#heroLink'); if (link) link.setAttribute('href', href);
+    var cover = $('#heroCover');
+    if (cover) {
+      cover.setAttribute('href', href);
+      cover.setAttribute('aria-label', '커버 스토리: ' + (n.title || '') + ' 전체 기사 보기');
+    }
+    var img = $('#heroCoverImg');
+    if (img) {
+      img.setAttribute('src', n.cover || 'hero_arena.webp');
+      img.setAttribute('alt', (n.title || '커버 스토리') + ' 커버');
+    }
+    var meta = $('#heroMeta');
+    if (meta) {
+      var items = [];
+      if (n.src) items.push('<li><b>출처</b> ' + esc(n.src) + '</li>');
+      if (n.updated) items.push('<li><b>기사 갱신</b> ' + esc(n.updated) + '</li>');
+      items.push('<li><b>최종 갱신</b> <span id="heroUpdated">' + esc(LAST_UPDATED) + '</span></li>');
+      meta.innerHTML = items.join('');
+    }
+  }
   function renderHeroSubs() {
     var box = $('#heroSubs'); if (!box) return;
-    var slugs = ['roadfc-awards-2026-debate-20261229', 'ufc-korea-antidoping-20261229', 'blackcup-final-usa-mongolia-20261229'];
-    var items = slugs.map(function (s) { return ART_BY_SLUG[s]; }).filter(Boolean);
+    var items = NEWS.slice(1, 4);
     box.innerHTML = items.map(function (n) {
       return '<a class="hero-sub" href="#news/' + esc(n.slug) + '">' +
         '<span class="cat-badge tone-' + n.tone + '">' + esc(n.cat) + '</span>' +
@@ -3611,6 +3652,7 @@ var SN_DATA = {
     document.body.classList.remove('no-scroll');
     var title = DEFAULT_TITLE;
     if (r.view === 'home') {
+      renderHero();
       renderHeroSubs();
       renderHomePortal();
     } else if (r.view === 'schedule') {
@@ -3791,6 +3833,7 @@ var SN_DATA = {
 
   /* ---------- boot ---------- */
   renderHeadDate();
+  renderHero();
   renderUpdated();
   renderFollow();
   renderHeroSubs();
