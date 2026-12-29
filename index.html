@@ -6,6 +6,14 @@
 <meta name="theme-color" content="#09090b">
 <meta name="description" content="세컨노트 — 국내·해외 MMA 대회 일정, 최신 소식과 상세 기사, 주목할 선수, MMA 용품 큐레이션(쿠팡 파트너스 제휴 링크), 선수 스폰서십(오픈 준비). 유튜브·인스타그램·스레드·틱톡에서 보신 MMA 소식의 전체 타임라인과 출처를 한곳에서.">
 <title>세컨노트 — MMA 일정·소식·선수 포털 &amp; MMA 용품</title>
+<!-- Google tag (gtag.js) — GA4 세컨노트 웹 측정 ID -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5LFY7GTTBM"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-5LFY7GTTBM');
+</script>
 <link rel="icon" type="image/png" href="logo.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -3860,6 +3868,45 @@ var SN_DATA = {
   initSearch();
   initRouter();
   applyRoute();
+})();
+</script>
+<!-- GA4: 해시 라우트 page_view + 쿠팡 파트너스 클릭 affiliate_click -->
+<script>
+(function () {
+  if (typeof gtag !== 'function') return;
+  /* 해시 라우트(#home·#shop·#news/... 등) 이동 시 SPA page_view 전송 */
+  window.addEventListener('hashchange', function () {
+    gtag('event', 'page_view', {
+      page_location: location.href,
+      page_path: '/' + (location.hash || '#home')
+    });
+  });
+  /* 쿠팡 파트너스 링크(a[href*="link.coupang.com"]) 클릭 시 affiliate_click 전송 */
+  document.addEventListener('click', function (e) {
+    var el = e.target;
+    var a = (el && el.closest) ? el.closest('a[href*="link.coupang.com"]') : null;
+    if (!a) return;
+    var itemName = '';
+    var card = a.closest('.gear-card');
+    if (card) {
+      var h = card.querySelector('.gear-name');
+      if (h) itemName = (h.textContent || '').trim();
+    }
+    if (!itemName) {
+      var li = a.closest('.start-item');
+      if (li) {
+        var b = li.querySelector('.start-main b');
+        if (b) itemName = (b.textContent || '').trim();
+      }
+    }
+    if (!itemName) itemName = a.getAttribute('data-name') || a.getAttribute('aria-label') || (a.textContent || '').trim();
+    var evt = {
+      item_name: itemName,
+      item_url: a.href,
+      link_domain: 'link.coupang.com'
+    };
+    setTimeout(function () { gtag('event', 'affiliate_click', evt); }, 0);
+  }, true);
 })();
 </script>
 </body>
