@@ -1196,7 +1196,7 @@
 <script id="seconnote-data">
 var SN_DATA = {
   // 마지막 데이터 확인·갱신일 (한국 시간 YYYY-MM-DD) — 상단/푸터 '최종 정보 갱신' 표시에 사용
-  LAST_UPDATED: '2026-12-29 20:20',
+  LAST_UPDATED: '2026-12-29 21:30',
 
   // 쿠팡 파트너스: 가입·링크 연결 후 true 로 바꾸고 GEAR 각 항목의 affiliateUrl 을 채우면
   //  ① 상단에 공정위 고지 문구가 자동 표시되고 ② 버튼이 제휴 링크로 바뀝니다.
@@ -1210,11 +1210,11 @@ var SN_DATA = {
   //       sourceName · sourceUrl · note
   EVENTS: [
     // 대회 일정 (date 는 한국 시간 기준 YYYY-MM-DD, startTime 은 현지/한국 시간 표기 텍스트)
-    { id: 'rizin6', org: 'RIZIN', status: '예정', name: '超RIZIN.6 師走の尾張名古屋下剋上祭り', date: '2026-12-31', timeLabel: '13:00 KST (오프닝 11:30)',
+    { id: 'rizin6', org: 'RIZIN', status: '예정', name: '超RIZIN.6 師走の尾張名古屋下剋上祭り', date: '2026-12-31', timeLabel: '13:00 KST (오프닝 11:30 · 개회식 13:05)',
       a: '라자발리 샤이둘라예프', b: '아키모토 쿄마', detail: '페더급 타이틀전 (메인) · 타이틀전 3경기(페더·밴텀·여성 슈퍼아톰) · 총 18경기(오프닝 3경기 포함)',
-      venue: '반테린 돔 나고야 (일본)', broadcast: 'RIZIN.TV(해외) · ABEMA PPV(일본) · SOOP(국내 · 보도 기준)',
-      sourceName: 'RIZIN 공식 12.27 · 므마 12.29 · KorBoxing 12.28', sourceUrl: 'https://jp.rizinff.com/_ct/17870447',
-      note: '※ 당초 메인이었던 아사쿠라 미쿠루–루이스 구스타보 라이트급 타이틀전은 구스타보 무릎 부상(슬개전 활액낭염)으로 12.27 취소 · 국내 중계는 SOOP 확정 보도(KorBoxing 12.28)만 확인, SOOP 공식 공지 미확인' },
+      venue: '반테린 돔 나고야 (일본)', broadcast: 'RIZIN.TV(해외 · 유료) · RIZINtv YouTube(오프닝 3경기·개회식 무료) · ABEMA PPV(일본) · SOOP(국내 · 보도 기준)',
+      sourceName: 'RIZIN 공식 12.27 · RIZIN.tv 12.29 · 므마 12.29 · KorBoxing 12.28', sourceUrl: 'https://jp.rizinff.com/_ct/17870447',
+      note: '※ 당초 메인이었던 아사쿠라 미쿠루–루이스 구스타보 라이트급 타이틀전은 구스타보 무릎 부상(슬개전 활액낭염)으로 12.27 취소 · 국내 중계는 SOOP 확정 보도(KorBoxing 12.28)만 확인, SOOP 공식 공지 미확인 · RIZIN.tv 12.29 예상 타임테이블(일본·한국 동일 시각): 오프닝 3경기 무료 11:30 → 개회식 13:05 → 6번 경기 16:40 → 아오키 은퇴전 20:10 → 메인 21:55 (진행에 따라 앞당겨질 수 있음)' },
     { id: 'ring08', org: '링챔피언십', status: '예정', name: 'Ring Championship 08', date: '2027-01-16', timeLabel: '시작 시간 미정',
       a: '장익환', b: 'Avliyohon Hamidov', detail: '밴텀급 메인이벤트 · 5분 3R · 2년 만의 복귀 · 발표 대진 8경기',
       venue: '수원 링 챔피언십 오피셜 아레나', broadcast: '확인 예정',
@@ -1251,6 +1251,11 @@ var SN_DATA = {
       venue: '호주 시드니 Afterpay Arena', broadcast: 'TVING · tvN SPORTS (국내) · UFC Fight Pass(언더카드)',
       sourceName: 'UFC 한국어판 11.4 · 므마 12.24 · Tapology', sourceUrl: 'https://mmma.co.kr/event/tap-148637',
       note: '※ 유주상–라히키는 11.4 UFC 공식 확정 · 유주상은 언더카드(프릴림) 편성 · 박보현은 ROAD TO UFC 시즌5 여성 스트로급 결승' },
+    { id: 'ufc-vegas126', org: 'UFC', status: '예정', name: 'UFC Fight Night: Fiziev vs. Ribovics', date: '2027-02-28', dateLabel: '2027.02.28 (일) KST · 언더카드 07:00 · 메인카드 10:00 · 현지 02.27 (토)',
+      a: '라파엘 피지예프', b: '에스테반 리보빅스', detail: '라이트급 메인이벤트 (5분 5R) · UFC Fight Night 300 / UFC Vegas 126 · 피지예프 14승 5패 · 리보빅스 17승 3패',
+      venue: '미국 라스베이거스 Meta APEX', broadcast: 'TVING · tvN SPORTS (국내) · Paramount+(미국) · UFC Fight Pass(언더카드)',
+      sourceName: 'UFC 공식 12.28 · MMA Fighting · Sherdog · 므마 12.29', sourceUrl: 'https://www.ufc.com/event/ufc-fight-night-february-27-2027',
+      note: '※ UFC가 12.28(현지) 공식 SNS로 메인이벤트 확정 · 12.29 저녁 기준 UFC·므마 대회 페이지는 아직 대진 미반영(TBD / 알렉시아 타이나라–고디네즈 메인 표기) · 한국 시작 시각·중계는 UFC 한국어판 기준' },
     { id: 'roadfc080', org: '로드FC', status: '예정', name: '굽네 ROAD FC 080', date: '2027-03-21', timeLabel: '시작 시각 미정',
       a: '', b: '', detail: '2027년 첫 대회 · 대진·시작 시각 미발표',
       venue: '서울 장충체육관', broadcast: 'SPOTV',
