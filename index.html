@@ -5721,6 +5721,12 @@ var SN_DATA = {
   var fightState = { org: 'all', div: 'all', q: '' };
   var DIV_ORDER = ['플라이급', '밴텀급', '페더급', '라이트급', '웰터급', '미들급', '헤비급'];
   var ORG_PRIORITY = ['블랙컴뱃', 'UFC', 'ZFN', '로드FC', 'RIZIN', 'ONE'];
+  var OTHER_ORG_KEY = '__other';
+  function fighterOrgCounts() {
+    var counts = {};
+    FIGHTERS.forEach(function (f) { counts[f.org] = (counts[f.org] || 0) + 1; });
+    return counts;
+  }
   function fighterOrgList() {
     var counts = {}, order = [];
     FIGHTERS.forEach(function (f) {
@@ -5728,7 +5734,15 @@ var SN_DATA = {
       counts[f.org]++;
     });
     function rank(o) { var i = ORG_PRIORITY.indexOf(o); return i < 0 ? ORG_PRIORITY.length : i; }
-    return order.sort(function (a, b) { return rank(a) - rank(b) || counts[b] - counts[a]; });
+    return order.filter(function (o) { return counts[o] >= 2; })
+      .sort(function (a, b) { return rank(a) - rank(b) || counts[b] - counts[a]; });
+  }
+  function fighterOtherOrgList() {
+    var counts = fighterOrgCounts(), order = [];
+    FIGHTERS.forEach(function (f) {
+      if (counts[f.org] === 1 && order.indexOf(f.org) < 0) order.push(f.org);
+    });
+    return order;
   }
   function fighterDivList() {
     var present = {};
@@ -5740,8 +5754,10 @@ var SN_DATA = {
   function renderFighterChips() {
     var orgBox = $('#fightOrgChips');
     if (orgBox) {
+      var otherOrgs = fighterOtherOrgList();
       renderChips(orgBox, chipHtml(fightState.org === 'all', 'fight-org', 'data-org', 'all', '전체') +
-        fighterOrgList().map(function (o) { return chipHtml(fightState.org === o, 'fight-org', 'data-org', o, o); }).join(''));
+        fighterOrgList().map(function (o) { return chipHtml(fightState.org === o, 'fight-org', 'data-org', o, o); }).join('') +
+        (otherOrgs.length ? chipHtml(fightState.org === OTHER_ORG_KEY, 'fight-org', 'data-org', OTHER_ORG_KEY, '기타') : ''));
     }
     var divBox = $('#fightDivChips');
     if (divBox) {
@@ -5750,7 +5766,9 @@ var SN_DATA = {
     }
   }
   function fighterMatches(f) {
-    if (fightState.org !== 'all' && f.org !== fightState.org) return false;
+    if (fightState.org === OTHER_ORG_KEY) {
+      if (fighterOrgCounts()[f.org] !== 1) return false;
+    } else if (fightState.org !== 'all' && f.org !== fightState.org) return false;
     if (fightState.div !== 'all' && f.div !== fightState.div) return false;
     var q = fightState.q.trim().toLowerCase();
     if (!q) return true;
