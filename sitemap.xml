@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  세컨노트(SECONNOTE) sitemap.xml
+  최종 갱신: 2027-01-01
+  현재 SPA 단일 index.html 해시 라우팅(#news/...) 구조이므로
+  검색엔진은 기본 루트 URL을 기준으로 색인합니다.
+  추후 seconnote.com 이전 및 기사별 정적 HTML(SSG) 분리 시 각 기사 URL을 추가합니다.
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://apthink-cyber.github.io/seconnote/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+</urlset>

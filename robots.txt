@@ -1,0 +1,30 @@
+# 세컨노트(SECONNOTE) robots.txt
+# 최종 갱신: 2027-01-01 · https://apthink-cyber.github.io/seconnote/
+# 주의: Daum 검색등록 시 발급되는 PIN을 아래 주석 자리에 추가해야 수집이 시작됩니다.
+
+User-agent: *
+Allow: /
+
+# 주요 AI 검색 크롤러 명시 허용 (GEO)
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+Sitemap: https://apthink-cyber.github.io/seconnote/sitemap.xml
+
+# Daum Webmaster PIN (발급 후 주석 해제)
+# #DaumWebMasterTool:여기에_발급받은_PIN_입력
